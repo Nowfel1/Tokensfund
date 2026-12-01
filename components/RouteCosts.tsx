@@ -4,16 +4,19 @@ import { useEffect, useState } from "react";
 import { ASSETS } from "@/lib/assets";
 import type { ProviderId } from "@/lib/types";
 import { activeGuarantees, formatUsd, SHOW_GUARANTEE_COLUMN } from "@/lib/guarantees";
+import { LIVE_PROVIDERS } from "@/lib/assets";
 
 type Costs = Record<string, Record<string, number | null>>;
 
-const ROUTES: { id: ProviderId; name: string; type: string; holds: string }[] = [
+const ALL_ROUTES: { id: ProviderId; name: string; type: string; holds: string }[] = [
   { id: "thorchain", name: "THORChain", type: "Protocol", holds: "No" },
   { id: "chainflip", name: "Chainflip", type: "Protocol", holds: "No" },
   { id: "cce", name: "CCE.Cash", type: "Instant exchanger", holds: "Briefly" },
   { id: "changee", name: "Changee", type: "Instant exchanger", holds: "Briefly" },
   { id: "anonchange", name: "AnonChange", type: "Instant exchanger", holds: "Briefly" },
 ];
+// Only routes listed in LIVE_PROVIDERS (lib/assets.ts) appear in the table.
+const ROUTES = ALL_ROUTES.filter((r) => LIVE_PROVIDERS.includes(r.id));
 
 const PAIRS = [
   { key: "btcXmr", label: "BTC → XMR" },

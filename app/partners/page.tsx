@@ -1,9 +1,10 @@
 import Header from "@/components/Header";
+import { PROVIDERS_AND } from "@/lib/providerNames";
 
 export const metadata = {
   title: "Powered By",
   description:
-    "TokensFund is a non-custodial aggregator. Every swap is executed by established providers — THORChain, Chainflip, Changee, CCE.Cash and AnonChange — and routed to the best rate.",
+    `TokensFund is a non-custodial aggregator. Every swap is executed by established providers — ${PROVIDERS_AND} — and routed to the best rate.`,
   keywords: [
     "tokensfund powered by",
     "THORChain aggregator",
@@ -16,7 +17,7 @@ export const metadata = {
     url: "/partners",
     title: "Powered By — The Protocols Behind TokensFund",
     description:
-      "Every TokensFund swap runs on established, non-custodial routes: THORChain, Chainflip, Changee, CCE.Cash and AnonChange.",
+      `Every TokensFund swap runs on established, non-custodial routes: ${PROVIDERS_AND}.`,
     images: [
       {
         url: "https://tokensfund.xyz/og-image.png",
@@ -30,7 +31,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "Powered By — The Protocols Behind TokensFund",
     description:
-      "Every TokensFund swap runs on established, non-custodial routes: THORChain, Chainflip, Changee, CCE.Cash and AnonChange.",
+      `Every TokensFund swap runs on established, non-custodial routes: ${PROVIDERS_AND}.`,
     images: ["https://tokensfund.xyz/og-image.png"],
   },
 };

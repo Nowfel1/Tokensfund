@@ -1,5 +1,6 @@
 import Header from "@/components/Header";
 import { FEE_TERMS } from "@/lib/fees";
+import { PROVIDERS_AND } from "@/lib/providerNames";
 
 export const metadata = {
   title: "Terms of Service",
@@ -70,7 +71,7 @@ export default function Terms() {
 
         <h2>4. Third-party protocols</h2>
         <p>
-          Swaps are executed by independent protocols including THORChain, Chainflip, Changee, CCE.Cash and AnonChange. These protocols are operated by third parties and are not controlled
+          Swaps are executed by independent protocols including {PROVIDERS_AND}. These protocols are operated by third parties and are not controlled
           by TokensFund. Their availability, pricing, execution, slippage, and outcomes are outside
           our control, and their own terms and risks apply to your transaction. TokensFund is not
           responsible for any loss, delay, downtime, failed swap, or price difference arising from a

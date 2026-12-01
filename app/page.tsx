@@ -6,18 +6,14 @@ import SwapTerminal from "@/components/SwapTerminal";
 import RateTicker from "@/components/RateTicker";
 import RouteCosts from "@/components/RouteCosts";
 import { FEE_PROMO_ACTIVE, FEE_PROMO_LINE, FEE_STEP } from "@/lib/fees";
+import { PROVIDERS_AND, PROVIDER_INFO, LIVE_PROVIDERS_ORDERED } from "@/lib/providerNames";
 
 export const metadata = {
   alternates: { canonical: "/" },
 };
 
-const PROTOCOLS = [
-  { mark: "TC", name: "THORChain" },
-  { mark: "CF", name: "Chainflip" },
-  { mark: "CG", name: "Changee" },
-  { mark: "CC", name: "CCE.Cash" },
-  { mark: "AC", name: "AnonChange" },
-];
+// "Powered by" strip: follows LIVE_PROVIDERS in lib/assets.ts.
+const PROTOCOLS = LIVE_PROVIDERS_ORDERED.map((id) => PROVIDER_INFO[id]);
 
 // Auto-derived from lib/posts.ts — the homepage always links the two newest
 // posts. This matters beyond looks: the homepage is the most-crawled page, so
@@ -54,7 +50,7 @@ export default function Home() {
             <span className="accent">Best rate.</span>
           </h1>
           <p className="sub">
-            TokensFund compares THORChain, Chainflip, Changee, CCE.Cash and AnonChange live, then routes your
+            TokensFund compares {PROVIDERS_AND} live, then routes your
             swap to the best price. No account. No KYC. Funds never touch our hands.
           </p>
           {FEE_PROMO_ACTIVE && <div className="fee-promo">{FEE_PROMO_LINE}</div>}

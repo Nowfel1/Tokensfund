@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/react";
 import Footer from "@/components/Footer";
 import "./globals.css";
+import { PROVIDERS_AND } from "@/lib/providerNames";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
     template: "%s | TokensFund",
   },
   description:
-    "Swap Bitcoin, Ethereum, Monero, USDC, USDT, SOL and more at the best rates. TokensFund compares THORChain, Chainflip, Changee, CCE.Cash and AnonChange in one click. No account. No KYC. Non-custodial.",
+    `Swap Bitcoin, Ethereum, Monero, USDC, USDT, SOL and more at the best rates. TokensFund compares ${PROVIDERS_AND} in one click. No account. No KYC. Non-custodial.`,
   keywords: [
     "crypto swap",
     "cross-chain swap",
@@ -54,7 +55,7 @@ export const metadata: Metadata = {
     siteName: "TokensFund",
     title: "TokensFund — Best Cross-Chain Crypto Swap Rates",
     description:
-      "Compare THORChain, Chainflip, Changee, CCE.Cash and AnonChange in one click. Swap BTC, ETH, XMR, USDC and more at the best price. No account. No KYC.",
+      `Compare ${PROVIDERS_AND} in one click. Swap BTC, ETH, XMR, USDC and more at the best price. No account. No KYC.`,
     images: [
       {
         url: "/og-image.png",
@@ -70,7 +71,7 @@ export const metadata: Metadata = {
     creator: "@Tokensfund",
     title: "TokensFund — Best Cross-Chain Crypto Swap Rates",
     description:
-      "Compare THORChain, Chainflip, Changee, CCE.Cash and AnonChange in one click. Swap BTC, ETH, XMR, USDC and more at the best price. No account. No KYC.",
+      `Compare ${PROVIDERS_AND} in one click. Swap BTC, ETH, XMR, USDC and more at the best price. No account. No KYC.`,
     images: ["/og-image.png"],
   },
   verification: {
