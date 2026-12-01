@@ -1,11 +1,8 @@
 export type ProviderId =
   | "thorchain"
   | "chainflip"
-  | "near_intents"
   | "cce"
-  | "changee"
-  | "wagyu"
-  | "anonchange";
+  | "changee";
 
 export interface ProviderAssetRef {
   asset?: string;
@@ -15,8 +12,6 @@ export interface ProviderAssetRef {
   network?: string;
   abbr?: string;     // Used by CCE.Cash
   ticker?: string;   // Used by Changee (and future providers)
-  chainId?: number;  // Used by Wagyu (its own chain ids, e.g. 0 = Monero)
-  token?: string;    // Used by Wagyu (token value from its catalog)
 }
 
 export interface CanonicalAsset {
@@ -81,12 +76,11 @@ export interface SwapInstruction {
   memo?: string;
   execution?: EvmContractExecution;
   depositAmount: string;
-  // NOTE: providers put different things here — THORChain a block height,
-  // NEAR Intents a unix timestamp (seconds). UI countdowns assume unix
-  // seconds, so only timestamp-based providers get a meaningful countdown.
+  // NOTE: providers put different things here (THORChain a block height).
+  // UI countdowns assume unix seconds.
   expiresAt?: number;
   trackingId: string;
-  /** Server-only tracking value (e.g. Wagyu's orderId plus private session).
+  /** Server-only tracking value (a provider credential that must not reach the browser).
    *  Stored in the database and stripped before the response reaches the browser. */
   privateTrackingId?: string;
   /** Short shareable code for the /order/<code> URL. Set by /api/swap when

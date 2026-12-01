@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getAsset } from "@/lib/assets";
+import { getAsset, LIVE_PROVIDERS } from "@/lib/assets";
 import { ProviderId, QuoteRequest } from "@/lib/types";
 import * as thorchain from "@/lib/providers/thorchain";
 import * as chainflip from "@/lib/providers/chainflip";
@@ -48,18 +48,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // NEAR Intents removed 2026-08-17 — see the header note in lib/assets.ts.
-    // Nothing should reach this branch (its asset refs are commented out and
-    // the aggregator filters it), but refuse explicitly rather than fall
-    // through to "Unknown provider" if a stale client ever asks for it.
-    if (body.provider === "near_intents") {
-      return NextResponse.json(
-        { error: "NEAR Intents routing has been suspended. Please choose another route." },
-        { status: 400 }
-      );
-    }
-
-    if (body.provider === "wagyu" || body.provider === "anonchange") {
+    if (!LIVE_PROVIDERS.includes(body.provider)) {
       return NextResponse.json(
         { error: "This route is no longer available on TokensFund. Please choose another route." },
         { status: 400 }
@@ -89,7 +78,7 @@ export async function POST(req: NextRequest) {
     }
 
     const orderCode = await logOrder(result, body, expectedOut);
-    // Never send server-only tracking details (e.g. Wagyu's session) to the browser.
+    // Never send server-only tracking details to the browser.
     const { privateTrackingId: _private, ...publicResult } = result as any;
     return NextResponse.json({ ...publicResult, orderCode });
   } catch (e: any) {

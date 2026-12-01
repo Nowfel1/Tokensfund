@@ -8,10 +8,6 @@ import * as changee from "@/lib/providers/changee";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-// NEAR Intents removed 2026-08-17 (see the header note in lib/assets.ts).
-// Its provider module is deleted, so status lookups can't be served here.
-// Anyone with a pending NEAR swap is pointed at the protocol's own explorer
-// rather than shown a generic failure.
 const PROVIDERS: Record<string, any> = {
   thorchain,
   chainflip,
@@ -26,19 +22,6 @@ export async function GET(req: NextRequest) {
 
   if (!provider || !trackingId) {
     return NextResponse.json({ error: "Missing provider or id." }, { status: 400 });
-  }
-
-  if (provider === "near_intents") {
-    return NextResponse.json(
-      {
-        provider,
-        state: "unknown",
-        detail:
-          "We have suspended NEAR Intents routing, so live status is no longer available here. " +
-          "Existing swaps can still be checked at explorer.near-intents.org using your deposit address.",
-      },
-      { status: 200 }
-    );
   }
 
   const mod = PROVIDERS[provider];

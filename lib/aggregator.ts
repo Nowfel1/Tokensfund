@@ -5,18 +5,11 @@ import * as chainflip from "./providers/chainflip";
 import * as cce from "./providers/cce";
 import * as changee from "./providers/changee";
 
-// NOTE: NEAR Intents was removed 2026-08-17 (see the header note in
-// lib/assets.ts for why). Its provider module has been deleted, so there is
-// nothing to import here. The label below is kept because ProviderId still
-// includes "near_intents" and historical records may reference it.
 const LABELS: Record<ProviderId, string> = {
   thorchain: "THORChain",
   chainflip: "Chainflip",
-  near_intents: "NEAR Intents",
   cce: "CCE.Cash",
   changee: "Changee",
-  wagyu: "Wagyu",
-  anonchange: "AnonChange",
 };
 
 export async function aggregateQuotes(req: QuoteRequest): Promise<AggregatedQuotes> {
@@ -25,12 +18,7 @@ export async function aggregateQuotes(req: QuoteRequest): Promise<AggregatedQuot
   if (!fromAsset || !toAsset) throw new Error("Unknown asset.");
   if (fromAsset.id === toAsset.id) throw new Error("Pick two different assets.");
 
-  // providersForPair reads lib/assets.ts, where every near_intents ref is
-  // commented out — so "near_intents" can never appear here. Filtered again
-  // anyway so a stray ref can't reintroduce a route that has no module.
-  const eligible = providersForPair(fromAsset.id, toAsset.id).filter(
-    (p) => p !== "near_intents"
-  );
+  const eligible = providersForPair(fromAsset.id, toAsset.id);
 
   const settled = await Promise.allSettled(
     eligible.map((p) => {

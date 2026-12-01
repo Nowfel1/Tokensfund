@@ -26,6 +26,9 @@ const STATE_META: Record<string, { label: string; stage: number; tone: string }>
 };
 
 const STEPS = ["Deposit", "Confirming", "Swapping", "Sent"];
+// Stage positions along the line, in %. Inset from the ends so the first and
+// last dots don't touch the coins and every label centres under its dot.
+const STEP_X = [9, 36.33, 63.67, 91];
 
 const COIN_COLOR: Record<string, string> = {
   BTC: "#f7931a", ETH: "#8a9cf0", SOL: "#19fb9b", XRP: "#7cc8f0", DOGE: "#e0c860",
@@ -80,9 +83,6 @@ function providerLabel(p: string) {
   if (p === "chainflip") return "Chainflip";
   if (p === "cce") return "CCE.Cash";
   if (p === "changee") return "Changee";
-  if (p === "wagyu") return "Wagyu";
-  if (p === "anonchange") return "AnonChange";
-  if (p === "near_intents") return "NEAR Intents";
   return p;
 }
 
@@ -192,7 +192,7 @@ interface Props {
   notes?: string | null;
 }
 
-// Provider notes can contain a long URL (e.g. AnonChange's private order
+// Provider notes can contain a long URL (e.g. a provider's private order
 // link). Show it as a short labelled link instead of a raw, wrapping URL.
 function renderNote(text: string) {
   const parts = text.split(/(https?:\/\/[^\s]+)/g);
@@ -201,7 +201,7 @@ function renderNote(text: string) {
     let label = "Open link";
     try {
       const host = new URL(part).hostname.replace(/^www\./, "");
-      label = host.includes("anonchange") ? "AnonChange order page" : host;
+      label = host;
     } catch {}
     return (
       <a key={i} className="op-note-link" href={part} target="_blank" rel="noreferrer noopener">
@@ -410,15 +410,15 @@ export default function OrderView(p: Props) {
         </div>
         <div className="op-trk" role="img" aria-label={`Progress: ${chip}`}>
           <div className="op-bar" />
-          <div className={"op-fill t-" + tone} style={{ width: (stage * 100) / 3 + "%" }} />
+          <div className={"op-fill t-" + tone} style={{ left: STEP_X[0] + "%", width: STEP_X[stage] - STEP_X[0] + "%" }} />
           {STEPS.map((s, i) => {
             const k = finished ? (ok || i < 3 ? "d" : state === "refunded" ? "r" : "x") : i < stage ? "d" : i === stage && !loading && !expired ? "n" : "";
-            const x = (i * 100) / 3;
+            const x = STEP_X[i];
             const label = i === 3 && finished && !ok ? (state === "refunded" ? "Refunded" : "Stopped") : s;
             return (
               <span key={s}>
                 <span className={"op-nd " + k} style={{ left: x + "%" }} />
-                <span className={"op-nl " + k} style={{ left: (i === 0 ? 4 : i === 3 ? 96 : x) + "%" }}>{label}</span>
+                <span className={"op-nl " + k} style={{ left: x + "%" }}>{label}</span>
               </span>
             );
           })}

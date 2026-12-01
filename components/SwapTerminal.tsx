@@ -7,11 +7,8 @@ import { AggregatedQuotes, ProviderId, SwapInstruction, SwapStatus } from "@/lib
 const PROVIDER_INITIAL: Record<ProviderId, string> = {
   thorchain: "TC",
   chainflip: "CF",
-  near_intents: "NI",
   cce: "CC",
   changee: "CG",
-  wagyu: "WG",
-  anonchange: "AC",
 };
 
 const COIN_LETTER: Record<string, string> = {
@@ -98,9 +95,7 @@ function label(p?: ProviderId) {
   if (p === "chainflip") return "Chainflip";
   if (p === "cce") return "CCE.Cash";
   if (p === "changee") return "Changee";
-  if (p === "wagyu") return "Wagyu";
-  if (p === "anonchange") return "AnonChange";
-  return "NEAR Intents";
+  return p;
 }
 
 const STATE_META: Record<string, { label: string; step: number; tone: string }> = {

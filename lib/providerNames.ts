@@ -9,9 +9,6 @@ export const PROVIDER_INFO: Record<ProviderId, { name: string; mark: string }> =
   chainflip: { name: "Chainflip", mark: "CF" },
   changee: { name: "Changee", mark: "CG" },
   cce: { name: "CCE.Cash", mark: "CC" },
-  anonchange: { name: "AnonChange", mark: "AC" },
-  wagyu: { name: "Wagyu", mark: "WG" },
-  near_intents: { name: "NEAR Intents", mark: "NI" },
 };
 
 /** Live providers in a fixed display order. */

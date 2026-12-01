@@ -10,10 +10,9 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 // Status by TokensFund order code. The provider's tracking details (which,
-// for Wagyu, include a private session credential) are looked up on the
+// for some providers, include a private credential) are looked up on the
 // server and never sent to the browser or placed in a URL.
-// Wagyu (Nov 2026) and AnonChange (Dec 2026) were removed; their old orders
-// show their last saved state.
+// Providers that have been removed fall through to "live status isn't available".
 const PROVIDERS: Record<string, { getStatus: (id: string) => Promise<any> }> = {
   chainflip,
   cce,
