@@ -15,7 +15,7 @@ export const PROVIDER_INFO: Record<ProviderId, { name: string; mark: string }> =
 };
 
 /** Live providers in a fixed display order. */
-const DISPLAY_ORDER: ProviderId[] = ["thorchain", "chainflip", "changee", "cce", "anonchange"];
+const DISPLAY_ORDER: ProviderId[] = ["thorchain", "chainflip", "changee", "cce"];
 export const LIVE_PROVIDERS_ORDERED: ProviderId[] = [
   ...DISPLAY_ORDER.filter((p) => LIVE_PROVIDERS.includes(p)),
   ...LIVE_PROVIDERS.filter((p) => !DISPLAY_ORDER.includes(p)),

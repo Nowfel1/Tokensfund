@@ -13,7 +13,6 @@ const ALL_ROUTES: { id: ProviderId; name: string; type: string; holds: string }[
   { id: "chainflip", name: "Chainflip", type: "Protocol", holds: "No" },
   { id: "cce", name: "CCE.Cash", type: "Instant exchanger", holds: "Briefly" },
   { id: "changee", name: "Changee", type: "Instant exchanger", holds: "Briefly" },
-  { id: "anonchange", name: "AnonChange", type: "Instant exchanger", holds: "Briefly" },
 ];
 // Only routes listed in LIVE_PROVIDERS (lib/assets.ts) appear in the table.
 const ROUTES = ALL_ROUTES.filter((r) => LIVE_PROVIDERS.includes(r.id));
