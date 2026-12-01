@@ -211,7 +211,7 @@ export function getAsset(id: string): CanonicalAsset | undefined {
 // disappears from quoting, swapping and the header count at once.
 // Wagyu removed 20 Nov 2026 after its order-data leak. Its module stays only so
 // orders created before then can still show their status.
-export const LIVE_PROVIDERS: ProviderId[] = ["thorchain", "chainflip", "cce", "changee", "anonchange"];
+export const LIVE_PROVIDERS: ProviderId[] = ["thorchain", "chainflip", "cce", "changee"];
 
 // Shared by the server and the swap screen, so both always agree on which
 // routes to ask for a pair.
