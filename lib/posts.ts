@@ -12,6 +12,13 @@ export interface PostMeta {
 
 export const POSTS: PostMeta[] = [
     {
+    slug: "bitcoin-quantum-sell-off-december-2026",
+    title: "Bitcoin Fell 15% on a Quantum Warning. Here's What Actually Changed",
+    date: "December 3, 2026",
+    description: "The NSA urged a faster move to quantum-resistant encryption and bitcoin dropped to around $51,000. What the warning said, which bitcoin are actually exposed, and what holders can do today.",
+    tag: "Markets",
+  },
+    {
     slug: "monero-cex-delisting-kucoin-2026",
     title: "KuCoin Delists Monero on November 30. The Exchange Era of XMR Is Almost Over",
     date: "November 26, 2026",
