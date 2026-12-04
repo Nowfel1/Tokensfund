@@ -1,5 +1,6 @@
 import { getAsset } from "../assets";
 import { prepareMemolessDeposit } from "../thorMemoless";
+import { memolessBlockedReason, recordMemolessRegistration, MEMOLESS_MIN_USD } from "../memolessGuard";
 import { CanonicalAsset, NormalizedQuote, QuoteRequest, SwapInstruction, SwapStatus } from "../types";
 
 // THORChain integration via the public THORNode REST API.
@@ -107,7 +108,8 @@ const MEMOLESS_WINDOW_SECONDS = 60 * 60;
 
 export async function buildSwap(
   quote: NormalizedQuote,
-  req: QuoteRequest
+  req: QuoteRequest,
+  opts: { clientIp?: string; amountUsd?: number } = {}
 ): Promise<SwapInstruction> {
   const data = quote.raw as any;
   if (!data.inbound_address) {
@@ -130,7 +132,21 @@ export async function buildSwap(
   // ---- Memoless deposit: a plain send of an exact amount, from any wallet ----
   // Only used when THORChain's own check confirms the amount (see thorMemoless.ts);
   // otherwise we fall through to the normal memo / contract-call instructions.
-  if (fromAsset && data.memo) {
+  // Each registration spends RUNE, so it is rate-limited (lib/memolessGuard.ts)
+  // and skipped for very small swaps. Blocked requests get the memo flow.
+  let memolessAllowed = Boolean(fromAsset && data.memo);
+  if (memolessAllowed && opts.amountUsd !== undefined && opts.amountUsd < MEMOLESS_MIN_USD) {
+    memolessAllowed = false;
+  }
+  if (memolessAllowed) {
+    const blocked = await memolessBlockedReason(opts.clientIp ?? "", req.destinationAddress ?? "");
+    if (blocked) {
+      console.warn(`memoless skipped (${blocked}); using memo deposit.`);
+      memolessAllowed = false;
+    }
+  }
+  if (memolessAllowed && fromAsset) {
+    await recordMemolessRegistration(opts.clientIp ?? "", req.destinationAddress ?? "");
     const memoless = await prepareMemolessDeposit(thorRef, data.memo, req.amount, fromAsset.decimals);
     if (memoless) {
       return {

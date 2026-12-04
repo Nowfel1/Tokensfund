@@ -35,6 +35,27 @@ async function logOrder(result: any, body: any, expectedOut?: number): Promise<s
   }
 }
 
+// Rough USD value of the deposit, used only to skip memoless for dust-sized
+// swaps. Returns undefined if the price can't be fetched (then no minimum applies).
+const COINGECKO_IDS: Record<string, string> = {
+  BTC: "bitcoin", ETH: "ethereum", LTC: "litecoin", DOGE: "dogecoin", XRP: "ripple",
+};
+async function usdValue(assetId: string, amount: string): Promise<number | undefined> {
+  const id = COINGECKO_IDS[assetId];
+  if (!id) return undefined;
+  try {
+    const r = await fetch(`https://api.coingecko.com/api/v3/simple/price?ids=${id}&vs_currencies=usd`, {
+      signal: AbortSignal.timeout(3000),
+    });
+    const j = await r.json();
+    const p = Number(j?.[id]?.usd);
+    const a = Number(amount);
+    return p > 0 && a > 0 ? p * a : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 export async function POST(req: NextRequest) {
   try {
     const body = (await req.json()) as QuoteRequest & { provider: ProviderId };
@@ -60,7 +81,11 @@ export async function POST(req: NextRequest) {
     if (body.provider === "thorchain") {
       const quote = await thorchain.getQuote(from, to, body);
       expectedOut = quote.expectedOut;
-      result = await thorchain.buildSwap(quote, body);
+      const clientIp =
+        (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() ||
+        req.headers.get("x-real-ip") ||
+        "";
+      result = await thorchain.buildSwap(quote, body, { clientIp, amountUsd: await usdValue(from.id, body.amount) });
     } else if (body.provider === "chainflip") {
       const quote = await chainflip.getQuote(from, to, body);
       expectedOut = quote.expectedOut;
