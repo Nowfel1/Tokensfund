@@ -86,7 +86,7 @@ export default function Post() {
         </p>
         <p>
           There is a subtler trap in it too, one the better coverage this week pointed out: much of
-          the correlation earlier this year was produced by the two assets <em>declining</em>
+          the correlation earlier this year was produced by the two assets <em>declining</em>{" "}
           together. Correlation has no direction built in. Two assets falling in lockstep are
           perfectly correlated, and that is not the property anyone is buying.
         </p>

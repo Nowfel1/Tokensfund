@@ -62,7 +62,7 @@ export default function Post() {
         <p>
           One closure is a story about a company. Two in seventy-two hours is a story about the
           layer. And reading the two wind-down notices side by side teaches more about custody
-          than any thousand-word warning we could write — because these are the <em>orderly</em>
+          than any thousand-word warning we could write — because these are the <em>orderly</em>{" "}
           endings, the good ones, and they still differ in a way every exchange user should see.
         </p>
 
