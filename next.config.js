@@ -12,7 +12,13 @@ const nextConfig = {
   // /track was replaced by the order status page. Send old bookmarks and
   // search results there instead of a 404.
   async redirects() {
-    return [{ source: "/track", destination: "/order", permanent: true }];
+    return [
+      { source: "/track", destination: "/order", permanent: true },
+      // TON is now shown as Gram; keep old pair links and search results working.
+      { source: "/swap/ton-to-btc", destination: "/swap/gram-to-btc", permanent: true },
+      { source: "/swap/ton-to-xmr", destination: "/swap/gram-to-xmr", permanent: true },
+      { source: "/swap/btc-to-ton", destination: "/swap/btc-to-gram", permanent: true },
+    ];
   },
   // Second address for the same sitemap. Search Console showed "Couldn't
   // fetch" on /sitemap.xml for over a month while the file served correctly;
