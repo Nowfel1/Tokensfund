@@ -1,6 +1,9 @@
 import { neon } from "@neondatabase/serverless";
 
-export const sql = neon(process.env.DATABASE_URL!);
+// cache: "no-store" stops Next.js from caching query results (the Neon driver
+// talks to the database over fetch, and Next.js can otherwise reuse an old
+// response), so pages always show the latest orders.
+export const sql = neon(process.env.DATABASE_URL!, { fetchOptions: { cache: "no-store" } });
 
 export async function ensureOrdersTable() {
   await sql`

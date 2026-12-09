@@ -1,7 +1,9 @@
+import { unstable_noStore as noStore } from "next/cache";
 import { sql, ensureOrdersTable } from "@/lib/db";
 import { CopyText, StatusCell, TrackingCell } from "@/components/AdminCells";
 
 export const dynamic = "force-dynamic";
+export const revalidate = 0;
 
 const LIMIT = 200;
 
@@ -9,6 +11,7 @@ const LIMIT = 200;
 // tracking ID. Searches ALL orders, not just the
 // newest 200.
 async function getOrders(q: string) {
+  noStore();
   await ensureOrdersTable();
   const term = q.trim();
   if (!term) {
@@ -51,6 +54,8 @@ export default async function AdminOrders({
 
   const q = searchParams.q ?? "";
   const orders = await getOrders(q);
+  // Shown under the heading so it's obvious whether the page is live.
+  const [{ total, newest }] = (await sql`SELECT COUNT(*)::int AS total, MAX(created_at) AS newest FROM orders`) as any[];
 
   return (
     <main style={{ maxWidth: "1400px", margin: "0 auto", padding: "40px 20px", fontFamily: "ui-monospace, monospace", color: "#e9edfa", background: "#0b1020", minHeight: "100vh" }}>
@@ -58,6 +63,9 @@ export default async function AdminOrders({
         Orders ({orders.length}
         {q ? ` matching “${q}”` : orders.length >= LIMIT ? `, newest ${LIMIT}` : ""})
       </h1>
+      <p style={{ color: "#8a95b8", fontSize: "12px", margin: "-6px 0 14px" }}>
+        {total} orders in the database · newest {newest ? new Date(newest).toISOString().replace("T", " ").slice(0, 16) + " UTC" : "—"} · page loaded {new Date().toISOString().replace("T", " ").slice(0, 16)} UTC
+      </p>
       <form method="get" style={{ display: "flex", gap: "8px", marginBottom: "20px" }}>
         <input type="hidden" name="key" value={providedKey} />
         <input
