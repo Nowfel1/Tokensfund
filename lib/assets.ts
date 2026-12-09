@@ -10,7 +10,6 @@ export const ASSETS: CanonicalAsset[] = [
     decimals: 8,
     providerIds: {
       thorchain: { asset: "BTC.BTC", decimals: 8 },
-      chainflip: { asset: "BTC", chain: "Bitcoin" },
       cce: { abbr: "BTC", chain: "Bitcoin" },
       changee: { ticker: "BTC" },
     },
@@ -23,7 +22,6 @@ export const ASSETS: CanonicalAsset[] = [
     decimals: 18,
     providerIds: {
       thorchain: { asset: "ETH.ETH", decimals: 8 },
-      chainflip: { asset: "ETH", chain: "Ethereum" },
       cce: { abbr: "ETH", chain: "Ethereum" },
       changee: { ticker: "ETH" },
     },
@@ -82,7 +80,6 @@ export const ASSETS: CanonicalAsset[] = [
     chain: "Solana",
     decimals: 9,
     providerIds: {
-      chainflip: { asset: "SOL", chain: "Solana" },
       cce: { abbr: "SOL", chain: "Solana" },
       changee: { ticker: "SOL" },
     },
@@ -151,7 +148,6 @@ export const ASSETS: CanonicalAsset[] = [
     decimals: 6,
     providerIds: {
       thorchain: { asset: "ETH.USDC-0XA0B86991C6218B36C1D19D4A2E9EB0CE3606EB48", decimals: 8 },
-      chainflip: { asset: "USDC", chain: "Ethereum" },
       cce: { abbr: "USDC", chain: "Ethereum" },
       changee: { ticker: "USDC" },
     },
@@ -163,7 +159,6 @@ export const ASSETS: CanonicalAsset[] = [
     chain: "Solana",
     decimals: 6,
     providerIds: {
-      chainflip: { asset: "USDC", chain: "Solana" },
       cce: { abbr: "USDC", chain: "Solana" },
     },
   },
@@ -175,7 +170,6 @@ export const ASSETS: CanonicalAsset[] = [
     decimals: 8,
     providerIds: {
       thorchain: { asset: "LTC.LTC", decimals: 8 },
-      chainflip: { asset: "LTC", chain: "Litecoin" },
       cce: { abbr: "LTC", chain: "Litecoin" },
       changee: { ticker: "LTC" },
     },
@@ -204,7 +198,7 @@ export function getAsset(id: string): CanonicalAsset | undefined {
 
 // Routes currently offered, in display order. Remove a provider here and it
 // disappears from quoting, swapping and the header count at once.
-export const LIVE_PROVIDERS: ProviderId[] = ["thorchain", "chainflip", "cce", "changee"];
+export const LIVE_PROVIDERS: ProviderId[] = ["thorchain", "cce", "changee"];
 
 // Shared by the server and the swap screen, so both always agree on which
 // routes to ask for a pair.

@@ -1,13 +1,11 @@
 import { AggregatedQuotes, NormalizedQuote, ProviderId, QuoteRequest } from "./types";
 import { getAsset, providersForPair } from "./assets";
 import * as thorchain from "./providers/thorchain";
-import * as chainflip from "./providers/chainflip";
 import * as cce from "./providers/cce";
 import * as changee from "./providers/changee";
 
 const LABELS: Record<ProviderId, string> = {
   thorchain: "THORChain",
-  chainflip: "Chainflip",
   cce: "CCE.Cash",
   changee: "Changee",
 };
@@ -23,7 +21,6 @@ export async function aggregateQuotes(req: QuoteRequest): Promise<AggregatedQuot
   const settled = await Promise.allSettled(
     eligible.map((p) => {
       if (p === "thorchain") return thorchain.getQuote(fromAsset, toAsset, req);
-      if (p === "chainflip") return chainflip.getQuote(fromAsset, toAsset, req);
       if (p === "cce") return cce.getQuote(fromAsset, toAsset, req);
       return changee.getQuote(fromAsset, toAsset, req);
     })

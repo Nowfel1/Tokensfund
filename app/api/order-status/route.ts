@@ -2,7 +2,6 @@ import { NextRequest, NextResponse } from "next/server";
 import { getOrderByCode, setOrderDepositTx, OrderRecord } from "@/lib/db";
 import { lookupReference } from "@/lib/thorMemoless";
 import * as thorchain from "@/lib/providers/thorchain";
-import * as chainflip from "@/lib/providers/chainflip";
 import * as cce from "@/lib/providers/cce";
 import * as changee from "@/lib/providers/changee";
 
@@ -14,7 +13,6 @@ export const dynamic = "force-dynamic";
 // server and never sent to the browser or placed in a URL.
 // Providers that have been removed fall through to "live status isn't available".
 const PROVIDERS: Record<string, { getStatus: (id: string) => Promise<any> }> = {
-  chainflip,
   cce,
   changee,
 };

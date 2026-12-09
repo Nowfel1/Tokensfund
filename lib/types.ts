@@ -1,6 +1,5 @@
 export type ProviderId =
   | "thorchain"
-  | "chainflip"
   | "cce"
   | "changee";
 

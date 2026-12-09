@@ -25,7 +25,6 @@ export const metadata: Metadata = {
     "XMR BTC swap",
     "best crypto exchange rates",
     "THORChain swap",
-    "Chainflip swap",
     "non-custodial exchange",
     "no KYC crypto swap",
     "decentralized exchange",

@@ -10,7 +10,6 @@ type Costs = Record<string, Record<string, number | null>>;
 
 const ALL_ROUTES: { id: ProviderId; name: string; type: string; holds: string }[] = [
   { id: "thorchain", name: "THORChain", type: "Protocol", holds: "No" },
-  { id: "chainflip", name: "Chainflip", type: "Protocol", holds: "No" },
   { id: "cce", name: "CCE.Cash", type: "Instant exchanger", holds: "Briefly" },
   { id: "changee", name: "Changee", type: "Instant exchanger", holds: "Briefly" },
 ];

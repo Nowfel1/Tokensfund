@@ -6,19 +6,18 @@ import { LIVE_PROVIDERS } from "./assets";
 // adding or removing a provider there updates the text everywhere.
 export const PROVIDER_INFO: Record<ProviderId, { name: string; mark: string }> = {
   thorchain: { name: "THORChain", mark: "TC" },
-  chainflip: { name: "Chainflip", mark: "CF" },
   changee: { name: "Changee", mark: "CG" },
   cce: { name: "CCE.Cash", mark: "CC" },
 };
 
 /** Live providers in a fixed display order. */
-const DISPLAY_ORDER: ProviderId[] = ["thorchain", "chainflip", "changee", "cce"];
+const DISPLAY_ORDER: ProviderId[] = ["thorchain", "changee", "cce"];
 export const LIVE_PROVIDERS_ORDERED: ProviderId[] = [
   ...DISPLAY_ORDER.filter((p) => LIVE_PROVIDERS.includes(p)),
   ...LIVE_PROVIDERS.filter((p) => !DISPLAY_ORDER.includes(p)),
 ];
 
-/** "THORChain, Chainflip, Changee and CCE.Cash" (or "... or ..."). */
+/** "THORChain, Changee and CCE.Cash" (or "... or ..."). */
 export function liveProviderList(conj: "and" | "or" = "and"): string {
   const names = LIVE_PROVIDERS_ORDERED.map((p) => PROVIDER_INFO[p].name);
   if (names.length <= 1) return names.join("");

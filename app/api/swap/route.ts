@@ -2,7 +2,6 @@ import { NextRequest, NextResponse } from "next/server";
 import { getAsset, LIVE_PROVIDERS } from "@/lib/assets";
 import { ProviderId, QuoteRequest } from "@/lib/types";
 import * as thorchain from "@/lib/providers/thorchain";
-import * as chainflip from "@/lib/providers/chainflip";
 import * as cce from "@/lib/providers/cce";
 import * as changee from "@/lib/providers/changee";
 import { sql, ensureOrdersTable, generateOrderCode } from "@/lib/db";
@@ -19,7 +18,7 @@ async function logOrder(result: any, body: any, expectedOut?: number): Promise<s
   try {
     await ensureOrdersTable();
     const orderCode = generateOrderCode();
-    // Only a real clock time is a usable deadline (Chainflip reports a block number).
+    // Only a real clock time is a usable deadline (some providers report a block number).
     const exp = Number(result.expiresAt);
     const expiresAt = Number.isFinite(exp) && exp > 1_000_000_000 ? Math.floor(exp) : null;
     await sql`
@@ -86,10 +85,6 @@ export async function POST(req: NextRequest) {
         req.headers.get("x-real-ip") ||
         "";
       result = await thorchain.buildSwap(quote, body, { clientIp, amountUsd: await usdValue(from.id, body.amount) });
-    } else if (body.provider === "chainflip") {
-      const quote = await chainflip.getQuote(from, to, body);
-      expectedOut = quote.expectedOut;
-      result = await chainflip.buildSwap(quote, body, from, to);
     } else if (body.provider === "cce") {
       const quote = await cce.getQuote(from, to, body);
       expectedOut = quote.expectedOut;

@@ -6,7 +6,6 @@ import { AggregatedQuotes, ProviderId, SwapInstruction, SwapStatus } from "@/lib
 
 const PROVIDER_INITIAL: Record<ProviderId, string> = {
   thorchain: "TC",
-  chainflip: "CF",
   cce: "CC",
   changee: "CG",
 };
@@ -92,7 +91,6 @@ function pairProviders(fromId: string, toId: string): ProviderId[] {
 function label(p?: ProviderId) {
   if (!p) return "";
   if (p === "thorchain") return "THORChain";
-  if (p === "chainflip") return "Chainflip";
   if (p === "cce") return "CCE.Cash";
   if (p === "changee") return "Changee";
   return p;
@@ -241,7 +239,8 @@ export default function SwapTerminal({
     return () => { stop = true; if (statusTimer.current) clearInterval(statusTimer.current); };
   }, [deposit, selected]);
 
-  const needsRefund = selected === "chainflip" || (!selected && eligible.includes("chainflip"));
+  // No current route requires a refund address; it stays recommended.
+  const needsRefund = false;
 
   const canQuote =
     amount && Number(amount) > 0 && fromId !== toId && eligible.length > 0 && destination.trim().length > 0;
@@ -296,10 +295,6 @@ export default function SwapTerminal({
   async function openDeposit() {
     if (!selected) return;
     if (!destination) { setError("Enter the address where you want to receive funds first."); return; }
-    if (selected === "chainflip" && !refund) {
-      setError("Enter a " + fromSym + " refund address - required by Chainflip in case the swap fails.");
-      return;
-    }
     setOpening(true);
     setError(null);
     try {

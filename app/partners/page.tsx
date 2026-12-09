@@ -8,7 +8,6 @@ export const metadata = {
   keywords: [
     "tokensfund powered by",
     "THORChain aggregator",
-    "Chainflip swap",
     "non custodial swap infrastructure",
   ],
   alternates: { canonical: "/partners" },
@@ -44,14 +43,6 @@ const protocols = [
     bg: "linear-gradient(135deg,#13e8a8,#0fb37e)",
     blurb:
       "A decentralized, non-custodial liquidity protocol for swapping native assets like BTC and ETH across chains — no wrapped tokens, no custodian.",
-  },
-  {
-    mark: "CF",
-    name: "Chainflip",
-    url: "https://chainflip.io",
-    bg: "linear-gradient(135deg,#2775ca,#46a3ff)",
-    blurb:
-      "A decentralized cross-chain protocol that swaps native assets directly using its own on-chain just-in-time liquidity.",
   },
 ];
 
