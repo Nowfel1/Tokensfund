@@ -648,22 +648,184 @@ export default function SwapTerminal({
   );
 }
 
-function TokenButton({ id, name, onChange, exclude }: {
-  id: string; name: string; onChange: (v: string) => void; exclude: string;
-}) {
+// ---- Network-first token picker ----
+// Networks are derived from ASSETS (each asset's `chain`), so adding an asset
+// in lib/assets.ts adds it here automatically.
+const NATIVE: Record<string, boolean> = {
+  BTC: true, ETH: true, XMR: true, ZEC: true, SOL: true, XRP: true,
+  DOGE: true, LTC: true, BNB: true, TON: true,
+};
+const CHAIN_LABEL: Record<string, string> = { "BNB Smart Chain": "BNB Chain" };
+const CHAIN_STYLE: Record<string, { color: string; glyph: string }> = {
+  Bitcoin: { color: "#f7931a", glyph: "₿" },
+  Ethereum: { color: "#7b8cf0", glyph: "Ξ" },
+  Monero: { color: "#ff6600", glyph: "ɱ" },
+  Zcash: { color: "#f4b728", glyph: "ⓩ" },
+  Solana: { color: "#9b5cf6", glyph: "◎" },
+  Tron: { color: "#ef3e3e", glyph: "T" },
+  "BNB Smart Chain": { color: "#f0b90b", glyph: "B" },
+  "XRP Ledger": { color: "#cfd6e8", glyph: "✕" },
+  Dogecoin: { color: "#c2a633", glyph: "Ð" },
+  Litecoin: { color: "#9aa9c9", glyph: "Ł" },
+  TON: { color: "#3a9bdc", glyph: "◆" },
+};
+const POPULAR = ["BTC", "XMR", "ETH", "USDT_TRC20", "ZEC"];
+const chainLabel = (c: string) => CHAIN_LABEL[c] ?? c;
+const TOKEN_STD: Record<string, string> = { Ethereum: "ERC-20", Tron: "TRC-20", "BNB Smart Chain": "BEP-20", Solana: "SPL" };
+
+/** "Bitcoin" for native coins, "on Tron" for tokens. */
+function networkLine(id: string): string {
+  const a = ASSETS.find((x) => x.id === id);
+  if (!a) return "";
+  return NATIVE[id] ? chainLabel(a.chain) : "on " + chainLabel(a.chain);
+}
+
+function ChainIcon({ chain, size = 34 }: { chain: string; size?: number }) {
+  const st = CHAIN_STYLE[chain] ?? { color: "#8a93b8", glyph: chain[0] };
   return (
-    <div className="token-btn">
-      <span className="token-coin-grad" style={{ background: coinGrad(id) }}>{COIN_LETTER[id] ?? id[0]}</span>
-      <span className="token-btn-text">
-        <span className="token-btn-sym">{ASSETS.find((a) => a.id === id)?.symbol ?? id}</span>
-        <span className="token-btn-name">{name}</span>
+    <span className="tp-chain-ic" style={{ width: size, height: size, fontSize: size * 0.48, color: st.color, background: st.color + "22", borderColor: st.color + "66" }}>
+      {st.glyph}
+    </span>
+  );
+}
+
+function TokenIcon({ id, size = 34 }: { id: string; size?: number }) {
+  const a = ASSETS.find((x) => x.id === id);
+  return (
+    <span className="tp-tok-ic" style={{ width: size, height: size }}>
+      <span className="token-coin-grad" style={{ background: coinGrad(id), width: size, height: size, fontSize: size * 0.42 }}>
+        {COIN_LETTER[id] ?? id[0]}
       </span>
-      <span className="token-btn-chev">{"\u25BE"}</span>
-      <select className="token-btn-select" value={id} onChange={(e) => onChange(e.target.value)} aria-label="Select asset">
-        {ASSETS.filter((a) => a.id !== exclude).map((a) => (
-          <option key={a.id} value={a.id}>{a.symbol} - {a.name}</option>
-        ))}
-      </select>
+      {a && !NATIVE[id] && <span className="tp-tok-badge"><ChainIcon chain={a.chain} size={Math.round(size * 0.48)} /></span>}
+    </span>
+  );
+}
+
+function TokenButton({ id, onChange, exclude }: {
+  id: string; name?: string; onChange: (v: string) => void; exclude: string;
+}) {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <button type="button" className="token-btn" onClick={() => setOpen(true)} aria-haspopup="dialog" aria-label="Select asset">
+        <TokenIcon id={id} size={30} />
+        <span className="token-btn-text">
+          <span className="token-btn-sym">{ASSETS.find((a) => a.id === id)?.symbol ?? id}</span>
+          <span className="token-btn-net">{networkLine(id)}</span>
+        </span>
+        <span className="token-btn-chev">{"▾"}</span>
+      </button>
+      {open && (
+        <TokenPicker
+          current={id}
+          exclude={exclude}
+          onClose={() => setOpen(false)}
+          onPick={(v) => { setOpen(false); if (v !== id) onChange(v); }}
+        />
+      )}
+    </>
+  );
+}
+
+function TokenPicker({ current, exclude, onClose, onPick }: {
+  current: string; exclude: string; onClose: () => void; onPick: (id: string) => void;
+}) {
+  const [chain, setChain] = useState<string | null>(null);
+  const [q, setQ] = useState("");
+
+  const chains = useMemo(() => {
+    const order: string[] = [];
+    for (const a of ASSETS) if (!order.includes(a.chain)) order.push(a.chain);
+    return order;
+  }, []);
+  const tokensOn = (c: string) => ASSETS.filter((a) => a.chain === c);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
+    window.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    return () => { window.removeEventListener("keydown", onKey); document.body.style.overflow = ""; };
+  }, [onClose]);
+
+  function openChain(c: string) {
+    const list = tokensOn(c).filter((a) => a.id !== exclude);
+    if (tokensOn(c).length === 1 && list.length === 1) { onPick(list[0].id); return; }
+    setChain(c); setQ("");
+  }
+
+  const term = q.trim().toLowerCase();
+  const matches = (a: (typeof ASSETS)[number]) =>
+    !term || a.symbol.toLowerCase().includes(term) || a.name.toLowerCase().includes(term) ||
+    a.chain.toLowerCase().includes(term) || chainLabel(a.chain).toLowerCase().includes(term);
+
+  function TokenRow({ a }: { a: (typeof ASSETS)[number] }) {
+    const disabled = a.id === exclude;
+    return (
+      <button type="button" className={"tp-tok" + (a.id === current ? " on" : "")} disabled={disabled}
+        onClick={() => onPick(a.id)}>
+        <TokenIcon id={a.id} />
+        <span className="tp-tok-text"><b>{a.symbol}</b><small>{chain ? a.name : a.name + " · " + chainLabel(a.chain)}</small></span>
+        <span className="tp-tag">{disabled ? "Other side" : NATIVE[a.id] ? "Native" : TOKEN_STD[a.chain] ?? "Token"}</span>
+      </button>
+    );
+  }
+
+  return (
+    <div className="tp-overlay" onClick={onClose}>
+      <div className="tp-panel" role="dialog" aria-modal="true" aria-label="Select asset" onClick={(e) => e.stopPropagation()}>
+        <div className="tp-head">
+          {chain && <button type="button" className="tp-back" onClick={() => { setChain(null); setQ(""); }} aria-label="Back to networks">{"←"}</button>}
+          {chain && <ChainIcon chain={chain} size={26} />}
+          <b>{chain ? chainLabel(chain) : "Select network"}</b>
+          <button type="button" className="tp-close" onClick={onClose} aria-label="Close">{"✕"}</button>
+        </div>
+        <input className="tp-search" autoFocus value={q} onChange={(e) => setQ(e.target.value)}
+          placeholder={chain ? "Search tokens on " + chainLabel(chain) + "…" : "Search coin or network…"} />
+
+        {chain ? (
+          <div className="tp-list">
+            {tokensOn(chain).filter(matches).map((a) => <TokenRow key={a.id} a={a} />)}
+            {tokensOn(chain).some((a) => !NATIVE[a.id]) && (
+              <p className="tp-note">Need this token on a different network? Go back and pick another network.</p>
+            )}
+          </div>
+        ) : term ? (
+          <div className="tp-list">
+            {ASSETS.filter(matches).map((a) => <TokenRow key={a.id} a={a} />)}
+            {!ASSETS.some(matches) && <p className="tp-note">No coin or network matches “{q}”.</p>}
+          </div>
+        ) : (
+          <>
+            <div className="tp-sub">Popular</div>
+            <div className="tp-pop">
+              {POPULAR.filter((id) => ASSETS.some((a) => a.id === id) && id !== exclude).map((id) => {
+                const a = ASSETS.find((x) => x.id === id)!;
+                return (
+                  <button type="button" key={id} className="tp-pp" onClick={() => onPick(id)}>
+                    <TokenIcon id={id} size={22} />
+                    {a.symbol}{!NATIVE[id] ? " · " + (TOKEN_STD[a.chain] ?? chainLabel(a.chain)) : ""}
+                  </button>
+                );
+              })}
+            </div>
+            <div className="tp-sub">Networks</div>
+            <div className="tp-grid">
+              {chains.map((c) => {
+                const list = tokensOn(c);
+                const onlyExcluded = list.length === 1 && list[0].id === exclude;
+                const isCurrent = list.some((a) => a.id === current);
+                return (
+                  <button type="button" key={c} className={"tp-ch" + (isCurrent ? " on" : "")} disabled={onlyExcluded}
+                    onClick={() => openChain(c)}>
+                    <ChainIcon chain={c} />
+                    <span className="tp-tok-text"><b>{chainLabel(c)}</b><small>{list.length > 1 ? list.length + " tokens" : list[0].symbol}</small></span>
+                  </button>
+                );
+              })}
+            </div>
+          </>
+        )}
+      </div>
     </div>
   );
 }
