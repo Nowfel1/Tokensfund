@@ -307,6 +307,9 @@ a { color: inherit; }
 .main-nav { display: flex; gap: 0.5rem; align-items: center; }
 .nav-link { color: var(--muted); text-decoration: none; font-size: 0.9rem; font-weight: 600; padding: 6px 16px; border-radius: 999px; border: 1px solid transparent; transition: color 0.2s, border-color 0.2s; }
 .nav-link:hover { color: var(--gold); border-color: var(--border-soft); }
+.nav-link.nav-hot { color: #ff7a1a; font-weight: 800; border-color: rgba(255, 122, 26, 0.55); background: rgba(255, 122, 26, 0.1); display: inline-flex; align-items: center; gap: 6px; }
+.nav-link.nav-hot:hover { color: #ffb380; border-color: #ff7a1a; }
+.nav-new { background: #ff7a1a; color: #1a0a00; font-size: 9.5px; font-weight: 800; letter-spacing: 0.06em; padding: 1px 6px; border-radius: 999px; }
 
 /* ---- two-column hero ---- */
 .hero-2col {
@@ -782,15 +785,43 @@ button.token-btn { font: inherit; color: inherit; text-align: left; }
 .atl-get-b { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
 .atl-bt { background: var(--gold); color: #000; font-weight: 700; border-radius: 10px; padding: 10px 14px; font-size: 14px; text-decoration: none; }
 .atl-bt.o { background: transparent; color: var(--gold); border: 1px solid var(--gold-ring); }
-.atl-chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 26px 0 16px; }
-.atl-chip { border: 1px solid var(--border); border-radius: 999px; padding: 7px 14px; font-size: 13.5px; color: var(--text); text-decoration: none; }
-.atl-chip:hover { border-color: #ff7a1a; color: #ffb380; }
-.atl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; align-items: start; }
-.atl-cat { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px; scroll-margin-top: 20px; }
-.atl-ct { font-size: 17px; font-weight: 700; margin: 0; }
-.atl-cs { color: var(--muted); font-size: 12.5px; margin: 3px 0 10px; }
-.atl-it { border-top: 1px solid var(--border-soft); padding: 10px 0; }
-.atl-in { font-weight: 600; font-size: 14.5px; display: flex; justify-content: space-between; color: var(--text); text-decoration: none; }
+.atl-r { position: absolute; opacity: 0; pointer-events: none; width: 1px; height: 1px; }
+.atl-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 26px 0 8px; padding: 5px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; }
+.atl-tab { flex: 1; min-width: 96px; text-align: center; color: var(--muted); font-size: 14px; font-weight: 600; padding: 10px 8px; border-radius: 10px; cursor: pointer; user-select: none; transition: background 0.15s, color 0.15s; }
+.atl-tab:hover { color: #ffb380; }
+.atl-tab b { font-weight: 500; font-size: 11.5px; background: var(--surface-3); color: var(--muted); border-radius: 999px; padding: 1px 7px; margin-left: 4px; }
+#f-all:checked ~ .atl-tabs label[for="f-all"],
+#f-wallets:checked ~ .atl-tabs label[for="f-wallets"],
+#f-get:checked ~ .atl-tabs label[for="f-get"],
+#f-spend:checked ~ .atl-tabs label[for="f-spend"],
+#f-run:checked ~ .atl-tabs label[for="f-run"],
+#f-learn:checked ~ .atl-tabs label[for="f-learn"] { background: #ff7a1a; color: #1a0a00; }
+#f-all:checked ~ .atl-tabs label[for="f-all"] b,
+#f-wallets:checked ~ .atl-tabs label[for="f-wallets"] b,
+#f-get:checked ~ .atl-tabs label[for="f-get"] b,
+#f-spend:checked ~ .atl-tabs label[for="f-spend"] b,
+#f-run:checked ~ .atl-tabs label[for="f-run"] b,
+#f-learn:checked ~ .atl-tabs label[for="f-learn"] b { background: rgba(0,0,0,0.18); color: #1a0a00; }
+#f-all:focus-visible ~ .atl-tabs label[for="f-all"],
+#f-wallets:focus-visible ~ .atl-tabs label[for="f-wallets"],
+#f-get:focus-visible ~ .atl-tabs label[for="f-get"],
+#f-spend:focus-visible ~ .atl-tabs label[for="f-spend"],
+#f-run:focus-visible ~ .atl-tabs label[for="f-run"],
+#f-learn:focus-visible ~ .atl-tabs label[for="f-learn"] { outline: 2px solid var(--gold); outline-offset: 2px; }
+#f-wallets:checked ~ .atl-secs .atl-sec:not(#wallets),
+#f-get:checked ~ .atl-secs .atl-sec:not(#get),
+#f-spend:checked ~ .atl-secs .atl-sec:not(#spend),
+#f-run:checked ~ .atl-secs .atl-sec:not(#run),
+#f-learn:checked ~ .atl-secs .atl-sec:not(#learn) { display: none; }
+.atl-sec { scroll-margin-top: 20px; }
+.atl-sh { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin: 22px 0 10px; }
+.atl-ct { font-size: 19px; font-weight: 700; margin: 0; }
+.atl-cs { color: var(--muted); font-size: 13px; }
+.atl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+.atl-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px 15px; transition: border-color 0.15s; }
+.atl-card:hover { border-color: #3a4770; }
+.atl-card.tf { border-color: rgba(255, 122, 26, 0.55); }
+.atl-in { font-weight: 600; font-size: 15px; display: flex; justify-content: space-between; color: var(--text); text-decoration: none; }
 .atl-in:hover { color: var(--gold); }
 .atl-in span { color: var(--muted); }
 .atl-id { color: var(--muted); font-size: 12.5px; margin-top: 2px; line-height: 1.45; }

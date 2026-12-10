@@ -16,7 +16,7 @@ export default function Header({ showRoutes = false }: { showRoutes?: boolean })
         <nav className="main-nav">
           <Link href="/" className="nav-link">Swap</Link>
           <Link href="/order" className="nav-link">Order status</Link>
-          <Link href="/monero" className="nav-link">Monero Atlas</Link>
+          <Link href="/monero" className="nav-link nav-hot">Monero Atlas <span className="nav-new">NEW</span></Link>
           <Link href="/blog" className="nav-link">Blog</Link>
           <Link href="/faq" className="nav-link">FAQ</Link>
           {showRoutes && (

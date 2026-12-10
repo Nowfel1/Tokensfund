@@ -108,6 +108,8 @@ const SECTIONS: Section[] = [
   },
 ];
 
+const TOTAL = SECTIONS.reduce((n, s) => n + s.entries.length, 0);
+
 export default function MoneroAtlas() {
   return (
     <main className="wrap">
@@ -133,32 +135,44 @@ export default function MoneroAtlas() {
           </div>
         </div>
 
-        <nav className="atl-chips" aria-label="Sections">
-          {SECTIONS.map((s) => (
-            <a key={s.id} href={"#" + s.id} className="atl-chip">{s.title}</a>
-          ))}
-        </nav>
+        {/* Filter tabs. Plain radio buttons + CSS (no JavaScript), so they work
+            with JS off and over Tor. Styles live in app/globals.css (.atl-r / .atl-tab). */}
+        <input type="radio" name="atl-f" id="f-all" className="atl-r" defaultChecked />
+        {SECTIONS.map((s) => (
+          <input key={s.id} type="radio" name="atl-f" id={"f-" + s.id} className="atl-r" />
+        ))}
 
-        <div className="atl-grid">
+        <div className="atl-tabs" role="group" aria-label="Filter by category">
+          <label htmlFor="f-all" className="atl-tab">All <b>{TOTAL}</b></label>
           {SECTIONS.map((s) => (
-            <div key={s.id} id={s.id} className="atl-cat">
-              <h2 className="atl-ct">{s.title}</h2>
-              <div className="atl-cs">{s.sub}</div>
-              {s.entries.map((e) => (
-                <div key={e.name} className="atl-it">
-                  {e.internal ? (
-                    <Link href={e.url} className="atl-in">{e.name}<span>→</span></Link>
-                  ) : (
-                    <a href={e.url} className="atl-in" target="_blank" rel="noopener noreferrer nofollow">{e.name}<span>↗</span></a>
-                  )}
-                  <div className="atl-id">{e.text}</div>
-                  {e.tags.length > 0 && (
-                    <div className="atl-tg">
-                      {e.tags.map((t) => <span key={t} className={"atl-t " + TAGS[t].cls}>{TAGS[t].label}</span>)}
-                    </div>
-                  )}
-                </div>
-              ))}
+            <label key={s.id} htmlFor={"f-" + s.id} className="atl-tab">{s.title} <b>{s.entries.length}</b></label>
+          ))}
+        </div>
+
+        <div className="atl-secs">
+          {SECTIONS.map((s) => (
+            <div key={s.id} id={s.id} className="atl-sec">
+              <div className="atl-sh">
+                <h2 className="atl-ct">{s.title}</h2>
+                <span className="atl-cs">{s.sub}</span>
+              </div>
+              <div className="atl-grid">
+                {s.entries.map((e) => (
+                  <div key={e.name} className={"atl-card" + (e.internal ? " tf" : "")}>
+                    {e.internal ? (
+                      <Link href={e.url} className="atl-in">{e.name}<span>→</span></Link>
+                    ) : (
+                      <a href={e.url} className="atl-in" target="_blank" rel="noopener noreferrer nofollow">{e.name}<span>↗</span></a>
+                    )}
+                    <div className="atl-id">{e.text}</div>
+                    {e.tags.length > 0 && (
+                      <div className="atl-tg">
+                        {e.tags.map((t) => <span key={t} className={"atl-t " + TAGS[t].cls}>{TAGS[t].label}</span>)}
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
             </div>
           ))}
         </div>
