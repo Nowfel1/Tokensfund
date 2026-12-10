@@ -13,6 +13,7 @@ const SECTIONS = [
   { href: "/", label: "Swap — compare every route, best rate wins" },
   { href: "/order", label: "Order status — look up a swap by its order code" },
   { href: "/blog", label: "Blog — guides, market analysis and regulation coverage" },
+  { href: "/lite", label: "No-JavaScript swap — the same routes with plain forms, for Tor Browser" },
   { href: "/faq", label: "FAQ — how TokensFund works, fees, and privacy" },
   { href: "/terms", label: "Terms of Service" },
   { href: "/privacy", label: "Privacy Policy" },

@@ -8,11 +8,18 @@ import { LIVE_PROVIDERS } from "@/lib/assets";
 
 type Costs = Record<string, Record<string, number | null>>;
 
-const ALL_ROUTES: { id: ProviderId; name: string; type: string; holds: string }[] = [
-  { id: "thorchain", name: "THORChain", type: "Protocol", holds: "No" },
-  { id: "cce", name: "CCE.Cash", type: "Instant exchanger", holds: "Briefly" },
-  { id: "changee", name: "Changee", type: "Instant exchanger", holds: "Briefly" },
+// kyc: "none" = a protocol with no company that could ask for ID;
+// "aml" = no KYC for standard swaps, but a company runs it and may hold a
+// deposit it flags for checks (true of every instant exchanger).
+const ALL_ROUTES: { id: ProviderId; name: string; type: string; holds: string; kyc: "none" | "aml" }[] = [
+  { id: "thorchain", name: "THORChain", type: "Protocol", holds: "No", kyc: "none" },
+  { id: "cce", name: "CCE.Cash", type: "Instant exchanger", holds: "Briefly", kyc: "aml" },
+  { id: "changee", name: "Changee", type: "Instant exchanger", holds: "Briefly", kyc: "aml" },
 ];
+const KYC_TAG = {
+  none: { label: "Never KYC", title: "A decentralised protocol: there is no company that could ask for ID or hold your deposit." },
+  aml: { label: "No KYC · AML checks possible", title: "No ID for standard swaps. As with any instant exchanger, a company runs it and may hold a deposit it flags for anti-money-laundering checks." },
+} as const;
 // Only routes listed in LIVE_PROVIDERS (lib/assets.ts) appear in the table.
 const ROUTES = ALL_ROUTES.filter((r) => LIVE_PROVIDERS.includes(r.id));
 
@@ -44,9 +51,11 @@ function ago(iso: string) {
   return mins < 1 ? "just now" : `${mins} min ago`;
 }
 
-export default function RouteCosts() {
-  const [costs, setCosts] = useState<Costs | null>(null);
-  const [updatedAt, setUpdatedAt] = useState<string | null>(null);
+export default function RouteCosts({ initial }: { initial?: { costs: Costs; updatedAt: string } | null }) {
+  // Server-rendered costs (if the homepage got them) show straight away; the
+  // live fetch below then refreshes them.
+  const [costs, setCosts] = useState<Costs | null>(initial?.costs ?? null);
+  const [updatedAt, setUpdatedAt] = useState<string | null>(initial?.updatedAt ?? null);
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
@@ -102,6 +111,7 @@ export default function RouteCosts() {
               <span>
                 <span className="rc-name">{r.name}</span>
                 <span className="rc-type">{r.type}</span>
+                <span className={"rc-kyc rc-kyc-" + r.kyc} title={KYC_TAG[r.kyc].title}>{KYC_TAG[r.kyc].label}</span>
               </span>
               <span className="rc-coins-col">
                 {badges.map((c) => (
@@ -143,6 +153,8 @@ export default function RouteCosts() {
       <p className="rc-note">
         Cost is what you pay versus the market price for a 0.01 BTC swap, with every fee included.
         Green marks the cheapest route; a dash means that route couldn&apos;t give a quote just now.
+        TokensFund itself never holds your funds or asks for ID; &quot;Holds funds&quot; is about the route.
+        Instant exchangers need no KYC for standard swaps but, like any company, may hold a deposit they flag for checks.
         {showGuarantee &&
           " Guarantee is collateral a provider has deposited with TokensFund: if it fails to complete a swap made here, the affected user is compensated from that deposit. A dash in that column means no deposit has been made. Protocols need no guarantee, as no company holds funds."}
       </p>

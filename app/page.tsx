@@ -5,8 +5,10 @@ import { POSTS } from "@/lib/posts";
 import SwapTerminal from "@/components/SwapTerminal";
 import RateTicker from "@/components/RateTicker";
 import RouteCosts from "@/components/RouteCosts";
+import { computeRouteCostsWithin } from "@/lib/routeCosts";
 import { FEE_PROMO_ACTIVE, FEE_PROMO_LINE, FEE_STEP } from "@/lib/fees";
 import { PROVIDERS_AND, PROVIDER_INFO, LIVE_PROVIDERS_ORDERED } from "@/lib/providerNames";
+import { ASSETS, LIVE_PROVIDERS } from "@/lib/assets";
 
 export const metadata = {
   alternates: { canonical: "/" },
@@ -31,7 +33,14 @@ const LATEST_POSTS = POSTS.slice(0, 2).map((p) => ({
   href: "/blog/" + p.slug,
 }));
 
-export default function Home() {
+// Rebuild the page at most every 5 minutes, so it carries recent route costs.
+export const revalidate = 300;
+
+export default async function Home() {
+  // Latest route costs, rendered into the page so the table is never empty on
+  // first load. Gives up after 8 seconds; the table then loads them live.
+  const rc = await computeRouteCostsWithin(8000);
+  const initialCosts = rc && Object.keys(rc.costs).length ? { costs: rc.costs, updatedAt: rc.updatedAt } : null;
   return (
     <main className="wrap">
       <Header showRoutes />
@@ -51,7 +60,7 @@ export default function Home() {
           </h1>
           <p className="sub">
             TokensFund compares {PROVIDERS_AND} live, then routes your
-            swap to the best price. No account. No KYC. Funds never touch our hands.
+            swap to the best price. No account. No KYC. TokensFund never holds your funds.
           </p>
           {FEE_PROMO_ACTIVE && <div className="fee-promo">{FEE_PROMO_LINE}</div>}
           <div className="hero-ctas">
@@ -59,9 +68,9 @@ export default function Home() {
             <a href="#how" className="btn-ghost">How it works</a>
           </div>
           <div className="hero-2col-stats">
-            <div className="h2c-stat"><span className="num">5</span><span className="lbl">routes</span></div>
+            <div className="h2c-stat"><span className="num">{LIVE_PROVIDERS.length}</span><span className="lbl">routes</span></div>
             <div className="h2c-div" />
-            <div className="h2c-stat"><span className="num">15+</span><span className="lbl">assets</span></div>
+            <div className="h2c-stat"><span className="num">{ASSETS.length}</span><span className="lbl">assets</span></div>
             <div className="h2c-div" />
             <div className="h2c-stat"><span className="num ok">0</span><span className="lbl">accounts</span></div>
           </div>
@@ -82,7 +91,7 @@ export default function Home() {
         ))}
       </div>
 
-      <RouteCosts />
+      <RouteCosts initial={initialCosts} />
 
       <section className="hiw2" id="how">
         <p className="hiw2-label">HOW IT WORKS</p>
@@ -91,7 +100,7 @@ export default function Home() {
           <div className="hiw2-card">
             <span className="hiw2-step">STEP 01</span>
             <h3>Pick your pair</h3>
-            <p>Choose what you send and what you receive — 15+ assets across major chains, privacy coins included.</p>
+            <p>Choose what you send and what you receive — {ASSETS.length} assets across major chains, privacy coins included.</p>
           </div>
           <div className="hiw2-card">
             <span className="hiw2-step">STEP 02</span>

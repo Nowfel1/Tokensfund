@@ -21,7 +21,7 @@ export const GUARANTEES: Partial<Record<ProviderId, Guarantee>> = {};
 
 /** Keep the Guarantee column visible even while every entry is a dash.
  *  Set to false to hide the column entirely. */
-export const SHOW_GUARANTEE_COLUMN = true;
+export const SHOW_GUARANTEE_COLUMN = false;
 
 export function activeGuarantees(): Partial<Record<ProviderId, Guarantee>> {
   const out: Partial<Record<ProviderId, Guarantee>> = {};

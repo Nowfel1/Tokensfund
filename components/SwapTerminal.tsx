@@ -477,10 +477,12 @@ export default function SwapTerminal({
         {eligible.length > 0 && !result && (
           <div className="route-strip">
             <div className="route-strip-left">
-              <span className="route-strip-mark">{liveLoading ? "\u00B7\u00B7" : PROVIDER_INITIAL[eligible[0]]}</span>
+              <span className="route-strip-mark">{liveLoading ? "\u00B7\u00B7" : "\u21C4"}</span>
               <div>
-                <div className="route-strip-name">{liveLoading ? "Finding best route..." : "Best of " + eligible.length + " routes"}</div>
-                <div className="route-strip-meta">Compare to lock in the top rate</div>
+                <div className="route-strip-name">
+                  {liveLoading ? "Finding best route..." : eligible.length === 1 ? "1 route supports this pair" : eligible.length + " routes support this pair"}
+                </div>
+                <div className="route-strip-meta">Compare to see each route&apos;s rate and lock in the best</div>
               </div>
             </div>
           </div>
