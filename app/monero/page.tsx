@@ -1,0 +1,181 @@
+import Header from "@/components/Header";
+import Link from "next/link";
+
+// Monero Atlas — a curated, reviewed map of the Monero ecosystem.
+//
+// Editing rules (keep them, they are the page's promise):
+//  - List a service only if it has run for 6+ months with a public track record.
+//  - Mark KYC honestly. Review every entry each quarter; remove anything dead.
+//  - Never sell a listing. If one is ever paid, label it "Sponsored".
+// Last full review: December 2026.
+
+export const metadata = {
+  title: "Monero Atlas — Wallets, Where to Get XMR and Where to Spend It",
+  description:
+    "A curated map of the Monero ecosystem: wallets, ways to get XMR without an exchange, services that accept Monero, and tools to run it yourself. Every pick labelled for KYC and reviewed quarterly. No paid listings.",
+  keywords: [
+    "Monero ecosystem",
+    "where to spend Monero",
+    "best Monero wallet",
+    "how to get XMR without exchange",
+    "services that accept Monero",
+  ],
+  alternates: { canonical: "/monero" },
+  openGraph: {
+    type: "website",
+    url: "/monero",
+    title: "Monero Atlas — everything you need to live on Monero",
+    description: "Wallets, ways to get XMR, places that accept it and tools to run it. Curated, labelled for KYC, no paid listings.",
+    images: [{ url: "https://tokensfund.xyz/og-monero-atlas.png", width: 1200, height: 630 }],
+  },
+};
+
+type Tag = "nokyc" | "email" | "kycvaries" | "oss" | "desktop" | "mobile" | "hardware" | "caution";
+const TAGS: Record<Tag, { label: string; cls: string }> = {
+  nokyc: { label: "No KYC", cls: "ok" },
+  email: { label: "Email only", cls: "ok" },
+  kycvaries: { label: "KYC varies", cls: "warn" },
+  caution: { label: "Check status first", cls: "bad" },
+  oss: { label: "Open source", cls: "" },
+  desktop: { label: "Desktop", cls: "" },
+  mobile: { label: "Mobile", cls: "" },
+  hardware: { label: "Hardware", cls: "" },
+};
+
+type Entry = { name: string; url: string; text: string; tags: Tag[]; internal?: boolean };
+type Section = { id: string; title: string; sub: string; entries: Entry[] };
+
+const SECTIONS: Section[] = [
+  {
+    id: "wallets",
+    title: "Wallets",
+    sub: "Hold your own keys",
+    entries: [
+      { name: "Monero GUI & CLI", url: "https://www.getmonero.org/downloads/", text: "The official wallets from the Monero project. Can run your own node.", tags: ["oss", "desktop"] },
+      { name: "Feather Wallet", url: "https://featherwallet.org/", text: "Lightweight, privacy-focused desktop wallet with Tor support.", tags: ["oss", "desktop"] },
+      { name: "Cake Wallet", url: "https://cakewallet.com/", text: "Popular mobile wallet for iOS and Android, with built-in swaps.", tags: ["oss", "mobile"] },
+      { name: "Monerujo", url: "https://www.monerujo.io/", text: "Long-running Android-only Monero wallet.", tags: ["oss", "mobile"] },
+      { name: "Trezor Safe 3 / Safe 5", url: "https://trezor.io/coins/detail/monero", text: "Hardware wallet that keeps your spend key offline. Used through Monero GUI, CLI or Cake Wallet, not Trezor Suite.", tags: ["hardware"] },
+    ],
+  },
+  {
+    id: "get",
+    title: "Get XMR",
+    sub: "Swap or trade without an exchange account",
+    entries: [
+      { name: "TokensFund", url: "/swap/btc-to-xmr", text: "Compare routes, including a decentralised protocol. 0% TokensFund fee, order tracking, Tor mirror.", tags: ["nokyc"], internal: true },
+      { name: "Trocador", url: "https://trocador.app/", text: "Aggregator comparing 20+ instant exchanges, with a KYC rating for each.", tags: ["kycvaries"] },
+      { name: "OrangeFren", url: "https://orangefren.com/", text: "Rate directory covering instant exchanges, atomic swaps and P2P options.", tags: ["kycvaries"] },
+      { name: "eigenwallet", url: "https://github.com/eigenwallet", text: "Trustless BTC ↔ XMR atomic swaps (formerly UnstoppableSwap). Slower, but no middleman at all.", tags: ["nokyc", "oss", "desktop"] },
+      { name: "Bisq", url: "https://bisq.network/", text: "Peer-to-peer exchange app that trades XMR against BTC, with security deposits from both sides.", tags: ["nokyc", "oss", "desktop"] },
+      { name: "Haveno networks", url: "https://haveno.exchange/", text: "Monero-native P2P markets. One network was exploited in 2026, so check a network's status before using it.", tags: ["nokyc", "oss", "caution"] },
+    ],
+  },
+  {
+    id: "spend",
+    title: "Spend XMR",
+    sub: "Services that accept Monero",
+    entries: [
+      { name: "Mullvad VPN", url: "https://mullvad.net/", text: "Account number only, no email. Monero accepted on the account page, with a crypto discount.", tags: ["nokyc"] },
+      { name: "IVPN", url: "https://www.ivpn.net/", text: "Audited VPN that runs its own Monero wallet and node.", tags: ["nokyc"] },
+      { name: "Njalla", url: "https://njal.la/", text: "Registers domains in its own name so you stay out of WHOIS. Domains and VPS paid in Monero.", tags: ["email"] },
+      { name: "Cake Pay", url: "https://cakepay.com/", text: "Gift cards for thousands of merchants, paid in XMR, sold at face value.", tags: ["email"] },
+      { name: "Coincards", url: "https://coincards.com/", text: "Standalone gift card shop that accepts Monero directly.", tags: ["email"] },
+    ],
+  },
+  {
+    id: "run",
+    title: "Run Monero",
+    sub: "Strengthen the network and your own privacy",
+    entries: [
+      { name: "Run your own node", url: "https://www.getmonero.org/resources/user-guides/", text: "The most private way to use Monero: your wallet talks only to your node.", tags: ["oss"] },
+      { name: "P2Pool", url: "https://p2pool.io/", text: "Decentralised mining pool with no operator and no fees.", tags: ["oss"] },
+      { name: "monero.fail", url: "https://monero.fail/", text: "Live list of public remote nodes, for when you can't run your own.", tags: [] },
+      { name: "xmrchain.net", url: "https://xmrchain.net/", text: "Open-source Monero block explorer.", tags: ["oss"] },
+    ],
+  },
+  {
+    id: "learn",
+    title: "Learn",
+    sub: "Understand what you're using",
+    entries: [
+      { name: "getmonero.org", url: "https://www.getmonero.org/", text: "The official site: guides, FAQ and the Monero research papers.", tags: [] },
+      { name: "Mastering Monero", url: "https://masteringmonero.com/", text: "Free book explaining how Monero works, from basics to cryptography.", tags: [] },
+      { name: "r/Monero", url: "https://www.reddit.com/r/Monero/", text: "The largest Monero community forum.", tags: [] },
+      { name: "Monerica", url: "https://monerica.com/", text: "The full Monero directory, with hundreds of listings.", tags: [] },
+      { name: "KYCNOT.me", url: "https://kycnot.me/", text: "Directory of services that don't require ID, with notes on each.", tags: [] },
+    ],
+  },
+];
+
+export default function MoneroAtlas() {
+  return (
+    <main className="wrap">
+      <Header />
+      <section className="atl">
+        <div className="atl-k">MONERO ATLAS</div>
+        <h1 className="atl-h">Everything you need to <span>live on Monero</span></h1>
+        <p className="atl-p">
+          A curated map of the Monero ecosystem: wallets, ways to get XMR, places that accept it, and
+          tools to run it yourself. Every pick is checked, labelled for KYC, and reviewed every quarter.
+          No paid listings.
+        </p>
+
+        <div className="atl-get">
+          <div>
+            <div className="atl-get-t">Need XMR first?</div>
+            <div className="atl-get-s">Swap from BTC, USDT, ETH and more. No account, 0% TokensFund fee.</div>
+          </div>
+          <div className="atl-get-b">
+            <Link href="/swap/btc-to-xmr" className="atl-bt">BTC → XMR</Link>
+            <Link href="/swap/usdt-trc20-to-xmr" className="atl-bt o">USDT → XMR</Link>
+            <Link href="/swap/eth-to-xmr" className="atl-bt o">ETH → XMR</Link>
+          </div>
+        </div>
+
+        <nav className="atl-chips" aria-label="Sections">
+          {SECTIONS.map((s) => (
+            <a key={s.id} href={"#" + s.id} className="atl-chip">{s.title}</a>
+          ))}
+        </nav>
+
+        <div className="atl-grid">
+          {SECTIONS.map((s) => (
+            <div key={s.id} id={s.id} className="atl-cat">
+              <h2 className="atl-ct">{s.title}</h2>
+              <div className="atl-cs">{s.sub}</div>
+              {s.entries.map((e) => (
+                <div key={e.name} className="atl-it">
+                  {e.internal ? (
+                    <Link href={e.url} className="atl-in">{e.name}<span>→</span></Link>
+                  ) : (
+                    <a href={e.url} className="atl-in" target="_blank" rel="noopener noreferrer nofollow">{e.name}<span>↗</span></a>
+                  )}
+                  <div className="atl-id">{e.text}</div>
+                  {e.tags.length > 0 && (
+                    <div className="atl-tg">
+                      {e.tags.map((t) => <span key={t} className={"atl-t " + TAGS[t].cls}>{TAGS[t].label}</span>)}
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+
+        <div className="atl-foot">
+          <p>
+            <b>Want the full list?</b> <a href="https://monerica.com/" target="_blank" rel="noopener noreferrer">Monerica</a> and{" "}
+            <a href="https://kycnot.me/" target="_blank" rel="noopener noreferrer">KYCNOT.me</a> keep complete directories.
+            Suggest a service on <a href="https://t.me/Tokensfund" target="_blank" rel="noopener noreferrer">Telegram</a>. A listing here is never sold.
+          </p>
+          <p>
+            Links to other services are for information only. TokensFund isn&apos;t affiliated with them and
+            can&apos;t vouch for their future conduct. Check each service yourself, and start with small
+            amounts. Last reviewed December 2026.
+          </p>
+        </div>
+      </section>
+    </main>
+  );
+}
