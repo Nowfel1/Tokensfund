@@ -110,6 +110,21 @@ export const ASSETS: CanonicalAsset[] = [
     },
   },
   {
+    // Added Dec 2026. THORChain's TRON pool, CCE.Cash (same TRON chain name as
+    // USDT TRC-20) and Changee. A route with a wrong code just shows as
+    // unavailable, so check each one quotes after deploying.
+    id: "TRX",
+    symbol: "TRX",
+    name: "Tron",
+    chain: "Tron",
+    decimals: 6,
+    providerIds: {
+      thorchain: { asset: "TRON.TRX", decimals: 8 },
+      cce: { abbr: "TRX", chain: "TRON" },
+      changee: { ticker: "TRX" },
+    },
+  },
+  {
     id: "USDT_TRC20",
     symbol: "USDT",
     name: "Tether (Tron)",

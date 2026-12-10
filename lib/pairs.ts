@@ -400,6 +400,13 @@ const COINS: Record<string, CoinFacts> = {
     addressTip: "Gram is received at a TON network address starting with UQ or EQ. If you're receiving to an exchange account, it will need a comment/memo — sending to your own wallet avoids that problem.",
     addressShort: "a TON network address starting with UQ or EQ",
   },
+  TRX: {
+    sym: "TRX", label: "Tron (TRX)", slug: "trx",
+    confirm: "about a minute",
+    sendTip: "TRX transfers confirm in about a minute. If the deposit screen shows a memo, your wallet must support Tron memos — check before sending.",
+    addressTip: "TRX is received at a Tron address starting with T — the same format as TRC-20 USDT.",
+    addressShort: "a Tron address starting with T",
+  },
   BNB: {
     sym: "BNB", label: "BNB (BNB Smart Chain)", slug: "bnb",
     confirm: "under a minute",
@@ -447,6 +454,10 @@ const GENERATED: Array<[from: string, to: string, why: string]> = [
   ["BTC", "TON", "Gets you Gram for the Telegram ecosystem straight from a Bitcoin wallet."],
   ["TON", "BTC", "Moves Gram into Bitcoin without an exchange."],
   ["BNB", "BTC", "Moves BNB off BNB Smart Chain and into Bitcoin."],
+  ["TRX", "XMR", "Moves Tron into Monero, wallet to wallet."],
+  ["TRX", "BTC", "Moves Tron into Bitcoin without an exchange."],
+  ["BTC", "TRX", "Gets you TRX for cheap Tron transfers straight from a Bitcoin wallet."],
+  ["TRX", "USDT_TRC20", "Swaps TRX for USDT on the same Tron network."],
   ["ETH", "SOL", "Moves between Ethereum and Solana without using a bridge."],
   ["SOL", "ETH", "Moves between Solana and Ethereum without using a bridge."],
 ];

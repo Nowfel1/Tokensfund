@@ -632,6 +632,8 @@ export default function SwapTerminal({
                 ? " On the XRP Ledger it goes in the payment's Memo field — a destination tag is not the same thing and won't work."
                 : ["BTC", "LTC", "DOGE"].includes(fromId)
                 ? " It goes in an OP_RETURN output, which your wallet may call a memo or message field."
+                : fromId === "TRX"
+                ? " On Tron it goes in the transaction's memo (note) field — check your wallet supports it before sending."
                 : " Use your wallet's memo field."}
             </p>
           )}
@@ -653,7 +655,7 @@ export default function SwapTerminal({
 // in lib/assets.ts adds it here automatically.
 const NATIVE: Record<string, boolean> = {
   BTC: true, ETH: true, XMR: true, ZEC: true, SOL: true, XRP: true,
-  DOGE: true, LTC: true, BNB: true, TON: true,
+  DOGE: true, LTC: true, BNB: true, TON: true, TRX: true,
 };
 const CHAIN_LABEL: Record<string, string> = { "BNB Smart Chain": "BNB Chain" };
 const CHAIN_STYLE: Record<string, { color: string; glyph: string }> = {
