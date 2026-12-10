@@ -12,6 +12,13 @@ export interface PostMeta {
 
 export const POSTS: PostMeta[] = [
     {
+    slug: "no-kyc-monero-swap-aggregators-compared-2026",
+    title: "Trocador, OrangeFren or TokensFund? No-KYC Monero Swap Aggregators Compared",
+    date: "December 10, 2026",
+    description: "An honest comparison of three no-KYC Monero swap aggregators: how each works, where each is strongest, and what to check before you send.",
+    tag: "Guides",
+  },
+    {
     slug: "bitcoin-quantum-sell-off-december-2026",
     title: "Bitcoin Fell 15% on a Quantum Warning. Here's What Actually Changed",
     date: "December 3, 2026",
