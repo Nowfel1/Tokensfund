@@ -30,13 +30,14 @@ export const metadata = {
   },
 };
 
-type Tag = "nokyc" | "email" | "kycvaries" | "oss" | "desktop" | "mobile" | "hardware" | "caution";
+type Tag = "nokyc" | "email" | "kycvaries" | "oss" | "browser" | "desktop" | "mobile" | "hardware" | "caution";
 const TAGS: Record<Tag, { label: string; cls: string }> = {
   nokyc: { label: "No KYC", cls: "ok" },
   email: { label: "Email only", cls: "ok" },
   kycvaries: { label: "KYC varies", cls: "warn" },
   caution: { label: "Check status first", cls: "bad" },
   oss: { label: "Open source", cls: "" },
+  browser: { label: "Browser", cls: "" },
   desktop: { label: "Desktop", cls: "" },
   mobile: { label: "Mobile", cls: "" },
   hardware: { label: "Hardware", cls: "" },
@@ -66,7 +67,7 @@ const SECTIONS: Section[] = [
       { name: "TokensFund", url: "/swap/btc-to-xmr", text: "Compare routes, including a decentralised protocol. 0% TokensFund fee, order tracking, Tor mirror.", tags: ["nokyc"], internal: true },
       { name: "Trocador", url: "https://trocador.app/", text: "Aggregator comparing 20+ instant exchanges, with a KYC rating for each.", tags: ["kycvaries"] },
       { name: "OrangeFren", url: "https://orangefren.com/", text: "Rate directory covering instant exchanges, atomic swaps and P2P options.", tags: ["kycvaries"] },
-      { name: "eigenwallet", url: "https://github.com/eigenwallet", text: "Trustless BTC ↔ XMR atomic swaps (formerly UnstoppableSwap). Slower, but no middleman at all.", tags: ["nokyc", "oss", "desktop"] },
+      { name: "eigenwallet", url: "https://eigenwallet.org/", text: "Trustless BTC → XMR atomic swaps, formerly UnstoppableSwap. New: a Firefox and Tor Browser extension, so you can start a swap on atomic.orangefren.com. Swaps complete or refund. Keep the browser open until done. Desktop app too.", tags: ["nokyc", "oss", "browser", "desktop"] },
       { name: "Bisq", url: "https://bisq.network/", text: "Peer-to-peer exchange app that trades XMR against BTC, with security deposits from both sides.", tags: ["nokyc", "oss", "desktop"] },
       { name: "Haveno networks", url: "https://haveno.exchange/", text: "Monero-native P2P markets. One network was exploited in 2026, so check a network's status before using it.", tags: ["nokyc", "oss", "caution"] },
     ],
