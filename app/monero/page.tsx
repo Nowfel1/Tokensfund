@@ -184,7 +184,7 @@ export default function MoneroAtlas() {
           <p>
             <b>Want the full list?</b> <a href="https://monerica.com/" target="_blank" rel="noopener noreferrer">Monerica</a> and{" "}
             <a href="https://kycnot.me/" target="_blank" rel="noopener noreferrer">KYCNOT.me</a> keep complete directories.
-            Suggest a service on <a href="https://t.me/Tokensfund" target="_blank" rel="noopener noreferrer">Telegram</a>. A listing here is never sold.
+            Suggest a service on <a href="https://t.me/Tokensfund" target="_blank" rel="noopener noreferrer">Telegram</a>.
           </p>
           <p>
             Links to other services are for information only. TokensFund isn&apos;t affiliated with them and
