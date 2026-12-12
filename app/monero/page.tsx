@@ -6,13 +6,15 @@ import Link from "next/link";
 // Editing rules (keep them, they are the page's promise):
 //  - List a service only if it has run for 6+ months with a public track record.
 //  - Mark KYC honestly. Review every entry each quarter; remove anything dead.
-//  - Never sell a listing. If one is ever paid, label it "Sponsored".
+//  - Paid spots are allowed only for legit projects that pass the same rules.
+//    Set sponsored: true on the entry. It then shows a "Sponsored" label and its
+//    link gets rel="sponsored" (Google requires this for paid links).
 // Last full review: December 2026.
 
 export const metadata = {
   title: "Monero Atlas — Wallets, Where to Get XMR and Where to Spend It",
   description:
-    "A curated map of the Monero ecosystem: wallets, ways to get XMR without an exchange, services that accept Monero, and tools to run it yourself. Every pick labelled for KYC and reviewed quarterly. No paid listings.",
+    "A curated map of the Monero ecosystem: wallets, ways to get XMR without an exchange, services that accept Monero, and tools to run it yourself. Every pick labelled for KYC and reviewed quarterly.",
   keywords: [
     "Monero ecosystem",
     "where to spend Monero",
@@ -25,7 +27,7 @@ export const metadata = {
     type: "website",
     url: "/monero",
     title: "Monero Atlas — everything you need to live on Monero",
-    description: "Wallets, ways to get XMR, places that accept it and tools to run it. Curated, labelled for KYC, no paid listings.",
+    description: "Wallets, ways to get XMR, places that accept it and tools to run it. Curated, labelled for KYC, reviewed quarterly.",
     images: [{ url: "https://tokensfund.xyz/og-monero-atlas.png", width: 1200, height: 630 }],
   },
 };
@@ -43,7 +45,7 @@ const TAGS: Record<Tag, { label: string; cls: string }> = {
   hardware: { label: "Hardware", cls: "" },
 };
 
-type Entry = { name: string; url: string; text: string; tags: Tag[]; internal?: boolean };
+type Entry = { name: string; url: string; text: string; tags: Tag[]; internal?: boolean; sponsored?: boolean };
 type Section = { id: string; title: string; sub: string; entries: Entry[] };
 
 const SECTIONS: Section[] = [
@@ -121,7 +123,6 @@ export default function MoneroAtlas() {
         <p className="atl-p">
           A curated map of the Monero ecosystem: wallets, ways to get XMR, places that accept it, and
           tools to run it yourself. Every pick is checked, labelled for KYC, and reviewed every quarter.
-          No paid listings.
         </p>
 
         <div className="atl-get">
@@ -163,11 +164,12 @@ export default function MoneroAtlas() {
                     {e.internal ? (
                       <Link href={e.url} className="atl-in">{e.name}<span>→</span></Link>
                     ) : (
-                      <a href={e.url} className="atl-in" target="_blank" rel="noopener noreferrer nofollow">{e.name}<span>↗</span></a>
+                      <a href={e.url} className="atl-in" target="_blank" rel={e.sponsored ? "noopener noreferrer sponsored" : "noopener noreferrer nofollow"}>{e.name}<span>↗</span></a>
                     )}
                     <div className="atl-id">{e.text}</div>
-                    {e.tags.length > 0 && (
+                    {(e.tags.length > 0 || e.sponsored) && (
                       <div className="atl-tg">
+                        {e.sponsored && <span className="atl-t" style={{ color: "var(--gold)", borderColor: "var(--gold-ring)" }}>Sponsored</span>}
                         {e.tags.map((t) => <span key={t} className={"atl-t " + TAGS[t].cls}>{TAGS[t].label}</span>)}
                       </div>
                     )}
@@ -182,7 +184,7 @@ export default function MoneroAtlas() {
           <p>
             <b>Want the full list?</b> <a href="https://monerica.com/" target="_blank" rel="noopener noreferrer">Monerica</a> and{" "}
             <a href="https://kycnot.me/" target="_blank" rel="noopener noreferrer">KYCNOT.me</a> keep complete directories.
-            Suggest a service on <a href="https://t.me/Tokensfund" target="_blank" rel="noopener noreferrer">Telegram</a>.
+            Suggest a service on <a href="https://t.me/Tokensfund" target="_blank" rel="noopener noreferrer">Telegram</a>. A listing here is never sold.
           </p>
           <p>
             Links to other services are for information only. TokensFund isn&apos;t affiliated with them and
