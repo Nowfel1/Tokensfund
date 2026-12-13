@@ -12,13 +12,13 @@ export const metadata = {
     url: "/terms",
     title: "Terms of Service — TokensFund",
     description: "The terms governing use of TokensFund's non-custodial swap aggregator.",
-    images: [{ url: "https://tokensfund.xyz/og-image.png", width: 1200, height: 630 }],
+    images: [{ url: "https://tokensfund.xyz/og-image-v2.png", width: 1200, height: 630 }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Terms of Service — TokensFund",
     description: "The terms governing use of TokensFund's non-custodial swap aggregator.",
-    images: ["https://tokensfund.xyz/og-image.png"],
+    images: ["https://tokensfund.xyz/og-image-v2.png"],
   },
 };
 

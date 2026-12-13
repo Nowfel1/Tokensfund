@@ -19,7 +19,7 @@ export const metadata = {
       `Every TokensFund swap runs on established, non-custodial routes: ${PROVIDERS_AND}.`,
     images: [
       {
-        url: "https://tokensfund.xyz/og-image.png",
+        url: "https://tokensfund.xyz/og-image-v2.png",
         width: 1200,
         height: 630,
         alt: "TokensFund — Powered By",
@@ -31,7 +31,7 @@ export const metadata = {
     title: "Powered By — The Protocols Behind TokensFund",
     description:
       `Every TokensFund swap runs on established, non-custodial routes: ${PROVIDERS_AND}.`,
-    images: ["https://tokensfund.xyz/og-image.png"],
+    images: ["https://tokensfund.xyz/og-image-v2.png"],
   },
 };
 

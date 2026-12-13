@@ -11,13 +11,13 @@ export const metadata = {
     url: "/privacy",
     title: "Privacy Policy — TokensFund",
     description: "No account, no KYC, minimal data collection. Here's exactly what we process and why.",
-    images: [{ url: "https://tokensfund.xyz/og-image.png", width: 1200, height: 630 }],
+    images: [{ url: "https://tokensfund.xyz/og-image-v2.png", width: 1200, height: 630 }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Privacy Policy — TokensFund",
     description: "No account, no KYC, minimal data collection. Here's exactly what we process and why.",
-    images: ["https://tokensfund.xyz/og-image.png"],
+    images: ["https://tokensfund.xyz/og-image-v2.png"],
   },
 };
 
