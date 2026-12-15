@@ -40,6 +40,11 @@ export async function ensureOrdersTable() {
   await sql`ALTER TABLE orders ADD COLUMN IF NOT EXISTS notes TEXT`;
   // The user's own deposit transaction ID. THORChain tracks a swap by this.
   await sql`ALTER TABLE orders ADD COLUMN IF NOT EXISTS deposit_tx TEXT`;
+  // Last known swap result (success, refunded, failed, expired, processing…),
+  // saved whenever the order page or the admin page checks the provider.
+  await sql`ALTER TABLE orders ADD COLUMN IF NOT EXISTS status TEXT`;
+  await sql`ALTER TABLE orders ADD COLUMN IF NOT EXISTS status_detail TEXT`;
+  await sql`ALTER TABLE orders ADD COLUMN IF NOT EXISTS status_checked_at TIMESTAMPTZ`;
 }
 
 // ---------------------------------------------------------------------------
@@ -63,6 +68,7 @@ export function generateOrderCode(): string {
 }
 
 export interface OrderRecord {
+  id?: number;
   order_code: string;
   provider: string;
   from_asset: string;
@@ -88,7 +94,7 @@ export async function getOrderByCode(code: string): Promise<OrderRecord | null> 
   const clean = String(code).replace(/[^A-Za-z0-9]/g, "").toUpperCase();
   if (!/^[A-Z0-9]{6,32}$/.test(clean)) return null;
   const query = () => sql`
-    SELECT order_code, provider, from_asset, to_asset, amount, expected_out,
+    SELECT id, order_code, provider, from_asset, to_asset, amount, expected_out,
            destination_address, deposit_address, tracking_id, created_at,
            details_saved, memoless, deposit_memo, expires_at, execution, notes, deposit_tx
     FROM orders

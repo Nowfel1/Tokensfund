@@ -58,68 +58,152 @@ export function TrackingCell({ provider, text }: { provider: string; text: strin
   return <CopyText text={text} />;
 }
 
-const STATE_COLOR: Record<string, string> = {
+export const STATE_COLOR: Record<string, string> = {
   awaiting_deposit: "#8a95b8",
-  pending: "#8a95b8",
   deposit_detected: "#9b9cf5",
   processing: "#9b9cf5",
   success: "#5fd6a6",
-  completed: "#5fd6a6",
   refunded: "#f4c64e",
   failed: "#ff6b7d",
+  expired: "#565f80",
+  unverified: "#565f80",
   unknown: "#565f80",
 };
 
-// On-demand status: one click = one /api/status call for that order.
-// Deliberately NOT auto-fetched for every row — 200 rows would mean 200
-// provider API calls per page load.
-export function StatusCell({ provider, trackingId }: { provider: string; trackingId: string | null }) {
-  const [state, setState] = useState<string | null>(null);
-  const [detail, setDetail] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
+export const STATE_LABEL: Record<string, string> = {
+  awaiting_deposit: "awaiting deposit",
+  deposit_detected: "deposit seen",
+  processing: "processing",
+  success: "success",
+  refunded: "refunded",
+  failed: "failed",
+  expired: "expired (never paid)",
+  unverified: "can't verify",
+  unknown: "unknown",
+};
 
-  if (!trackingId) return <span style={{ color: "#565f80" }}>—</span>;
+function ago(iso: string | null): string {
+  if (!iso) return "";
+  const m = Math.round((Date.now() - new Date(iso).getTime()) / 60000);
+  if (m < 1) return "just now";
+  if (m < 60) return m + "m ago";
+  const h = Math.round(m / 60);
+  if (h < 48) return h + "h ago";
+  return Math.round(h / 24) + "d ago";
+}
+
+// Shows the last saved status for an order. Click it (or "check") to ask the
+// provider again: one provider call per click, and the result is saved.
+export function StatusCell({
+  id,
+  adminKey,
+  status,
+  detail,
+  checkedAt,
+}: {
+  id: number;
+  adminKey: string;
+  status: string | null;
+  detail: string | null;
+  checkedAt: string | null;
+}) {
+  const [state, setState] = useState<string | null>(status);
+  const [info, setInfo] = useState<string | null>(detail);
+  const [when, setWhen] = useState<string | null>(checkedAt);
+  const [busy, setBusy] = useState(false);
 
   async function check() {
     setBusy(true);
     try {
-      const res = await fetch(
-        "/api/status?provider=" + encodeURIComponent(provider) + "&id=" + encodeURIComponent(trackingId!)
-      );
+      const res = await fetch("/api/admin/check-orders", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ key: adminKey, id }),
+      });
       const data = await res.json();
-      setState(data.state ?? "unknown");
-      setDetail(data.detail ?? null);
+      if (data.state && data.state !== "unknown") setState(data.state);
+      setInfo(data.detail ?? null);
+      setWhen(new Date().toISOString());
     } catch {
-      setState("unknown");
-      setDetail("lookup failed");
+      setInfo("lookup failed");
     } finally {
       setBusy(false);
     }
   }
 
-  if (state) {
+  if (!state) {
     return (
-      <span title={detail ?? undefined} style={{ color: STATE_COLOR[state] ?? "#8a95b8", cursor: "pointer" }} onClick={check}>
-        {busy ? "…" : state}
-      </span>
+      <button onClick={check} disabled={busy} style={btn}>
+        {busy ? "…" : "check"}
+      </button>
     );
   }
   return (
-    <button
-      onClick={check}
-      disabled={busy}
-      style={{
-        background: "#1a2342",
-        border: "1px solid #2a3358",
-        color: "#8a95b8",
-        borderRadius: 6,
-        padding: "3px 10px",
-        fontSize: 11,
-        fontFamily: "inherit",
-        cursor: "pointer",
-      }}
-    >
-      {busy ? "…" : "check"}
-    </button>
+    <span onClick={check} title={(info ? info + " · " : "") + "click to re-check"} style={{ cursor: "pointer" }}>
+      <span style={{ color: STATE_COLOR[state] ?? "#8a95b8", fontWeight: 700 }}>
+        {busy ? "…" : STATE_LABEL[state] ?? state}
+      </span>
+      {when && <span style={{ display: "block", fontSize: 10, color: "#565f80", marginTop: 2 }}>{ago(when)}</span>}
+    </span>
+  );
+}
+
+const btn: React.CSSProperties = {
+  background: "#1a2342",
+  border: "1px solid #2a3358",
+  color: "#8a95b8",
+  borderRadius: 6,
+  padding: "3px 10px",
+  fontSize: 11,
+  fontFamily: "inherit",
+  cursor: "pointer",
+};
+
+// Checks every open order in batches of 25, then reloads the page.
+// Orders with a final result (success, refunded, failed, expired,
+// can't verify) are skipped, so later runs only touch what's still open.
+export function CheckOpenButton({ adminKey, open }: { adminKey: string; open: number }) {
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState<string | null>(null);
+
+  async function run() {
+    setBusy(true);
+    let total = 0;
+    let lastOpen = Infinity;
+    try {
+      for (let round = 0; round < 12; round++) {
+        setMsg(`Checking… ${total} done`);
+        const res = await fetch("/api/admin/check-orders", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ key: adminKey }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error ?? "failed");
+        total += data.checked ?? 0;
+        // Stop when nothing is left, or when the open count stops shrinking
+        // (the rest are swaps still in progress).
+        if (!data.checked || data.stillOpen === 0 || data.stillOpen >= lastOpen) break;
+        lastOpen = data.stillOpen;
+      }
+      setMsg(`Checked ${total} orders. Reloading…`);
+      window.location.reload();
+    } catch (e: any) {
+      setMsg("Stopped: " + (e?.message ?? "error"));
+      setBusy(false);
+    }
+  }
+
+  return (
+    <span style={{ display: "inline-flex", alignItems: "center", gap: 10 }}>
+      <button
+        onClick={run}
+        disabled={busy}
+        style={{ ...btn, background: "#f4c64e", color: "#000", border: 0, fontWeight: 700, padding: "8px 14px", fontSize: 12.5 }}
+      >
+        {busy ? "Checking…" : `Check open orders (${open})`}
+      </button>
+      {msg && <span style={{ fontSize: 12, color: "#8a95b8" }}>{msg}</span>}
+    </span>
   );
 }
