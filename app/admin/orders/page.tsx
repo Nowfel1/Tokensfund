@@ -1,6 +1,7 @@
 import { unstable_noStore as noStore } from "next/cache";
 import { sql, ensureOrdersTable } from "@/lib/db";
-import { CopyText, StatusCell, TrackingCell, CheckOpenButton, STATE_COLOR } from "@/components/AdminCells";
+import { CopyText, StatusCell, TrackingCell, CheckOpenButton } from "@/components/AdminCells";
+import { STATE_COLOR } from "@/lib/statusLabels";
 import { FINAL_STATES } from "@/lib/orderStatus";
 
 export const dynamic = "force-dynamic";
