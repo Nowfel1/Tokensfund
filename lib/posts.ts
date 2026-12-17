@@ -11,6 +11,13 @@ export interface PostMeta {
 }
 
 export const POSTS: PostMeta[] = [
+      {
+    slug: "pablo-cash-exit-scam-swap-safely-2026",
+    title: "Pablo.Cash Exit Scam Reports: The Warning Signs, and How to Swap More Safely",
+    date: "December 17, 2026",
+    description: "Users report unpaid swaps and silent support at Pablo.Cash, with over $900K in disputes. What has been reported, the warning signs that came first, why security deposits didn't cover most users, and how to swap more safely.",
+    tag: "Guides",
+  },
     {
     slug: "no-kyc-monero-swap-aggregators-compared-2026",
     title: "Trocador, OrangeFren or TokensFund? No-KYC Monero Swap Aggregators Compared",
