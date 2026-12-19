@@ -1,27 +1,32 @@
 // TokensFund's own fee — every piece of fee wording on the live site comes
 // from this file.
 //
-// TokensFund currently charges NO fee of its own (FEE_FREE = true).
-//
-// TO CHARGE A FEE AGAIN:
-//   1. set FEE_FREE to false (the wording below switches back to "at most 1%"),
-//   2. restore the fee settings: in Vercel set THOR_AFFILIATE_BPS=100, then set the
-//      partner fee back to 1% in the Changee dashboard, and redeploy.
+// TokensFund charges a fee of at most 0.5% (FEE_PCT), already inside the quote.
+// The fee is collected by each provider, so the wording here must match the
+// provider settings:
+//   - THORChain: Vercel env THOR_AFFILIATE_BPS=50 (and THOR_AFFILIATE set)
+//   - Changee:   partner fee 0.5% in the Changee dashboard
+//   - CCE.Cash:  no fee added; TokensFund earns a share of CCE's own fee
+// To change the fee, change FEE_PCT here AND those settings, then redeploy.
+// To go back to no fee: set FEE_FREE = true, THOR_AFFILIATE_BPS unset, Changee 0%.
 
-export const FEE_FREE = true;
+export const FEE_FREE = false;
+export const FEE_PCT = "0.5%";
 
 // Kept under this name because the homepage imports it.
 export const FEE_PROMO_ACTIVE = FEE_FREE;
 
 // Short label for badges and trust lines.
-export const FEE_SHORT = FEE_FREE ? "No TokensFund fee" : "Fee at most 1%, in the quote";
+export const FEE_SHORT = FEE_FREE ? "No TokensFund fee" : `Fee at most ${FEE_PCT}, in the quote`;
 
 // Homepage badge.
-export const FEE_PROMO_LINE = "No TokensFund fee — you get each provider's own rate";
+export const FEE_PROMO_LINE = FEE_FREE
+  ? "No TokensFund fee — you get each provider's own rate"
+  : `TokensFund fee at most ${FEE_PCT}, already in every quote`;
 
 // Lower-case phrase for the end of descriptions:
 // "Non-custodial, no account, no KYC for standard swaps, <FEE_PHRASE>."
-export const FEE_PHRASE = FEE_FREE ? "no TokensFund fee" : "fee of at most 1% already in the quote";
+export const FEE_PHRASE = FEE_FREE ? "no TokensFund fee" : `fee of at most ${FEE_PCT} already in the quote`;
 
 // Homepage "how it works" step.
 export const FEE_STEP = FEE_FREE
@@ -31,14 +36,14 @@ export const FEE_STEP = FEE_FREE
 // "What does it cost?" answers on pair pages.
 export const FEE_ANSWER = FEE_FREE
   ? "Nothing from TokensFund — we charge no fee, so every quote is the provider's own rate. Each provider's own fees and the blockchains' network fees still apply, and they're already reflected in the quote you see."
-  : "Our fee is at most 1%, already included in the quote you see. Each provider's own fees and the blockchains' network fees are reflected in the quote as well.";
+  : `Our fee is at most ${FEE_PCT}, already included in the quote you see. Each provider's own fees and the blockchains' network fees are reflected in the quote as well.`;
 
 // FAQ: "How does TokensFund make money? Do you charge a fee?"
 export const FEE_FAQ_ANSWER = FEE_FREE
   ? "Right now, it doesn't. TokensFund charges no fee of its own, so every quote you see is the provider's own rate. Providers' fees and network fees still apply and are already reflected in the quote. If we ever introduce a fee, it will be shown inside the quote before you confirm — never added at the end."
-  : "TokensFund charges a fee of at most 1% per swap, and it's already included in the rate you see before you confirm. There's no separate charge added at the end — the quoted output is what you receive, aside from network fees.";
+  : `TokensFund charges a fee of at most ${FEE_PCT} per swap, and it's already included in the rate you see before you confirm. There's no separate charge added at the end — the quoted output is what you receive, aside from network fees.`;
 
 // Terms of service fee clause.
 export const FEE_TERMS = FEE_FREE
   ? "TokensFund currently charges no fee of its own. Providers' fees and network fees still apply and are reflected in the quote shown to you. If we introduce a fee, it will be shown in the quote before you confirm a swap."
-  : "TokensFund charges a fee of at most 1%, which is already reflected in the quote shown to you.";
+  : `TokensFund charges a fee of at most ${FEE_PCT}, which is already reflected in the quote shown to you.`;

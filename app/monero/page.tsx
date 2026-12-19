@@ -66,7 +66,7 @@ const SECTIONS: Section[] = [
     title: "Get XMR",
     sub: "Swap or trade without an exchange account",
     entries: [
-      { name: "TokensFund", url: "/swap/btc-to-xmr", text: "Compare routes, including a decentralised protocol. 0% TokensFund fee, order tracking, Tor mirror.", tags: ["nokyc"], internal: true },
+      { name: "TokensFund", url: "/swap/btc-to-xmr", text: "Compare routes, including a decentralised protocol. Fee at most 0.5%, order tracking, Tor mirror.", tags: ["nokyc"], internal: true },
       { name: "Trocador", url: "https://trocador.app/", text: "Aggregator comparing 20+ instant exchanges, with a KYC rating for each.", tags: ["kycvaries"] },
       { name: "OrangeFren", url: "https://orangefren.com/", text: "Rate directory covering instant exchanges, atomic swaps and P2P options.", tags: ["kycvaries"] },
       { name: "eigenwallet", url: "https://eigenwallet.org/", text: "Trustless BTC → XMR atomic swaps, formerly UnstoppableSwap. New: a Firefox and Tor Browser extension, so you can start a swap on atomic.orangefren.com. Swaps complete or refund. Keep the browser open until done. Desktop app too.", tags: ["nokyc", "oss", "browser", "desktop"] },
@@ -128,7 +128,7 @@ export default function MoneroAtlas() {
         <div className="atl-get">
           <div>
             <div className="atl-get-t">Need XMR first?</div>
-            <div className="atl-get-s">Swap from BTC, USDT, ETH and more. No account, 0% TokensFund fee.</div>
+            <div className="atl-get-s">Swap from BTC, USDT, ETH and more. No account, fee at most 0.5%.</div>
           </div>
           <div className="atl-get-b">
             <Link href="/swap/btc-to-xmr" className="atl-bt">BTC → XMR</Link>
