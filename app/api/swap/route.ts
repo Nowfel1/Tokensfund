@@ -5,6 +5,7 @@ import * as thorchain from "@/lib/providers/thorchain";
 import * as cce from "@/lib/providers/cce";
 import * as changee from "@/lib/providers/changee";
 import { sql, ensureOrdersTable, generateOrderCode } from "@/lib/db";
+import { ensureAffiliateTables, isActiveCode, cleanCode, REF_COOKIE } from "@/lib/affiliates";
 
 export const runtime = "nodejs";
 // THORChain memoless registration waits for a block, which can take ~10-25s.
@@ -14,18 +15,25 @@ export const dynamic = "force-dynamic";
 // Returns the short order code so it can be handed back to the client for the
 // /order/<code> URL, where the user pays and tracks the swap. Returns null if
 // logging failed — the swap still works and the instructions are shown inline.
-async function logOrder(result: any, body: any, expectedOut?: number): Promise<string | null> {
+async function logOrder(
+  result: any,
+  body: any,
+  expectedOut?: number,
+  extra: { amountUsd?: number; refCode?: string | null } = {}
+): Promise<string | null> {
   try {
     await ensureOrdersTable();
+    await ensureAffiliateTables();
     const orderCode = generateOrderCode();
     // Only a real clock time is a usable deadline (some providers report a block number).
     const exp = Number(result.expiresAt);
     const expiresAt = Number.isFinite(exp) && exp > 1_000_000_000 ? Math.floor(exp) : null;
     await sql`
       INSERT INTO orders (provider, from_asset, to_asset, amount, destination_address, refund_address, deposit_address, tracking_id, order_code, expected_out,
-                          details_saved, memoless, deposit_memo, expires_at, execution, notes)
+                          details_saved, memoless, deposit_memo, expires_at, execution, notes, amount_usd, ref_code)
       VALUES (${result.provider}, ${body.fromAssetId}, ${body.toAssetId}, ${result.depositAmount ?? body.amount}, ${body.destinationAddress}, ${body.refundAddress ?? null}, ${result.depositAddress}, ${result.privateTrackingId ?? result.trackingId}, ${orderCode}, ${expectedOut ? String(expectedOut) : null},
-              ${true}, ${Boolean(result.memoless)}, ${result.memo ?? null}, ${expiresAt}, ${result.execution ? JSON.stringify(result.execution) : null}, ${result.notes ?? null})
+              ${true}, ${Boolean(result.memoless)}, ${result.memo ?? null}, ${expiresAt}, ${result.execution ? JSON.stringify(result.execution) : null}, ${result.notes ?? null},
+              ${extra.amountUsd ?? null}, ${extra.refCode ?? null})
     `;
     return orderCode;
   } catch (e) {
@@ -34,12 +42,20 @@ async function logOrder(result: any, body: any, expectedOut?: number): Promise<s
   }
 }
 
-// Rough USD value of the deposit, used only to skip memoless for dust-sized
-// swaps. Returns undefined if the price can't be fetched (then no minimum applies).
+// Rough USD value of the deposit. Used to skip memoless for dust-sized swaps
+// and to count affiliate volume. Returns undefined if the price can't be
+// fetched (then no memoless minimum applies, and the order has no USD value).
 const COINGECKO_IDS: Record<string, string> = {
   BTC: "bitcoin", ETH: "ethereum", LTC: "litecoin", DOGE: "dogecoin", XRP: "ripple",
+  XMR: "monero", ZEC: "zcash", SOL: "solana", TRX: "tron", BNB: "binancecoin",
+  TON: "the-open-network",
 };
+const STABLES = new Set(["USDT", "USDT_TRC20", "USDT_BSC", "USDC", "USDC_SOL", "DAI"]);
 async function usdValue(assetId: string, amount: string): Promise<number | undefined> {
+  if (STABLES.has(assetId)) {
+    const a = Number(amount);
+    return a > 0 ? a : undefined;
+  }
   const id = COINGECKO_IDS[assetId];
   if (!id) return undefined;
   try {
@@ -75,6 +91,11 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    // Affiliate referral (cookie set by middleware.ts from a ?ref= link).
+    const ref = cleanCode(req.cookies.get(REF_COOKIE)?.value);
+    const refCode = ref && (await isActiveCode(ref)) ? ref : null;
+    const amountUsd = await usdValue(from.id, body.amount);
+
     let result;
     let expectedOut: number | undefined;
     if (body.provider === "thorchain") {
@@ -84,7 +105,7 @@ export async function POST(req: NextRequest) {
         (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() ||
         req.headers.get("x-real-ip") ||
         "";
-      result = await thorchain.buildSwap(quote, body, { clientIp, amountUsd: await usdValue(from.id, body.amount) });
+      result = await thorchain.buildSwap(quote, body, { clientIp, amountUsd });
     } else if (body.provider === "cce") {
       const quote = await cce.getQuote(from, to, body);
       expectedOut = quote.expectedOut;
@@ -97,7 +118,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Unknown provider." }, { status: 400 });
     }
 
-    const orderCode = await logOrder(result, body, expectedOut);
+    const orderCode = await logOrder(result, body, expectedOut, { amountUsd, refCode });
     // Never send server-only tracking details to the browser.
     const { privateTrackingId: _private, ...publicResult } = result as any;
     return NextResponse.json({ ...publicResult, orderCode });

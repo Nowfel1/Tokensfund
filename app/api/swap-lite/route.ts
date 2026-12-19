@@ -29,6 +29,8 @@ export async function POST(req: NextRequest) {
       "content-type": "application/json",
       "x-forwarded-for": req.headers.get("x-forwarded-for") ?? "",
       "x-real-ip": req.headers.get("x-real-ip") ?? "",
+      // Passes on the affiliate referral cookie, if any.
+      cookie: req.headers.get("cookie") ?? "",
     },
     body: JSON.stringify({
       fromAssetId: from,

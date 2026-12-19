@@ -101,7 +101,10 @@ export default function Privacy() {
 
         <h2>Cookies</h2>
         <p>
-          TokensFund sets no cookies and stores nothing in your browser, and Vercel Web Analytics is
+          TokensFund sets no cookies and stores nothing in your browser, with one exception: if you
+          arrive through an affiliate link (one ending in ?ref=…), we store that affiliate&apos;s code in
+          a cookie for 30 days so a swap you make is credited to them. The cookie holds only the code,
+          nothing about you, and the code is saved on any order you create. Vercel Web Analytics is
           cookieless. Our homepage shows a review widget from Trustpilot and a badge image from
           Monerica, which load from their own servers — your browser contacts those services when you
           view the homepage, and Trustpilot&apos;s widget operates under Trustpilot&apos;s own privacy

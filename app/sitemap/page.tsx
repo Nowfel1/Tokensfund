@@ -14,6 +14,7 @@ const SECTIONS = [
   { href: "/order", label: "Order status — look up a swap by its order code" },
   { href: "/blog", label: "Blog — guides, market analysis and regulation coverage" },
   { href: "/monero", label: "Monero Atlas — wallets, where to get XMR and where to spend it" },
+  { href: "/affiliate", label: "Affiliate programme — earn on swaps you refer" },
   { href: "/lite", label: "No-JavaScript swap — the same routes with plain forms, for Tor Browser" },
   { href: "/faq", label: "FAQ — how TokensFund works, fees, and privacy" },
   { href: "/terms", label: "Terms of Service" },
