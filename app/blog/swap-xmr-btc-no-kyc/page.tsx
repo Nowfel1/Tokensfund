@@ -11,13 +11,13 @@ export const metadata = {
     url: "/blog/swap-xmr-btc-no-kyc",
     title: "How to Swap XMR to BTC Without KYC in 2026",
     description: "Get the best Monero to Bitcoin rate across CCE.Cash and Changee — no account, no KYC.",
-    images: [{ url: "https://tokensfund.xyz/blog/xmr-btc-swap.png", width: 1200, height: 400 }],
+    images: [{ url: "https://tokensfund.xyz/blog/banner_xmr_btc.png", width: 1200, height: 400 }],
   },
   twitter: {
     card: "summary_large_image",
     title: "How to Swap XMR to BTC Without KYC in 2026",
     description: "Get the best Monero to Bitcoin rate across CCE.Cash and Changee — no account, no KYC.",
-    images: ["https://tokensfund.xyz/blog/xmr-btc-swap.png"],
+    images: ["https://tokensfund.xyz/blog/banner_xmr_btc.png"],
   },
 };
 
@@ -59,7 +59,7 @@ export default function Post() {
           <li><strong>CCE.Cash</strong> — instant exchanger with Monero support, no account required</li>
           <li><strong>Changee</strong> — instant non-custodial swap service, no account required, with Monero support</li>
         </ul>
-        <p>THORChain has announced native Monero support, but its Monero pool isn&apos;t open yet. Chainflip doesn&apos;t support XMR.</p>
+        <p>THORChain has announced native Monero support, but its Monero pool isn&apos;t open yet.</p>
 
         <h2>Step-by-Step: Swap XMR to BTC on TokensFund</h2>
         <ol>

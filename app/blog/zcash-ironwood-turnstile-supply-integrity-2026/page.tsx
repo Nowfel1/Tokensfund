@@ -165,7 +165,7 @@ export default function Post() {
           after a swap of ours stalled without settling or refunding — see our{" "}
           <Link href="/blog/near-intents-stuck-swap-incident-2026">incident report</Link>. We expect
           to restore Zcash when THORChain&apos;s ZEC pool goes live. In the meantime our terminal
-          compares THORChain, Chainflip, Changee and CCE.Cash across the assets we do support —
+          compares THORChain, Changee and CCE.Cash across the assets we do support —
           Monero included — wallet to wallet, no account, no KYC for standard swaps, no hidden fees in the quote.
         </p>
         <p>

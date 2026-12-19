@@ -104,7 +104,7 @@ export default function Post() {
           SOL on our routes settle noticeably faster — that&apos;s not a narrative, it&apos;s our
           product getting better without us writing a line of code. When Monero&apos;s anonymity
           set grew by orders of magnitude, every XMR swap we route got more private. When the
-          protocols we compare — THORChain, Chainflip, Changee and the rest — ship upgrades,
+          protocols we compare — THORChain, Changee and the rest — ship upgrades,
           the comparison itself improves. The rails are appreciating while the tokens depreciate,
           and if you use crypto rather than only holding it, the rails are what you actually touch.
         </p>

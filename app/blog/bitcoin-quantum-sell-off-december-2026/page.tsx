@@ -150,7 +150,7 @@ export default function Post() {
           If you want to rebalance — out of bitcoin, into it at lower prices, or into something else —
           you can do it wallet to wallet without opening an exchange account. TokensFund compares live
           quotes from every route that supports your pair, with no account, no KYC for standard swaps
-          and no TokensFund fee. Popular pairs include{" "}
+          and a TokensFund fee of at most 0.5%, already in the quote. Popular pairs include{" "}
           <Link href="/swap/btc-to-eth">BTC to ETH</Link>,{" "}
           <Link href="/swap/btc-to-usdt">BTC to USDT</Link> and{" "}
           <Link href="/swap/btc-to-xmr">BTC to XMR</Link>.

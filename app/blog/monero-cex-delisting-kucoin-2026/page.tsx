@@ -138,7 +138,7 @@ export default function Post() {
           The last category is where most everyday volume goes, because it&apos;s the closest thing
           to the old exchange experience without the custody. It is also what TokensFund does:
           we compare live quotes from every route that currently supports your pair and send your
-          swap to the one you pick. No account, no KYC for standard swaps, and no TokensFund fee.
+          swap to the one you pick. No account, no KYC for standard swaps, and a TokensFund fee of at most 0.5%, already in the quote.
           You can go straight from{" "}
           <Link href="/swap/btc-to-xmr">BTC to XMR</Link>,{" "}
           <Link href="/swap/usdt-trc20-to-xmr">USDT (TRC-20) to XMR</Link> or{" "}

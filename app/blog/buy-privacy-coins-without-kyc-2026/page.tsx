@@ -105,8 +105,7 @@ export default function Post() {
           TokensFund is a non-custodial aggregator — it never holds your funds. It finds the best
           available route for your pair, and you swap directly wallet-to-wallet. For Monero, the live
           routes are <strong>CCE.Cash</strong> and <strong>Changee</strong>.
-          (THORChain has announced native Monero support, but its pool isn&apos;t open yet; Chainflip
-          doesn&apos;t support XMR.)
+          (THORChain has announced native Monero support, but its pool isn&apos;t open yet.)
         </p>
         <ol>
           <li>Go to <Link href="/">tokensfund.xyz</Link></li>

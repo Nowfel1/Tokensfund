@@ -53,7 +53,7 @@ export default function Post() {
         <div className="warn" style={{ marginBottom: "1.75rem" }}>
           <strong>Update, 20 August 2026:</strong> NEAR Intents has been removed from TokensFund
           entirely — from routing, from the site, and from our materials. We now compare four
-          providers: THORChain, Chainflip, Changee and CCE.Cash. The cost of that decision is
+          providers: THORChain, Changee and CCE.Cash. The cost of that decision is
           Zcash, which NEAR Intents was our only route for; ZEC swaps are unavailable until
           THORChain&apos;s ZEC pool goes live. The original report follows.
         </div>
@@ -118,7 +118,7 @@ export default function Post() {
         <ul>
           <li><strong>Nothing routes to NEAR Intents any more.</strong> Quotes, deposits and tracking for that provider are all removed.</li>
           <li><strong>ZEC is unavailable for now.</strong> NEAR Intents was our only Zcash route. THORChain has announced a ZEC pool but it is not live yet; we will restore Zcash when it is. We would rather drop an asset than keep a route open that we do not trust.</li>
-          <li><strong>Everything else is unaffected.</strong> THORChain, Chainflip, Changee and CCE.Cash continue to quote and settle normally.</li>
+          <li><strong>Everything else is unaffected.</strong> THORChain, Changee and CCE.Cash continue to quote and settle normally.</li>
           <li><strong>Always set a refund address</strong>, on any service. It is the only mechanism that returns funds without anyone&apos;s intervention.</li>
           <li><strong>Test with a small amount</strong> before moving size through any route, on any aggregator including ours. It is the cheapest insurance in crypto.</li>
           <li><strong>Non-custodial does not mean nothing can go wrong.</strong> We never hold your funds — but the protocols we route to are independent systems that can fail. When they do, we would rather say so plainly than quietly hope you don&apos;t notice.</li>

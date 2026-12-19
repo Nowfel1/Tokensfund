@@ -74,8 +74,8 @@ export default function Post() {
           </li>
           <li>
             <strong>TokensFund</strong> compares fewer routes, but mixes instant exchanges with
-            THORChain, a decentralised protocol where no company holds your funds mid-swap. It charges no
-            fee of its own, gives every swap a private order page, offers plain-send (memoless) deposits
+            THORChain, a decentralised protocol where no company holds your funds mid-swap. Its own fee is
+            at most 0.5%, already in the quote. It gives every swap a private order page, offers plain-send (memoless) deposits
             on several THORChain routes, and has a Tor mirror and a{" "}
             <Link href="/lite">no-JavaScript swap page</Link>.
           </li>
