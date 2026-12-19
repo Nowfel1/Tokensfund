@@ -17,8 +17,8 @@ const ALL_ROUTES: { id: ProviderId; name: string; type: string; holds: string; k
   { id: "changee", name: "Changee", type: "Instant exchanger", holds: "Briefly", kyc: "aml" },
 ];
 const KYC_TAG = {
-  none: { label: "Never KYC", title: "A decentralised protocol: there is no company that could ask for ID or hold your deposit." },
-  aml: { label: "No KYC · AML checks possible", title: "No ID for standard swaps. As with any instant exchanger, a company runs it and may hold a deposit it flags for anti-money-laundering checks." },
+  none: { label: "Never", title: "A decentralised protocol: there is no company that could ask for ID or hold your deposit." },
+  aml: { label: "Rarely", title: "No ID for standard swaps. As with any instant exchanger, a company runs it and may hold a deposit it flags for anti-money-laundering checks." },
 } as const;
 // Only routes listed in LIVE_PROVIDERS (lib/assets.ts) appear in the table.
 const ROUTES = ALL_ROUTES.filter((r) => LIVE_PROVIDERS.includes(r.id));
@@ -100,7 +100,7 @@ export default function RouteCosts({ initial }: { initial?: { costs: Costs; upda
           {PAIRS.map((p) => (
             <span key={p.key} className="rc-num">{p.label}</span>
           ))}
-          <span className="rc-num">Holds funds</span>
+          <span className="rc-num">KYC</span>
           {showGuarantee && <span className="rc-num">Guarantee</span>}
         </div>
 
@@ -111,7 +111,6 @@ export default function RouteCosts({ initial }: { initial?: { costs: Costs; upda
               <span>
                 <span className="rc-name">{r.name}</span>
                 <span className="rc-type">{r.type}</span>
-                <span className={"rc-kyc rc-kyc-" + r.kyc} title={KYC_TAG[r.kyc].title}>{KYC_TAG[r.kyc].label}</span>
               </span>
               <span className="rc-coins-col">
                 {badges.map((c) => (
@@ -130,7 +129,15 @@ export default function RouteCosts({ initial }: { initial?: { costs: Costs; upda
                   </span>
                 );
               })}
-              <span className="rc-num rc-holds">{r.holds}</span>
+              <span className="rc-num">
+                <span
+                  className={"rc-kyc rc-kyc-" + r.kyc}
+                  title={KYC_TAG[r.kyc].title}
+                  style={{ whiteSpace: "nowrap", marginTop: 0 }}
+                >
+                  {KYC_TAG[r.kyc].label}
+                </span>
+              </span>
               {showGuarantee && (
                 <span className="rc-num">
                   {guarantees[r.id] ? (
@@ -153,8 +160,10 @@ export default function RouteCosts({ initial }: { initial?: { costs: Costs; upda
       <p className="rc-note">
         Cost is what you pay versus the market price for a 0.01 BTC swap, with every fee included.
         Green marks the cheapest route; a dash means that route couldn&apos;t give a quote just now.
-        TokensFund itself never holds your funds or asks for ID; &quot;Holds funds&quot; is about the route.
-        Instant exchangers need no KYC for standard swaps but, like any company, may hold a deposit they flag for checks.
+        TokensFund itself never holds your funds or asks for ID; the KYC column is about the route.
+        &quot;Never&quot; means a protocol with no company that could ask for ID. &quot;Rarely&quot; means no
+        KYC for standard swaps, but, like any company, the exchanger may hold a deposit it flags for
+        anti-money-laundering checks and ask questions before releasing it.
         {showGuarantee &&
           " Guarantee is collateral a provider has deposited with TokensFund: if it fails to complete a swap made here, the affected user is compensated from that deposit. A dash in that column means no deposit has been made. Protocols need no guarantee, as no company holds funds."}
       </p>
