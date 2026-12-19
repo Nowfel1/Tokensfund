@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getOrderByCode, setOrderDepositTx } from "@/lib/db";
+import { checkThorTx, txUsedByOtherOrder } from "@/lib/thorTxCheck";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -26,6 +27,19 @@ export async function POST(req: NextRequest) {
       { error: "That doesn't look like a transaction ID. It should be 64 letters and numbers (0-9, a-f)." },
       { status: 400 }
     );
+  }
+
+  // One transaction can only pay for one order.
+  if (await txUsedByOtherOrder(order, tx)) {
+    return NextResponse.json(
+      { error: "This transaction is already attached to another order." },
+      { status: 400 }
+    );
+  }
+  // If THORChain has already seen it, it must send to this order's destination.
+  const check = await checkThorTx(order, tx);
+  if (check.result === "mismatch") {
+    return NextResponse.json({ error: check.reason + " Check you pasted the right transaction." }, { status: 400 });
   }
 
   await setOrderDepositTx(order.order_code, tx);

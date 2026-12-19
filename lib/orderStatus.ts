@@ -1,6 +1,7 @@
 import { sql, setOrderDepositTx, OrderRecord } from "@/lib/db";
 import { lookupReference } from "@/lib/thorMemoless";
 import * as thorchain from "@/lib/providers/thorchain";
+import { checkThorTx, txUsedByOtherOrder } from "@/lib/thorTxCheck";
 import * as cce from "@/lib/providers/cce";
 import * as changee from "@/lib/providers/changee";
 
@@ -101,6 +102,21 @@ async function thorchainStatus(order: OrderRecord) {
       provider: "thorchain",
       state: seen ? "deposit_detected" : "awaiting_deposit",
       // Tells the order page to offer the "paste your transaction ID" box.
+      needsTx: true,
+    };
+  }
+  // Only trust the transaction if it belongs to this order: right
+  // destination and amount, and not already claimed by an earlier order.
+  const check = await checkThorTx(order, hash);
+  if (check.result === "mismatch") {
+    return { provider: "thorchain", state: "unverified", detail: check.reason, needsTx: true };
+  }
+  const other = await txUsedByOtherOrder(order, hash, true);
+  if (other) {
+    return {
+      provider: "thorchain",
+      state: "unverified",
+      detail: `This transaction is also attached to order ${other}. One transaction can only pay for one order.`,
       needsTx: true,
     };
   }
