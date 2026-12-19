@@ -28,7 +28,7 @@ export const metadata = {
     url: "/monero",
     title: "Monero Atlas — everything you need to live on Monero",
     description: "Wallets, ways to get XMR, places that accept it and tools to run it. Curated, labelled for KYC, reviewed quarterly.",
-    images: [{ url: "https://tokensfund.xyz/og-monero-atlas.png", width: 1200, height: 630 }],
+    images: [{ url: "https://tokensfund.xyz/og-monero-atlas-v2.png", width: 1200, height: 630 }],
   },
 };
 

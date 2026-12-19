@@ -7,6 +7,20 @@ export const metadata = {
   description:
     "Refer swaps to TokensFund and earn a share of the volume, paid in XMR, USDT, BTC or LTC. No account, no email, no KYC: create a code in seconds and track it with a private link.",
   alternates: { canonical: "/affiliate" },
+  openGraph: {
+    type: "website",
+    url: "https://tokensfund.xyz/affiliate",
+    siteName: "TokensFund",
+    title: "TokensFund Affiliate Programme: earn 0.3% of every swap you refer",
+    description: "Paid in XMR, USDT, BTC or LTC. No account, no email, no KYC. Create a code in seconds.",
+    images: [{ url: "https://tokensfund.xyz/og-affiliate.png", width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "TokensFund Affiliate Programme: earn 0.3% of every swap you refer",
+    description: "Paid in XMR, USDT, BTC or LTC. No account, no email, no KYC. Create a code in seconds.",
+    images: ["https://tokensfund.xyz/og-affiliate.png"],
+  },
 };
 
 const box: React.CSSProperties = { background: "#0e1424", border: "1px solid #25304d", borderRadius: 14, padding: 20 };
