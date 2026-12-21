@@ -12,6 +12,13 @@ export interface PostMeta {
 
 export const POSTS: PostMeta[] = [
       {
+    slug: "thorchain-monero-vault-vote-xmr-2026",
+    title: "THORChain Nodes Vote Yes on a Monero Vault: How Close Are Native XMR Swaps?",
+    date: "December 21, 2026",
+    description: "67 of THORChain's 93 active nodes voted to build a Monero vault. What the vote switches on, why Monero needs its own vault, the steps still left before native XMR swaps, and what could slow it down.",
+    tag: "Privacy",
+  },
+      {
     slug: "pablo-cash-exit-scam-swap-safely-2026",
     title: "Pablo.Cash Exit Scam Reports: The Warning Signs, and How to Swap More Safely",
     date: "December 17, 2026",
