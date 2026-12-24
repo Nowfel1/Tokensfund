@@ -18,13 +18,13 @@ export const metadata = {
     url: "/blog/no-kyc-monero-swap-aggregators-compared-2026",
     title: "Trocador, OrangeFren or TokensFund? No-KYC Monero Swap Aggregators Compared",
     description: "How the three work, where each is strongest, and what to check before you send.",
-    images: [{ url: "https://tokensfund.xyz/blog/banner_aggregators_compared.png", width: 1200, height: 400 }],
+    images: [{ url: "https://tokensfund.xyz/blog/banner_aggregators_compared_v2.png", width: 1200, height: 400 }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Trocador, OrangeFren or TokensFund? No-KYC Monero Swap Aggregators Compared",
     description: "How the three work, where each is strongest, and what to check before you send.",
-    images: ["https://tokensfund.xyz/blog/banner_aggregators_compared.png"],
+    images: ["https://tokensfund.xyz/blog/banner_aggregators_compared_v2.png"],
   },
 };
 
@@ -42,7 +42,7 @@ export default function Post() {
         <h1>Trocador, OrangeFren or TokensFund? No-KYC Monero Swap Aggregators Compared</h1>
 
         <img
-          src="/blog/banner_aggregators_compared.png"
+          src="/blog/banner_aggregators_compared_v2.png"
           alt="Three swap aggregators compared side by side"
           className="blog-banner"
           style={{ width: "100%", height: "auto", borderRadius: "12px", marginBottom: "2rem" }}

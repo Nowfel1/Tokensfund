@@ -57,7 +57,7 @@ export const metadata: Metadata = {
       `Compare ${PROVIDERS_AND} in one click. Swap BTC, ETH, XMR, USDC and more at the best price. No account. No KYC.`,
     images: [
       {
-        url: "/og-image-v2.png",
+        url: "/og-image-v3.png",
         width: 1200,
         height: 630,
         alt: "TokensFund — Best Cross-Chain Crypto Swap Rates",
@@ -71,7 +71,7 @@ export const metadata: Metadata = {
     title: "TokensFund — Best Cross-Chain Crypto Swap Rates",
     description:
       `Compare ${PROVIDERS_AND} in one click. Swap BTC, ETH, XMR, USDC and more at the best price. No account. No KYC.`,
-    images: ["/og-image-v2.png"],
+    images: ["/og-image-v3.png"],
   },
   verification: {
     google: "dkCQwdhLf8UawPA0TTEZgCZ3ia8BxBitcvXoTD5cVXo",
