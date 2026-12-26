@@ -2,6 +2,7 @@ import { sql, setOrderDepositTx, OrderRecord } from "@/lib/db";
 import { lookupReference } from "@/lib/thorMemoless";
 import * as thorchain from "@/lib/providers/thorchain";
 import { checkThorTx, txUsedByOtherOrder } from "@/lib/thorTxCheck";
+import * as chainflip from "@/lib/providers/chainflip";
 import * as cce from "@/lib/providers/cce";
 import * as changee from "@/lib/providers/changee";
 
@@ -13,6 +14,7 @@ import * as changee from "@/lib/providers/changee";
 
 // Providers that have been removed fall through to "unknown".
 const PROVIDERS: Record<string, { getStatus: (id: string) => Promise<any> }> = {
+  chainflip,
   cce,
   changee,
 };

@@ -93,7 +93,7 @@ export default async function Lite({
             <label style={{ display: "block", marginTop: 14 }}>Your {toSym} receiving address
               <input name="destination" style={input} required autoComplete="off" />
             </label>
-            <label style={{ display: "block", marginTop: 12 }}>Your {fromSym} refund address (recommended)
+            <label style={{ display: "block", marginTop: 12 }}>Your {fromSym} refund address (recommended; required for Chainflip)
               <input name="refund" style={input} autoComplete="off" />
             </label>
             <button type="submit" style={{ ...btn, marginTop: 16 }}>Create swap</button>

@@ -5,10 +5,12 @@
 // The fee is collected by each provider, so the wording here must match the
 // provider settings:
 //   - THORChain: Vercel env THOR_AFFILIATE_BPS=50 (and THOR_AFFILIATE set)
+//   - Chainflip: Vercel env CHAINFLIP_COMMISSION_BPS=50 (capped at 50 in code)
 //   - Changee:   partner fee 0.5% in the Changee dashboard
 //   - CCE.Cash:  no fee added; TokensFund earns a share of CCE's own fee
 // To change the fee, change FEE_PCT here AND those settings, then redeploy.
-// To go back to no fee: set FEE_FREE = true, THOR_AFFILIATE_BPS unset, Changee 0%.
+// To go back to no fee: set FEE_FREE = true, THOR_AFFILIATE_BPS and
+// CHAINFLIP_COMMISSION_BPS unset, Changee 0%.
 
 export const FEE_FREE = false;
 export const FEE_PCT = "0.5%";

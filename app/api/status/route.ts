@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { ProviderId } from "@/lib/types";
 import * as thorchain from "@/lib/providers/thorchain";
+import * as chainflip from "@/lib/providers/chainflip";
 import * as cce from "@/lib/providers/cce";
 import * as changee from "@/lib/providers/changee";
 
@@ -9,6 +10,7 @@ export const dynamic = "force-dynamic";
 
 const PROVIDERS: Record<string, any> = {
   thorchain,
+  chainflip,
   cce,
   changee,
 };

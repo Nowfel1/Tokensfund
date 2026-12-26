@@ -44,6 +44,14 @@ const protocols = [
     blurb:
       "A decentralized, non-custodial liquidity protocol for swapping native assets like BTC and ETH across chains — no wrapped tokens, no custodian.",
   },
+  {
+    mark: "CF",
+    name: "Chainflip",
+    url: "https://chainflip.io",
+    bg: "linear-gradient(135deg,#2775ca,#46a3ff)",
+    blurb:
+      "A decentralized cross-chain protocol that swaps native assets directly using its own on-chain liquidity.",
+  },
 ];
 
 const brandStyle = { textDecoration: "none", color: "inherit" };

@@ -13,6 +13,7 @@ type Costs = Record<string, Record<string, number | null>>;
 // deposit it flags for checks (true of every instant exchanger).
 const ALL_ROUTES: { id: ProviderId; name: string; type: string; holds: string; kyc: "none" | "aml" }[] = [
   { id: "thorchain", name: "THORChain", type: "Protocol", holds: "No", kyc: "none" },
+  { id: "chainflip", name: "Chainflip", type: "Protocol", holds: "No", kyc: "none" },
   { id: "cce", name: "CCE.Cash", type: "Instant exchanger", holds: "Briefly", kyc: "aml" },
   { id: "changee", name: "Changee", type: "Instant exchanger", holds: "Briefly", kyc: "aml" },
 ];

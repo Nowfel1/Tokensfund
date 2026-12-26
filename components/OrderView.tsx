@@ -80,6 +80,7 @@ function explorerLink(chain: string, hash: string): { href: string; shown: strin
 
 function providerLabel(p: string) {
   if (p === "thorchain") return "THORChain";
+  if (p === "chainflip") return "Chainflip";
   if (p === "cce") return "CCE.Cash";
   if (p === "changee") return "Changee";
   return p;

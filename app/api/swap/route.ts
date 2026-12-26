@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { getAsset, LIVE_PROVIDERS } from "@/lib/assets";
 import { ProviderId, QuoteRequest } from "@/lib/types";
 import * as thorchain from "@/lib/providers/thorchain";
+import * as chainflip from "@/lib/providers/chainflip";
 import * as cce from "@/lib/providers/cce";
 import * as changee from "@/lib/providers/changee";
 import { sql, ensureOrdersTable, generateOrderCode } from "@/lib/db";
@@ -106,6 +107,10 @@ export async function POST(req: NextRequest) {
         req.headers.get("x-real-ip") ||
         "";
       result = await thorchain.buildSwap(quote, body, { clientIp, amountUsd });
+    } else if (body.provider === "chainflip") {
+      const quote = await chainflip.getQuote(from, to, body);
+      expectedOut = quote.expectedOut;
+      result = await chainflip.buildSwap(quote, body, from, to);
     } else if (body.provider === "cce") {
       const quote = await cce.getQuote(from, to, body);
       expectedOut = quote.expectedOut;
