@@ -36,7 +36,8 @@ export async function POST(req: NextRequest) {
       { status: 400 }
     );
   }
-  // If THORChain has already seen it, it must send to this order's destination.
+  // If THORChain has already seen it, it must match this order
+  // (coin, amount and memo). The full check runs again before any "success".
   const check = await checkThorTx(order, tx);
   if (check.result === "mismatch") {
     return NextResponse.json({ error: check.reason + " Check you pasted the right transaction." }, { status: 400 });

@@ -250,7 +250,12 @@ export async function getStatus(trackingId: string): Promise<SwapStatus> {
     };
   }
 
-  const data: any = await res.json();
+  return statusFromTx(await res.json());
+}
+
+// Reads THORChain's /tx/status answer. This says what happened to the
+// TRANSACTION, not whether it belongs to an order: see lib/thorTxCheck.ts.
+export function statusFromTx(data: any): SwapStatus {
   const stages = data.stages ?? {};
 
   const outTxs: any[] = Array.isArray(data.out_txs) ? data.out_txs : [];
