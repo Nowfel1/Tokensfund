@@ -1,4 +1,5 @@
 import Link from "next/link";
+import SwapLink from "@/components/SwapLink";
 import { PAIRS, displaySym } from "@/lib/pairs";
 
 const head: React.CSSProperties = {
@@ -49,7 +50,7 @@ export default function Footer() {
           <div style={{ display: "flex", gap: "3rem", flexWrap: "wrap" }}>
             <div>
               <div style={head}>Product</div>
-              <Link href="/" style={link}>Swap</Link>
+              <SwapLink style={link} />
               <Link href="/order" style={link}>Order status</Link>
               <Link href="/blog" style={link}>Blog</Link>
               <Link href="/faq" style={link}>FAQ</Link>

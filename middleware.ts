@@ -11,6 +11,7 @@ import { NextRequest, NextResponse } from "next/server";
 const MAIN_HOST = "tokensfund.xyz";
 const SWAP_HOST = "swap." + MAIN_HOST;
 const SWAP_PAGE = "/swap-only";
+const OLD_REFS_END = Date.UTC(2027, 0, 28);
 const CODE_RE = /^[a-z0-9][a-z0-9-]{2,19}$/;
 
 function route(req: NextRequest, host: string): NextResponse {
@@ -31,8 +32,17 @@ export function middleware(req: NextRequest) {
   const host = (req.headers.get("host") ?? "").toLowerCase().split(":")[0];
   const res = route(req, host);
 
-  const ref = req.nextUrl.searchParams.get("ref")?.trim().toLowerCase();
-  if (!ref || !CODE_RE.test(ref) || req.cookies.get("tf_ref")) return res;
+  const saved = req.cookies.get("tf_ref")?.value;
+  let ref = req.nextUrl.searchParams.get("ref")?.trim().toLowerCase();
+  if (saved) {
+    // Referrals saved before swap.tokensfund.xyz existed only work on the main
+    // site. Save them once more for both. A shared one arrives twice, so a
+    // single copy is an old one. They have all expired by the end date.
+    const copies = (req.headers.get("cookie") ?? "").split(/;\s*/).filter((c) => c.startsWith("tf_ref=")).length;
+    if (host !== MAIN_HOST || copies !== 1 || Date.now() > OLD_REFS_END) return res;
+    ref = saved;
+  }
+  if (!ref || !CODE_RE.test(ref)) return res;
 
   const secure = req.nextUrl.protocol === "https:" ? "; Secure" : "";
   const cookie = `tf_ref=${ref}; Path=/; Max-Age=${60 * 60 * 24 * 30}; HttpOnly; SameSite=lax${secure}`;

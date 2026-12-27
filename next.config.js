@@ -56,6 +56,14 @@ const nextConfig = {
           { key: "Onion-Location", value: "http://tokenstmefedtvgjqxvfxf22f4oxudsp3ord6yep5nzra4pgihi4cwid.onion/:path*" },
         ],
       },
+      // The homepage needs its own line: with no path to fill in, the rule
+      // above would send the literal text ":path*".
+      {
+        source: "/",
+        headers: [
+          { key: "Onion-Location", value: "http://tokenstmefedtvgjqxvfxf22f4oxudsp3ord6yep5nzra4pgihi4cwid.onion/" },
+        ],
+      },
       // 3. Security Headers (Improves Core Web Vitals Trust Scores with Google)
       {
         source: "/(.*)",

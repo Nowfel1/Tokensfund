@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Logo from "@/components/Logo";
+import SwapLink from "@/components/SwapLink";
 import { LIVE_PROVIDERS } from "@/lib/assets";
 
 // The site header, shared by every page. Change the menu here — once — and
@@ -14,7 +15,7 @@ export default function Header({ showRoutes = false }: { showRoutes?: boolean })
           <span>tokensfund<span className="tld">.xyz</span></span>
         </Link>
         <nav className="main-nav">
-          <Link href="/" className="nav-link">Swap</Link>
+          <SwapLink className="nav-link" />
           <Link href="/order" className="nav-link">Order status</Link>
           <Link href="/monero" className="nav-link nav-hot">Monero Atlas <span className="nav-new">NEW</span></Link>
           <Link href="/blog" className="nav-link">Blog</Link>
