@@ -11,6 +11,13 @@ export interface PostMeta {
 }
 
 export const POSTS: PostMeta[] = [
+    {
+    slug: "bitcoin-rebound-quantum-exposed-coins-2026",
+    title: "Bitcoin Bounced as Quantum Fear Faded. The Bigger Story Is the Coins That Moved",
+    date: "December 27, 2026",
+    description: "Bitcoin touched $50,000 again on Christmas Day, but the bigger change is that about 1.7 million BTC left quantum-exposed addresses in 30 days. What's fixed, what isn't, and what to do.",
+    tag: "Markets",
+  },
       {
     slug: "thorchain-monero-vault-vote-xmr-2026",
     title: "THORChain Nodes Vote Yes on a Monero Vault: How Close Are Native XMR Swaps?",
