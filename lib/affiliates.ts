@@ -1,5 +1,6 @@
 import { createHash, randomBytes } from "node:crypto";
 import { sql, ensureOrdersTable } from "@/lib/db";
+import { isRealAddress } from "@/lib/addressCheck";
 
 // TokensFund affiliate programme.
 //
@@ -19,16 +20,6 @@ export const RATE_BPS = Number(process.env.AFFILIATE_RATE_BPS ?? "30");
 export const MIN_PAYOUT_USD = Number(process.env.AFFILIATE_MIN_PAYOUT_USD ?? "20");
 export const REF_COOKIE = "tf_ref";
 export const PAYOUT_COINS = ["XMR", "USDT (TRC20)", "BTC", "LTC"];
-
-// The basic shape of each coin's address, so a payout can't be set up to an
-// address that can never receive it.
-const B58 = "[1-9A-HJ-NP-Za-km-z]";
-const ADDRESS_RE: Record<string, RegExp> = {
-  XMR: new RegExp(`^([48]${B58}{94}|4${B58}{105})$`),
-  "USDT (TRC20)": new RegExp(`^T${B58}{33}$`),
-  BTC: new RegExp(`^(bc1[02-9ac-hj-np-z]{11,71}|[13]${B58}{25,34})$`),
-  LTC: new RegExp(`^(ltc1[02-9ac-hj-np-z]{11,71}|[LM3]${B58}{25,34})$`),
-};
 
 const CODE_RE = /^[a-z0-9][a-z0-9-]{2,19}$/;
 const RESERVED = new Set(["admin", "tokensfund", "support", "official", "team", "staff", "affiliate", "test"]);
@@ -77,8 +68,8 @@ export async function createAffiliate(codeIn: string, coin: string, address: str
   if (RESERVED.has(code)) return { ok: false, error: "That code is reserved. Please pick another." };
   if (!PAYOUT_COINS.includes(coin)) return { ok: false, error: "Please choose a payout coin." };
   const addr = address.trim();
-  if (!ADDRESS_RE[coin]?.test(addr)) {
-    return { ok: false, error: `Please enter a valid ${coin} address.` };
+  if (!isRealAddress(coin, addr)) {
+    return { ok: false, error: `That isn't a valid ${coin} address. Please copy it again from your wallet.` };
   }
   await ensureAffiliateTables();
   const key = randomBytes(18).toString("hex");
