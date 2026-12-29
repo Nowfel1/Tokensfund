@@ -6,6 +6,7 @@ import * as chainflip from "@/lib/providers/chainflip";
 import * as cce from "@/lib/providers/cce";
 import * as changee from "@/lib/providers/changee";
 import { sql, ensureOrdersTable, generateOrderCode } from "@/lib/db";
+import { mayCreateOrder, clientIp as getClientIp } from "@/lib/visitorLimit";
 import { ensureAffiliateTables, isActiveCode, cleanCode, REF_COOKIE } from "@/lib/affiliates";
 
 export const runtime = "nodejs";
@@ -92,6 +93,13 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    if (!(await mayCreateOrder(req.headers))) {
+      return NextResponse.json(
+        { error: "Too many swaps were opened from your connection in the last hour. Orders you already opened still work. Please try again later." },
+        { status: 429 }
+      );
+    }
+
     // Affiliate referral (cookie set by middleware.ts from a ?ref= link).
     const ref = cleanCode(req.cookies.get(REF_COOKIE)?.value);
     const refCode = ref && (await isActiveCode(ref)) ? ref : null;
@@ -102,10 +110,7 @@ export async function POST(req: NextRequest) {
     if (body.provider === "thorchain") {
       const quote = await thorchain.getQuote(from, to, body);
       expectedOut = quote.expectedOut;
-      const clientIp =
-        (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() ||
-        req.headers.get("x-real-ip") ||
-        "";
+      const clientIp = getClientIp(req.headers);
       result = await thorchain.buildSwap(quote, body, { clientIp, amountUsd });
     } else if (body.provider === "chainflip") {
       const quote = await chainflip.getQuote(from, to, body);

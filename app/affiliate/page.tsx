@@ -103,14 +103,15 @@ export default function AffiliatePage({ searchParams }: { searchParams: { error?
         <ul style={{ ...muted, paddingLeft: 20 }}>
           <li>You earn {pct}% of the USD value of each referred swap that completes successfully. Failed, refunded and unpaid swaps don&apos;t count.</li>
           <li>A referral is credited to the first affiliate link a visitor used, for 30 days.</li>
-          <li>Payouts are sent by hand, usually within 7 days of reaching ${MIN_PAYOUT_USD}, in the coin you chose.</li>
+          <li>Payouts are sent by hand, usually within 7 days of reaching ${MIN_PAYOUT_USD}, in the coin you chose. We review each code and its swaps once before the first payout.</li>
           <li>Referring your own swaps, spam, paid search ads on the TokensFund name, and misleading claims aren&apos;t allowed. We may close a code and keep its unpaid earnings if they happen.</li>
           <li>We may change the rate for future swaps with notice on this page. Earnings already made keep their rate.</li>
         </ul>
         <h2 style={{ fontSize: 20, marginTop: 24 }}>What we store</h2>
         <p style={muted}>
           For you: your code, payout coin and address, and a hash of your private stats key. For people you
-          refer: your code is kept in a cookie for 30 days and saved on any order they make. Nothing else.
+          refer: your code is kept in a cookie for 30 days and saved on any order they make. To stop abuse, we also
+          keep a scrambled form of the visitor&apos;s IP address for up to two days.
           See our <Link href="/privacy" style={{ color: "var(--gold)" }}>privacy policy</Link>.
         </p>
       </section>

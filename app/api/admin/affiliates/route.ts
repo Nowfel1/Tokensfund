@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { recordPayout, setActive, cleanCode } from "@/lib/affiliates";
+import { recordPayout, setActive, setApproved, isApproved, cleanCode } from "@/lib/affiliates";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -27,9 +27,16 @@ export async function POST(req: NextRequest) {
       back.searchParams.set("msg", "Enter a payout amount in USD.");
       return NextResponse.redirect(back, 303);
     }
+    if (!(await isApproved(code))) {
+      back.searchParams.set("msg", `Approve ${code} before recording a payout.`);
+      return NextResponse.redirect(back, 303);
+    }
     const note = String(f.get("note") ?? "").trim().slice(0, 200) || null;
     await recordPayout(code, amount, note);
     back.searchParams.set("msg", `Recorded a $${amount} payout for ${code}.`);
+  } else if (action === "approve") {
+    await setApproved(code);
+    back.searchParams.set("msg", `${code} approved for payouts.`);
   } else if (action === "pause" || action === "resume") {
     await setActive(code, action === "resume");
     back.searchParams.set("msg", `${code} ${action === "resume" ? "resumed" : "paused"}.`);

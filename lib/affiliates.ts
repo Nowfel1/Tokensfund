@@ -20,6 +20,16 @@ export const MIN_PAYOUT_USD = Number(process.env.AFFILIATE_MIN_PAYOUT_USD ?? "20
 export const REF_COOKIE = "tf_ref";
 export const PAYOUT_COINS = ["XMR", "USDT (TRC20)", "BTC", "LTC"];
 
+// The basic shape of each coin's address, so a payout can't be set up to an
+// address that can never receive it.
+const B58 = "[1-9A-HJ-NP-Za-km-z]";
+const ADDRESS_RE: Record<string, RegExp> = {
+  XMR: new RegExp(`^([48]${B58}{94}|4${B58}{105})$`),
+  "USDT (TRC20)": new RegExp(`^T${B58}{33}$`),
+  BTC: new RegExp(`^(bc1[02-9ac-hj-np-z]{11,71}|[13]${B58}{25,34})$`),
+  LTC: new RegExp(`^(ltc1[02-9ac-hj-np-z]{11,71}|[LM3]${B58}{25,34})$`),
+};
+
 const CODE_RE = /^[a-z0-9][a-z0-9-]{2,19}$/;
 const RESERVED = new Set(["admin", "tokensfund", "support", "official", "team", "staff", "affiliate", "test"]);
 
@@ -53,6 +63,8 @@ export async function ensureAffiliateTables() {
       note TEXT,
       paid_at TIMESTAMPTZ DEFAULT NOW()
     )`;
+  // Nobody is paid until their code has been approved in /admin/affiliates.
+  await sql`ALTER TABLE affiliates ADD COLUMN IF NOT EXISTS approved BOOLEAN DEFAULT FALSE`;
   await sql`ALTER TABLE orders ADD COLUMN IF NOT EXISTS ref_code TEXT`;
   await sql`ALTER TABLE orders ADD COLUMN IF NOT EXISTS amount_usd NUMERIC`;
 }
@@ -65,8 +77,8 @@ export async function createAffiliate(codeIn: string, coin: string, address: str
   if (RESERVED.has(code)) return { ok: false, error: "That code is reserved. Please pick another." };
   if (!PAYOUT_COINS.includes(coin)) return { ok: false, error: "Please choose a payout coin." };
   const addr = address.trim();
-  if (addr.length < 20 || addr.length > 120 || /\s/.test(addr)) {
-    return { ok: false, error: "That payout address doesn't look right." };
+  if (!ADDRESS_RE[coin]?.test(addr)) {
+    return { ok: false, error: `Please enter a valid ${coin} address.` };
   }
   await ensureAffiliateTables();
   const key = randomBytes(18).toString("hex");
@@ -144,6 +156,17 @@ export async function allAffiliates() {
 export async function recordPayout(code: string, amountUsd: number, note: string | null) {
   await ensureAffiliateTables();
   await sql`INSERT INTO affiliate_payouts (code, amount_usd, note) VALUES (${code}, ${amountUsd}, ${note})`;
+}
+
+export async function setApproved(code: string) {
+  await ensureAffiliateTables();
+  await sql`UPDATE affiliates SET approved = TRUE WHERE code = ${code}`;
+}
+
+export async function isApproved(code: string): Promise<boolean> {
+  await ensureAffiliateTables();
+  const rows = (await sql`SELECT 1 FROM affiliates WHERE code = ${code} AND approved AND active LIMIT 1`) as any[];
+  return rows.length > 0;
 }
 
 export async function setActive(code: string, active: boolean) {

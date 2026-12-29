@@ -60,6 +60,11 @@ export default function Privacy() {
           details.
         </p>
         <p>
+          To stop scripts from flooding the site with fake orders, we keep a scrambled (salted and
+          hashed) form of your IP address for up to two days when you open an order or create an
+          affiliate code. It isn&apos;t linked to the order, and the address itself isn&apos;t saved.
+        </p>
+        <p>
           Our hosting provider, Vercel, receives standard technical data with every request — such as
           IP address, browser type, and timestamps — to deliver and protect the site, and keeps it in
           short-lived logs under its own retention settings. We use Vercel Web Analytics to count page

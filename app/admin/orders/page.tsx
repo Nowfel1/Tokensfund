@@ -40,6 +40,7 @@ async function getOrders(q: string, status: string) {
        OR refund_address ILIKE ${like}
        OR deposit_address ILIKE ${like}
        OR tracking_id ILIKE ${like}
+       OR ref_code = ${q.trim().toLowerCase()}
     ORDER BY created_at DESC
     LIMIT ${LIMIT}`;
 }

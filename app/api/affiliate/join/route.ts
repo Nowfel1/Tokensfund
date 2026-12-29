@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createAffiliate } from "@/lib/affiliates";
+import { mayCreateAffiliate } from "@/lib/visitorLimit";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -9,7 +10,9 @@ export const dynamic = "force-dynamic";
 export async function POST(req: NextRequest) {
   const f = await req.formData();
   const code = String(f.get("code") ?? "");
-  const r = await createAffiliate(code, String(f.get("coin") ?? ""), String(f.get("address") ?? ""));
+  const r = (await mayCreateAffiliate(req.headers))
+    ? await createAffiliate(code, String(f.get("coin") ?? ""), String(f.get("address") ?? ""))
+    : { ok: false as const, error: "Too many codes were created today. Please try again tomorrow, or message us on Telegram." };
   if (!r.ok) {
     const u = new URL("/affiliate", req.url);
     u.searchParams.set("error", r.error);

@@ -70,6 +70,7 @@ export default async function Stats({ searchParams }: { searchParams: { key?: st
         <p style={{ ...muted, marginTop: 10 }}>
           Payouts are sent once you&apos;re owed ${MIN_PAYOUT_USD} or more. Swaps count when they complete,
           which can take a little while to show here.
+          {!a.approved && " We review each code once before its first payout."}
         </p>
 
         <h2 style={{ fontSize: 18, marginTop: 26 }}>Recent referrals</h2>
