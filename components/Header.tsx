@@ -16,10 +16,10 @@ export default function Header({ showRoutes = false }: { showRoutes?: boolean })
         </Link>
         <nav className="main-nav">
           <SwapLink className="nav-link" />
-          <Link href="/order" className="nav-link">Order status</Link>
-          <Link href="/monero" className="nav-link nav-hot">Monero Atlas <span className="nav-new">NEW</span></Link>
-          <Link href="/blog" className="nav-link">Blog</Link>
-          <Link href="/faq" className="nav-link">FAQ</Link>
+          <a href="/order" className="nav-link">Order status</a>
+          <a href="/monero" className="nav-link nav-hot">Monero Atlas <span className="nav-new">NEW</span></a>
+          <a href="/blog" className="nav-link">Blog</a>
+          <a href="/faq" className="nav-link">FAQ</a>
           {showRoutes && (
             <span className="routes-pill">
               <span className="routes-pill-dot" />{LIVE_PROVIDERS.length} routes live
