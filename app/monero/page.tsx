@@ -94,6 +94,7 @@ const SECTIONS: Section[] = [
       { name: "Run your own node", url: "https://www.getmonero.org/resources/user-guides/", text: "The most private way to use Monero: your wallet talks only to your node.", tags: ["oss"] },
       { name: "P2Pool", url: "https://p2pool.io/", text: "Decentralised mining pool with no operator and no fees.", tags: ["oss"] },
       { name: "monero.fail", url: "https://monero.fail/", text: "Live list of public remote nodes, for when you can't run your own.", tags: [] },
+      { name: "Monero Explorer", url: "/monero/explorer", text: "Check a transaction's confirmations, fee and block. Works without JavaScript and on Tor.", tags: ["browser"], internal: true },
       { name: "xmrchain.net", url: "https://xmrchain.net/", text: "Open-source Monero block explorer.", tags: ["oss"] },
     ],
   },

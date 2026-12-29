@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /monero/explorer/tx/
+Disallow: /monero/explorer/block/
 
 Sitemap: https://tokensfund.xyz/sitemap.xml

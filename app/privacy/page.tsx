@@ -65,7 +65,13 @@ export default function Privacy() {
           short-lived logs under its own retention settings. We use Vercel Web Analytics to count page
           views. It sets no cookies and stores only anonymized data: visitors are identified by a hash
           created from the request, which resets every day, so they can&apos;t be tracked across days
-          or across websites.
+          or across websites. Order codes and Monero transaction IDs are removed from the page
+          address before a view is counted.
+        </p>
+        <p>
+          Our Monero explorer looks things up on Monero nodes run by others, from our server. Those
+          nodes see the transaction or block that was requested, but not who asked. We don&apos;t save
+          searches, though the address of a page you open can appear in Vercel&apos;s short-lived logs.
         </p>
         <p>
           TokensFund is also available as a Tor onion service at{" "}
