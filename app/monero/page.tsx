@@ -10,6 +10,8 @@ import Link from "next/link";
 //  - Paid spots are allowed only for legit projects that pass the same rules.
 //    Set sponsored: true on the entry. It then shows a "Sponsored" label and its
 //    link gets rel="sponsored" (Google requires this for paid links).
+//  - Swap aggregators that compete with TokensFund are not listed unless they
+//    take a sponsored spot. The page footer says so; keep the two in step.
 // Last full review: December 2026.
 
 export const metadata = {
@@ -69,9 +71,7 @@ const SECTIONS: Section[] = [
     entries: [
       { name: "TokensFund", url: "/swap/btc-to-xmr", text: "Compare routes, including a decentralised protocol. Fee at most 0.5%, order tracking, Tor mirror.", tags: ["nokyc"], internal: true },
       { name: "Monero Markets", url: "/monero/markets", text: "Live XMR price, which exchanges still list it, and which dropped it.", tags: ["browser"], internal: true },
-      { name: "Trocador", url: "https://trocador.app/", text: "Aggregator comparing 20+ instant exchanges, with a KYC rating for each.", tags: ["kycvaries"] },
-      { name: "OrangeFren", url: "https://orangefren.com/", text: "Rate directory covering instant exchanges, atomic swaps and P2P options.", tags: ["kycvaries"] },
-      { name: "eigenwallet", url: "https://eigenwallet.org/", text: "Trustless BTC → XMR atomic swaps, formerly UnstoppableSwap. New: a Firefox and Tor Browser extension, so you can start a swap on atomic.orangefren.com. Swaps complete or refund. Keep the browser open until done. Desktop app too.", tags: ["nokyc", "oss", "browser", "desktop"] },
+      { name: "eigenwallet", url: "https://eigenwallet.org/", text: "Trustless BTC → XMR atomic swaps, formerly UnstoppableSwap. New: a Firefox and Tor Browser extension for swapping in the browser. Swaps complete or refund. Keep the browser open until done. Desktop app too.", tags: ["nokyc", "oss", "browser", "desktop"] },
       { name: "Bisq", url: "https://bisq.network/", text: "Peer-to-peer exchange app that trades XMR against BTC, with security deposits from both sides.", tags: ["nokyc", "oss", "desktop"] },
       { name: "Haveno networks", url: "https://haveno.exchange/", text: "Monero-native P2P markets. One network was exploited in 2026, so check a network's status before using it.", tags: ["nokyc", "oss", "caution"] },
     ],
@@ -191,8 +191,9 @@ export default function MoneroAtlas() {
             Suggest a service on <a href="https://t.me/Tokensfund" target="_blank" rel="noopener noreferrer">Telegram</a>.
           </p>
           <p>
-            Links to other services are for information only. TokensFund isn&apos;t affiliated with them and
-            can&apos;t vouch for their future conduct. Check each service yourself, and start with small
+            This page is made by TokensFund, so we don&apos;t list competing swap aggregators unless they
+            sponsor a spot. Anything paid for is marked Sponsored. Links to other services are for information
+            only, and we can&apos;t vouch for their future conduct. Check each service yourself, and start with small
             amounts. Last reviewed December 2026.
           </p>
         </div>
