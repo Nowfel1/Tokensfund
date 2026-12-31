@@ -38,7 +38,7 @@ export default function Footer() {
             justifyContent: "space-between",
           }}
         >
-          <div style={{ maxWidth: "320px" }}>
+          <div style={{ maxWidth: "230px" }}>
             <div style={{ fontWeight: 700, fontSize: "1.05rem", marginBottom: "0.6rem" }}>
               tokensfund<span style={{ color: "var(--gold)" }}>.xyz</span>
             </div>
@@ -47,13 +47,20 @@ export default function Footer() {
               protocol — TokensFund never takes custody of your assets.
             </p>
           </div>
-          <div style={{ display: "flex", gap: "3rem", flexWrap: "wrap" }}>
+          <div style={{ display: "flex", gap: "2rem 2.25rem", flexWrap: "wrap" }}>
             <div>
               <div style={head}>Product</div>
               <SwapLink style={link} />
               <Link href="/order" style={link}>Order status</Link>
               <Link href="/blog" style={link}>Blog</Link>
               <Link href="/faq" style={link}>FAQ</Link>
+            </div>
+            {/* Plain links: these pages must open even if a script is lost on Tor. */}
+            <div>
+              <div style={head}>Monero</div>
+              <a href="/monero" style={link}>Monero Atlas</a>
+              <a href="/monero/markets" style={link}>Markets</a>
+              <a href="/monero/explorer" style={link}>Explorer</a>
             </div>
             {/* Popular pairs — sitewide internal links to the transactional
                 landing pages. Derived from lib/pairs.ts, so adding a pair

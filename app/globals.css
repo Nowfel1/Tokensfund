@@ -842,3 +842,9 @@ button.token-btn { font: inherit; color: inherit; text-align: left; }
   .main-nav { flex-wrap: wrap; gap: 4px; margin-left: -10px; }
   .nav-link { padding: 6px 10px; font-size: 0.86rem; white-space: nowrap; }
 }
+
+/* ---- tabs shared by the Monero pages (components/MoneroTabs.tsx) ---- */
+.mtabs { display: flex; gap: 6px; margin: 0 0 26px; text-align: left; }
+nav.mtabs a[href] { font-size: 14px; font-weight: 600; color: var(--muted); text-decoration: none; border: 1px solid var(--border-soft); border-radius: 9px; padding: 7px 15px; }
+nav.mtabs a[href]:hover { color: var(--text); text-decoration: none; }
+nav.mtabs a[href].on { color: #ff7a1a; border-color: rgba(255, 122, 26, 0.5); background: rgba(255, 122, 26, 0.08); }

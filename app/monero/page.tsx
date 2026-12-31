@@ -1,4 +1,5 @@
 import Header from "@/components/Header";
+import MoneroTabs from "@/components/MoneroTabs";
 import Link from "next/link";
 
 // Monero Atlas — a curated, reviewed map of the Monero ecosystem.
@@ -120,6 +121,7 @@ export default function MoneroAtlas() {
     <main className="wrap">
       <Header />
       <section className="atl">
+        <MoneroTabs active="/monero" />
         <div className="atl-k">MONERO ATLAS</div>
         <h1 className="atl-h">Everything you need to <span>live on Monero</span></h1>
         <p className="atl-p">

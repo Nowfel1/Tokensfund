@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Header from "@/components/Header";
+import MoneroTabs from "@/components/MoneroTabs";
 import { OWN_NODE } from "@/lib/moneroNode";
 import "@/app/monero/explorer/explorer.css";
 
@@ -10,6 +11,7 @@ export function ExplorerPage({ children }: { children: React.ReactNode }) {
     <main className="wrap">
       <Header />
       <section className="xe">
+        <MoneroTabs active="/monero/explorer" />
         {children}
         <div className="xe-get">
           <div><b>Need XMR?</b> <span>Compare live routes. No account.</span></div>

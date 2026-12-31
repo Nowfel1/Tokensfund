@@ -1,4 +1,4 @@
-.xe { max-width: 1000px; margin: 28px auto 60px; }
+.xe { max-width: 1100px; margin: 28px auto 60px; }
 .xe-k { color: #ff7a1a; font-weight: 700; letter-spacing: 0.18em; font-size: 13px; text-decoration: none; }
 .xe h1 { font-size: clamp(28px, 5vw, 42px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.12; margin: 8px 0 12px; }
 .xe-p { color: var(--muted); font-size: 16px; line-height: 1.55; margin: 0 0 22px; max-width: 680px; }
