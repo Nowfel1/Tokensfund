@@ -22,8 +22,8 @@ export function ExplorerPage({ children }: { children: React.ReactNode }) {
           {OWN_NODE
             ? "Data comes from our own Monero node."
             : "Data comes from public Monero nodes run by volunteers. Our server asks them for you: they see what was looked up, but not your IP address."}{" "}
-          For a large payment, always confirm it in your own wallet. More tools in the{" "}
-          <Link href="/monero">Monero Atlas</Link>.
+          For a large payment, always confirm it in your own wallet. See also{" "}
+          <Link href="/monero/markets">Monero Markets</Link> and the <Link href="/monero">Monero Atlas</Link>.
         </p>
       </section>
     </main>

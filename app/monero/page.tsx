@@ -67,6 +67,7 @@ const SECTIONS: Section[] = [
     sub: "Swap or trade without an exchange account",
     entries: [
       { name: "TokensFund", url: "/swap/btc-to-xmr", text: "Compare routes, including a decentralised protocol. Fee at most 0.5%, order tracking, Tor mirror.", tags: ["nokyc"], internal: true },
+      { name: "Monero Markets", url: "/monero/markets", text: "Live XMR price, which exchanges still list it, and which dropped it.", tags: ["browser"], internal: true },
       { name: "Trocador", url: "https://trocador.app/", text: "Aggregator comparing 20+ instant exchanges, with a KYC rating for each.", tags: ["kycvaries"] },
       { name: "OrangeFren", url: "https://orangefren.com/", text: "Rate directory covering instant exchanges, atomic swaps and P2P options.", tags: ["kycvaries"] },
       { name: "eigenwallet", url: "https://eigenwallet.org/", text: "Trustless BTC → XMR atomic swaps, formerly UnstoppableSwap. New: a Firefox and Tor Browser extension, so you can start a swap on atomic.orangefren.com. Swaps complete or refund. Keep the browser open until done. Desktop app too.", tags: ["nokyc", "oss", "browser", "desktop"] },

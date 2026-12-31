@@ -1,0 +1,27 @@
+.xm-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; flex-wrap: wrap; margin-bottom: 16px; }
+.xm-price { font-size: 38px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
+.xm-price em { font-style: normal; font-size: 17px; font-weight: 700; letter-spacing: 0; }
+.xm-price .up { color: var(--green); }
+.xm-price .down { color: var(--danger); }
+.xm-sub { color: var(--muted); font-size: 14px; margin-top: 4px; }
+.xm-chips { display: flex; gap: 6px; }
+.xe a.xm-chip { font-size: 13px; color: var(--muted); border: 1px solid var(--border); border-radius: 8px; padding: 7px 13px; text-decoration: none; }
+.xe a.xm-chip:hover { color: var(--text); }
+.xe a.xm-chip.on { color: #000; background: var(--gold); border-color: var(--gold); font-weight: 700; }
+.xm-plot { position: relative; margin-right: 52px; }
+.xm-plot svg { display: block; width: 100%; height: 230px; overflow: visible; }
+.xm-y { position: absolute; left: 100%; padding-left: 8px; transform: translateY(-50%); font-size: 12px; color: var(--muted); white-space: nowrap; }
+.xm-x { display: flex; justify-content: space-between; margin: 8px 52px 0 0; font-size: 12px; color: var(--muted); }
+.xm-g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.xm-g2 .xe-r span { flex: 1; line-height: 1.5; }
+.xm-g2 .xe-r b { flex: none; max-width: 55%; }
+.xm-g2 .xe-r span strong { display: block; color: var(--text); }
+.xm-note { color: var(--muted); }
+.xm-warn { color: var(--gold); }
+.xe .xe-tb td .xm-note { font-size: 13.5px; }
+@media (max-width: 760px) {
+  .xm-g2 { grid-template-columns: 1fr; gap: 0; }
+  .xm-plot svg { height: 180px; }
+  .xm-price { font-size: 32px; }
+  .xm-price em { display: block; font-size: 15px; }
+}
