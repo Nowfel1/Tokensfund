@@ -12,6 +12,13 @@ export interface PostMeta {
 
 export const POSTS: PostMeta[] = [
     {
+    slug: "monero-explorer-markets-atlas-guide-2027",
+    title: "How to Check a Monero Payment, Find a Market and Pick a Wallet: Three Free Tools",
+    date: "January 1, 2027",
+    description: "We built three free Monero pages: an explorer to check a payment, live XMR prices from the exchanges that still list it, and a guide to wallets and places to spend it. How to use each one, and what they can't do.",
+    tag: "Guides",
+  },
+    {
     slug: "bitcoin-rebound-quantum-exposed-coins-2026",
     title: "Bitcoin Bounced as Quantum Fear Faded. The Bigger Story Is the Coins That Moved",
     date: "December 27, 2026",
