@@ -13,6 +13,8 @@ export const metadata = {
     "no KYC swap 2026",
   ],
   alternates: { canonical: "/blog/fear-greed-12-self-custody-bear-market-2026" },
+  // Old news: kept for readers, left out of search so Google spends its time on the useful pages.
+  robots: { index: false, follow: true },
   openGraph: {
     type: "article",
     url: "/blog/fear-greed-12-self-custody-bear-market-2026",

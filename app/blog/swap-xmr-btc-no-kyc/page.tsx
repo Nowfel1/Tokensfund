@@ -71,7 +71,7 @@ export default function Post() {
           <li>Enter your Monero refund address (used only if the swap fails)</li>
           <li>Click <strong>"Compare routes"</strong> — TokensFund fetches quotes from every route that supports the pair at once</li>
           <li>Pick the best rate and click <strong>"Swap"</strong></li>
-          <li>Send your XMR to the one-time deposit address shown</li>
+          <li>Send your XMR to the one-time deposit address shown. To see its confirmations, paste the transaction ID into our <Link href="/monero/explorer">Monero explorer</Link></li>
           <li>Receive BTC at your wallet automatically — no further action needed</li>
         </ol>
 

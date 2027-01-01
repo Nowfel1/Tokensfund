@@ -135,7 +135,8 @@ export default function Post() {
           quoting you a 2032 target is extrapolating from a base that has moved ±50% within a
           single year. Small, volatile, structurally in demand, and unusually hard to buy. Those
           four facts are more useful than any of the numbers above, and none of them expire next
-          month.
+          month. For today&apos;s number, see the{" "}
+          <Link href="/monero/markets">live XMR price</Link>.
         </p>
 
         <h2>What we&apos;d actually suggest</h2>

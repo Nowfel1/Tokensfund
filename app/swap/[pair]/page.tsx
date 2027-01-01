@@ -2,13 +2,12 @@ import Link from "next/link";
 import Header from "@/components/Header";
 import { notFound } from "next/navigation";
 import SwapTerminal from "@/components/SwapTerminal";
+import PairRate from "@/components/PairRate";
 import { PAIRS, PAIR_BY_SLUG, displaySym, relatedPairs } from "@/lib/pairs";
 import { FEE_SHORT } from "@/lib/fees";
 
-// Static params so every pair page is prerendered at build time.
-export function generateStaticParams() {
-  return PAIRS.map((p) => ({ pair: p.slug }));
-}
+// Built on each visit, so the price on the page is always fresh.
+export const dynamic = "force-dynamic";
 
 export function generateMetadata({ params }: { params: { pair: string } }) {
   const pair = PAIR_BY_SLUG.get(params.pair);
@@ -82,7 +81,7 @@ export default function PairPage({ params }: { params: { pair: string } }) {
 
       <section className="pair-hero">
         <h1 className="pair-title">
-          Swap {fromSym} <span className="pair-arrow">→</span> {toSym}
+          Swap {fromSym} <span className="pair-arrow">to</span> {toSym}
         </h1>
         <p className="pair-sub">{pair.intro}</p>
         <div className="trust-line pair-trust">
@@ -98,6 +97,8 @@ export default function PairPage({ params }: { params: { pair: string } }) {
       </div>
 
       <section className="pair-body">
+        <PairRate fromId={pair.fromId} toId={pair.toId} from={fromSym} to={toSym} />
+
         <h2>What to know about this route</h2>
         <ul>
           {pair.notes.map((n) => (
@@ -122,6 +123,18 @@ export default function PairPage({ params }: { params: { pair: string } }) {
             </div>
           ))}
         </dl>
+
+        {/* Plain links: the Monero pages must open even if a script is lost on Tor. */}
+        {(fromSym === "XMR" || toSym === "XMR") && (
+          <>
+            <h2>Before and after your swap</h2>
+            <ul className="pair-links">
+              <li><a href="/monero/markets">Live XMR price and who still lists it</a></li>
+              <li><a href="/monero/explorer">Check a Monero payment</a></li>
+              <li><a href="/monero">Pick a Monero wallet</a></li>
+            </ul>
+          </>
+        )}
 
         <h2>Related pairs</h2>
         <ul className="pair-links">

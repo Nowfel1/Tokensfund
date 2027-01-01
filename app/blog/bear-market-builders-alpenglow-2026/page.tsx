@@ -72,7 +72,7 @@ export default function Post() {
 
         <h2>It&apos;s not just Solana</h2>
         <ul>
-          <li><strong>Monero</strong> shipped FCMP++ and CARROT this cycle — replacing ring signatures with proofs that hide every transaction among 150+ million outputs, the largest cryptographic upgrade in the project&apos;s history. We covered what it did for the coin in <Link href="/blog/privacy-coins-bull-market-xmr-zec-2026">the privacy bull-market piece</Link>.</li>
+          <li><strong>Monero</strong> moved FCMP++ and CARROT into public testing this cycle. They will replace ring signatures with proofs that hide every transaction among 150+ million outputs, the largest cryptographic upgrade in the project&apos;s history. We covered what it did for the coin in <Link href="/blog/privacy-coins-bull-market-xmr-zec-2026">the privacy bull-market piece</Link>.</li>
           <li><strong>Zcash&apos;s Ironwood</strong> upgrade lands this month — formal verification and independent audits aimed at proving supply integrity, the direct answer to June&apos;s vulnerability scare.</li>
           <li><strong>Ethereum&apos;s</strong> institutional plumbing keeps assembling regardless of its chart — it hosts roughly 60% of the ~$34 billion in tokenized real-world assets, and the rails being welded this year are the kind that don&apos;t un-weld.</li>
         </ul>

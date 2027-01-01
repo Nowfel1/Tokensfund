@@ -80,8 +80,9 @@ export default function Post() {
         </p>
         <p>
           <strong>Monero (XMR)</strong> hit fresh all-time highs in 2026, trading in the $500–$800 range,
-          helped by its FCMP++ upgrade — the biggest change to Monero&apos;s privacy model in years,
-          replacing ring signatures with proofs across the entire chain history. Monero&apos;s privacy is
+          helped by work on its FCMP++ upgrade — the biggest change to Monero&apos;s privacy model in years.
+          It will replace ring signatures with proofs across the entire chain history, but it is still in
+          testing and has no launch date. Monero&apos;s privacy is
           on by default, which keeps it the most-used privacy coin for actual payments.
         </p>
 
@@ -90,7 +91,7 @@ export default function Post() {
           Regulated exchanges have been pulling back. Dozens of platforms have delisted Monero over the
           past two years — major venues including Binance and Kraken restricted or removed it — and the
           EU&apos;s incoming AMLR rules are set to bar licensed providers from handling privacy coins,
-          with a full phase-in by 2027.
+          with a full phase-in by 2027. See <Link href="/monero/markets">which exchanges still list Monero</Link>.
         </p>
         <p>
           One important nuance: <strong>owning and using these coins is still legal in most

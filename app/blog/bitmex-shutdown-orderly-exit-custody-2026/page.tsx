@@ -13,6 +13,8 @@ export const metadata = {
     "BitMEX dormancy fee",
   ],
   alternates: { canonical: "/blog/bitmex-shutdown-orderly-exit-custody-2026" },
+  // Old news: kept for readers, left out of search so Google spends its time on the useful pages.
+  robots: { index: false, follow: true },
   openGraph: {
     type: "article",
     url: "/blog/bitmex-shutdown-orderly-exit-custody-2026",

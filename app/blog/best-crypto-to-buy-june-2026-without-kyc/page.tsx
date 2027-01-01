@@ -2,20 +2,22 @@ import Header from "@/components/Header";
 
 export const metadata = {
   title: "Best Crypto to Buy in June 2026 Without KYC",
-  description: "The best cryptocurrencies to buy in June 2026 without KYC verification. Compare Bitcoin, Ethereum, Solana, XRP, Hyperliquid and TON - all swappable with no account required.",
+  description: "The best cryptocurrencies to buy in June 2026 without KYC verification. Compare Bitcoin, Ethereum, Solana, XRP and more.",
   keywords: ["best crypto to buy June 2026", "buy crypto without KYC", "no KYC crypto 2026", "best crypto no verification"],
   alternates: { canonical: "/blog/best-crypto-to-buy-june-2026-without-kyc" },
+  // Old news: kept for readers, left out of search so Google spends its time on the useful pages.
+  robots: { index: false, follow: true },
   openGraph: {
     type: "article",
     url: "/blog/best-crypto-to-buy-june-2026-without-kyc",
     title: "Best Crypto to Buy in June 2026 Without KYC",
-    description: "Compare the top cryptocurrencies for June 2026, all swappable without KYC or account creation.",
+    description: "A look back at the top cryptocurrencies of June 2026.",
     images: [{ url: "https://tokensfund.xyz/blog/banner_best_crypto_june_2026.png", width: 1200, height: 400 }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Best Crypto to Buy in June 2026 Without KYC",
-    description: "Compare the top cryptocurrencies for June 2026, all swappable without KYC or account creation.",
+    description: "A look back at the top cryptocurrencies of June 2026.",
     images: ["https://tokensfund.xyz/blog/banner_best_crypto_june_2026.png"],
   },
 };
@@ -166,8 +168,8 @@ export default function Post() {
 
         <h2>How to Buy These Assets Without KYC</h2>
         <p>
-          All ten assets above are swappable on TokensFund without creating an account or
-          submitting any identity verification. TokensFund compares live rates across
+          Eight of the ten assets above (all except HYPE and NEAR) are swappable on TokensFund without
+          creating an account, and with no KYC for standard swaps. TokensFund compares live rates across
           THORChain, Changee and CCE.Cash, so you always get routed
           to the best available price for your specific pair and amount.
         </p>

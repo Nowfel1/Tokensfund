@@ -104,6 +104,10 @@ export default function Post() {
         </p>
 
         <h2>How to actually compare (two minutes, done right)</h2>
+        <p>
+          Start with the <Link href="/monero/markets">live XMR price on the exchanges that still list it</Link>.
+          That&apos;s your yardstick for judging every quote.
+        </p>
         <ol>
           <li><strong>Same amount, same moment.</strong> Quotes drift by the minute — comparisons across time are meaningless.</li>
           <li><strong>Compare the landed XMR, not the &quot;rate&quot; or the fee.</strong> Output amount is the only honest number; it absorbs every spread and fee automatically.</li>

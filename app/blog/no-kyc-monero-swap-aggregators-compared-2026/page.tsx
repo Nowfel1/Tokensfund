@@ -51,7 +51,8 @@ export default function Post() {
         <p>
           With Monero delisted from Binance, OKX, MEXC, KuCoin and Kraken in much of the world (we
           covered the timeline in{" "}
-          <Link href="/blog/monero-cex-delisting-kucoin-2026">our KuCoin delisting post</Link>), most
+          <Link href="/blog/monero-cex-delisting-kucoin-2026">our KuCoin delisting post</Link>, and
+          <Link href="/monero/markets">this page shows who still lists it</Link>), most
           people now get XMR through swap services: you send one coin and receive Monero at your own
           address, with no account. Aggregators sit on top of those services and compare them for you.
         </p>

@@ -57,8 +57,8 @@ export default function Post() {
           exchange. That answer is about to expire.
         </p>
         <p>
-          It also arrives barely two weeks after <strong>MEXC removed its XMR spot and perpetual
-          markets on November 13</strong>, which until then held one of the deepest XMR order books
+          It also arrives barely two weeks after <strong>MEXC removed its XMR perpetuals on
+          November 13 and spot trading on November 17</strong>, which until then held one of the deepest XMR order books
           left on any centralized exchange.
         </p>
 
@@ -69,12 +69,14 @@ export default function Post() {
           <li><strong>Kraken (Ireland and Belgium)</strong> — halted XMR trading and deposits in June 2024.</li>
           <li><strong>Kraken (entire EEA)</strong> — ended XMR on October 31, 2024; balances left behind were force-converted to BTC.</li>
           <li><strong>Kraken (Canada)</strong> — disabled XMR trading for Canadian clients on September 2, 2025.</li>
-          <li><strong>MEXC</strong> — removed XMR spot and perpetual markets on November 13, 2026; open positions were force-closed.</li>
+          <li><strong>MEXC</strong> — removed XMR perpetuals on November 13, 2026, with open positions force-closed, and spot trading on November 17.</li>
           <li><strong>KuCoin</strong> — spot trading ends November 30, 2026.</li>
         </ul>
         <p>
           A handful of exchanges still list XMR, mostly with heavy geographic restrictions or
-          identity checks on withdrawals. The direction is not in doubt.
+          identity checks on withdrawals. Our page on{" "}
+          <Link href="/monero/markets">which exchanges still list Monero</Link> shows
+          them with live prices. The direction is not in doubt.
         </p>
 
         <h2>If you hold XMR on KuCoin: the dates that matter</h2>

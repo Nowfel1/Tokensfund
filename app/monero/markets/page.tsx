@@ -9,7 +9,7 @@ import "./markets.css";
 export const dynamic = "force-dynamic";
 export const maxDuration = 30;
 
-const TITLE = "Monero Markets — Live XMR Price and Where It Still Trades";
+const TITLE = "Which Exchanges Still List Monero (XMR)? Live Prices";
 const DESC =
   "Live XMR prices from the exchanges that still list Monero, which exchanges dropped it and when, and how to get XMR without an account.";
 export const metadata = {
@@ -87,7 +87,7 @@ export default async function MarketsPage({ searchParams }: { searchParams: { r?
       <section className="xe xm">
         <MoneroTabs active="/monero/markets" />
         <div className="xe-k">MONERO MARKETS</div>
-        <h1>XMR price and where it trades</h1>
+        <h1>Which exchanges still list Monero?</h1>
         <p className="xe-p">Live prices from the exchanges that still list Monero, and the ways to get it without one.</p>
 
         <div className="xe-card">

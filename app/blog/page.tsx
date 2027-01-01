@@ -4,7 +4,7 @@ import { POSTS } from "@/lib/posts";
 
 export const metadata = {
   title: "Blog - Crypto Swap Guides",
-  description: "Guides and tutorials on how to swap crypto without KYC using THORChain, Changee and CCE.Cash.",
+  description: "Guides to swapping crypto without an account, getting and using Monero, and keeping your coins in your own wallet.",
   alternates: { canonical: "/blog" },
 };
 

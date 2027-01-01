@@ -1,21 +1,26 @@
 import Header from "@/components/Header";
+import Link from "next/link";
+import PairRate from "@/components/PairRate";
+
+// Built on each visit, so the price in the article is always fresh.
+export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: "How to Swap BTC to ETH Without KYC in 2026",
-  description: "Learn how to swap BTC to ETH without KYC in 2026. No account, no verification - best rates across THORChain, Changee and CCE.Cash.",
-  keywords: ["swap BTC to ETH without KYC", "BTC to ETH no KYC 2026", "bitcoin to ethereum swap", "non custodial BTC ETH swap"],
+  title: "How to Swap BTC to ETH Without KYC, Wallet to Wallet (2027)",
+  description: "Swap Bitcoin to Ethereum from your own wallet, with no account and no bridge. Live BTC to ETH price, the steps, the real costs, and when a service can still ask for ID.",
+  keywords: ["swap BTC to ETH without KYC", "BTC to ETH no KYC", "bitcoin to ethereum wallet to wallet", "bitcoin to ethereum swap", "non custodial BTC ETH swap"],
   alternates: { canonical: "/blog/btc-to-eth-without-kyc-2026" },
   openGraph: {
     type: "article",
     url: "/blog/btc-to-eth-without-kyc-2026",
-    title: "How to Swap BTC to ETH Without KYC in 2026",
-    description: "Compare THORChain, Changee and CCE.Cash in one click. Swap BTC to ETH at the best rate. No account. No KYC.",
+    title: "How to Swap BTC to ETH Without KYC, Wallet to Wallet (2027)",
+    description: "From your own wallet, with no account and no bridge. The steps, the real costs, and the risks.",
     images: [{ url: "https://tokensfund.xyz/blog/banner_btc_eth.png", width: 1200, height: 400 }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "How to Swap BTC to ETH Without KYC in 2026",
-    description: "Compare THORChain, Changee and CCE.Cash in one click. Swap BTC to ETH at the best rate. No account. No KYC.",
+    title: "How to Swap BTC to ETH Without KYC, Wallet to Wallet (2027)",
+    description: "From your own wallet, with no account and no bridge. The steps, the real costs, and the risks.",
     images: ["https://tokensfund.xyz/blog/banner_btc_eth.png"],
   },
 };
@@ -51,117 +56,84 @@ export default function Post() {
       <article className="blog-post">
         <div className="blog-post-meta">
           <span className="blog-tag">Guide</span>
-          <span className="blog-date">June 14, 2026</span>
+          <span className="blog-date">Updated January 1, 2027</span>
         </div>
 
-        <h1>How to Swap BTC to ETH Without KYC in 2026</h1>
+        <h1>How to Swap BTC to ETH Without KYC, Wallet to Wallet</h1>
 
         <img
           src="/blog/banner_btc_eth.png"
-          alt="How to swap BTC to ETH without KYC in 2026"
+          alt="How to swap BTC to ETH without KYC"
           className="blog-banner"
           style={bannerStyle}
         />
 
         <p>
-          Swapping Bitcoin to Ethereum without KYC is completely possible in 2026 and easier
-          than most people think. You do not need to create an account, verify your identity, or
-          hand over personal documents. All you need is your BTC wallet and an ETH address to
-          receive funds.
+          <strong>Short answer:</strong> open <Link href="/swap/btc-to-eth">BTC to ETH</Link>, paste your
+          Ethereum address, pick a quote, and send Bitcoin from your own wallet to the one-time address
+          shown. The ETH goes straight to your wallet. There is no account, no bridge and no wrapped token,
+          and standard swaps need no ID.
         </p>
 
-        <p>
-          In this guide we will show you exactly how to swap BTC to ETH without KYC using
-          <strong> THORChain, Changee and CCE.Cash</strong> through TokensFund.
-        </p>
+        <PairRate fromId="BTC" toId="ETH" from="BTC" to="ETH" />
 
-        <h2>Why Swap BTC to ETH Without KYC?</h2>
-        <p>
-          Most centralized exchanges require KYC verification before you can trade. That means
-          uploading a passport, waiting for approval, and trusting a third party with your data.
-          For many users this is unnecessary friction, especially for simple swaps between two
-          assets you already own. Non-custodial protocols solve this by routing swaps directly
-          between wallets. No account. No waiting. No data collection.
-        </p>
-
-        <h2>Best Protocols for BTC to ETH Swaps (No KYC)</h2>
-        <p>TokensFund compares routes that all support BTC to ETH without KYC:</p>
+        <h2>What you need</h2>
         <ul>
-          <li><strong>THORChain</strong> - The most established decentralized cross-chain protocol. Native BTC support, strong liquidity, and a long track record.</li>
-          <li><strong>CCE.Cash</strong> - Instant exchanger with broad asset coverage and no account requirement.</li>
-          <li><strong>Changee</strong> - Instant non-custodial swap service with no account required and broad asset support.</li>
+          <li><strong>Bitcoin in a wallet you control.</strong> Don&apos;t send straight from an exchange, because a refund may not reach you there.</li>
+          <li><strong>An Ethereum address.</strong> It starts with 0x. Any normal Ethereum wallet works.</li>
+          <li><strong>A Bitcoin refund address</strong>, in case the swap can&apos;t be completed.</li>
         </ul>
 
-        <h2>Step-by-Step: Swap BTC to ETH on TokensFund</h2>
+        <h2>How to swap BTC to ETH, step by step</h2>
         <ol>
-          <li>Go to <a href="https://tokensfund.xyz">tokensfund.xyz</a></li>
-          <li>Select <strong>BTC</strong> as the asset you want to send</li>
-          <li>Select <strong>ETH</strong> as the asset you want to receive</li>
-          <li>Enter the amount of BTC you want to swap</li>
-          <li>Enter your <strong>ETH destination address</strong></li>
-          <li>Enter a <strong>BTC refund address</strong> (your own Bitcoin address, used only if the swap fails)</li>
-          <li>Click <strong>Compare routes</strong> to see live quotes from every available route</li>
-          <li>Select the best rate and click <strong>Swap via Protocol</strong></li>
-          <li>Send the exact BTC amount shown to the one-time deposit address</li>
-          <li>Your ETH arrives automatically in your destination wallet</li>
+          <li>Open <Link href="/swap/btc-to-eth">the BTC to ETH page</Link> and enter the amount of Bitcoin.</li>
+          <li>Paste your Ethereum address and your Bitcoin refund address.</li>
+          <li>Press <strong>Compare routes</strong>, and look at how much ETH each one pays.</li>
+          <li>Choose a route and create the swap. Save your order code.</li>
+          <li>Send the exact amount, once, to the address shown. If the page shows a memo, include it.</li>
+          <li>Wait for Bitcoin to confirm. The ETH then arrives in your wallet.</li>
         </ol>
 
-        <p>The whole process takes 10 to 30 minutes depending on Bitcoin confirmation times.</p>
-
-        <h2>Why Use TokensFund for BTC to ETH?</h2>
+        <h2>Which type of route should you choose?</h2>
         <ul>
-          <li>Compares THORChain, Changee and CCE.Cash in one click</li>
-          <li>Always shows the best available rate</li>
-          <li>Fully non-custodial - funds go directly between wallets</li>
-          <li>No KYC, no account, no email required</li>
-          <li>Automatic refund to your BTC address if the swap fails</li>
-          <li>Works with any Bitcoin and Ethereum wallet</li>
-        </ul>
-
-        <h2>Is It Safe to Swap BTC to ETH Without KYC?</h2>
-        <p>
-          Yes. TokensFund never holds your funds. When you initiate a swap, you receive a
-          one-time deposit address generated by the protocol. Once your Bitcoin confirms, the
-          protocol automatically sends ETH to your destination address. If anything goes wrong,
-          your BTC is refunded to the address you provided.
-        </p>
-
-        <h2>How Much Does It Cost to Swap BTC to ETH?</h2>
-        <p>Fees vary by protocol and market conditions:</p>
-        <ul>
-          <li><strong>THORChain:</strong> Typically 0.1% to 0.3% liquidity fee plus network fees</li>
-          <li><strong>CCE.Cash:</strong> Competitive rates across a wide asset list</li>
-          <li><strong>Changee:</strong> Competitive rates with the exact expected output shown upfront</li>
+          <li><strong>A protocol</strong>, such as THORChain or Chainflip. No company holds your coins during the swap, and no support desk can ask you for documents.</li>
+          <li><strong>An instant exchanger</strong>, such as Changee or CCE.Cash. Usually simple, and sometimes cheaper. It&apos;s a company, so it can hold a deposit that its anti-money-laundering check flags, and then ask for ID.</li>
         </ul>
         <p>
-          TokensFund shows you the exact expected output from each protocol before you commit,
-          so you always know what you are getting.
+          If avoiding any ID request matters most to you, choose a protocol, even if it pays slightly less.
         </p>
 
-        <h2>Frequently Asked Questions</h2>
-
-        <h2>Do I need a wallet to swap BTC to ETH?</h2>
+        <h2>What it costs</h2>
         <p>
-          Yes. You need a Bitcoin wallet to send from and an Ethereum wallet to receive into.
-          TokensFund supports any standard wallet. No special setup required.
+          Three things decide how much ETH you receive: the route&apos;s own fee, its spread, and the
+          TokensFund fee of at most 0.5%. All three are already inside the quote. You also pay a normal
+          Bitcoin network fee to send your deposit. For small amounts, that network fee can matter more than
+          everything else, so check it in your wallet first.
+        </p>
+        <p>
+          Our <Link href="/">homepage</Link> shows what each route really costs on BTC to ETH, compared with
+          the market price.
         </p>
 
-        <h2>What is the minimum amount for a BTC to ETH swap?</h2>
-        <p>
-          Minimums vary by protocol, typically around 0.001 to 0.005 BTC. The exact minimum is
-          shown when you compare routes.
-        </p>
+        <h2>Questions</h2>
+        <h3>How long does it take?</h3>
+        <p>Usually 10 to 60 minutes. Most of that is waiting for Bitcoin confirmations, so a very low network fee makes it slower.</p>
+        <h3>Is there a minimum?</h3>
+        <p>Yes, and each route sets its own. If your amount is too small, the route won&apos;t give a quote.</p>
+        <h3>Do I need MetaMask, or to connect a wallet?</h3>
+        <p>No. You only paste an address. TokensFund never asks to connect to your wallet, and never needs your seed phrase.</p>
+        <h3>What if the swap fails?</h3>
+        <p>The Bitcoin goes back to your refund address, minus network fees. That&apos;s why you should always enter one.</p>
+        <h3>Can I swap ETH back to BTC?</h3>
+        <p>Yes, the same way: <Link href="/swap/eth-to-btc">ETH to BTC</Link>.</p>
 
-        <h2>How long does a BTC to ETH swap take?</h2>
+        <h2>A note on risk</h2>
         <p>
-          Usually 10 to 30 minutes. Bitcoin requires confirmations before the swap executes,
-          then ETH arrives within a few minutes after that.
-        </p>
-
-        <h2>What happens if the swap fails?</h2>
-        <p>
-          Your BTC is automatically refunded to the refund address you provided.
-          No manual intervention needed.
+          Nothing here is financial advice. Crypto payments can&apos;t be reversed, so check the address and
+          start with a small amount. Swaps can be taxed, and you are responsible for following the rules
+          where you live. Our{" "}
+          <Link href="/blog/how-to-swap-crypto-anonymously-2026">guide to swapping privately</Link> explains
+          what a swap still reveals about you.
         </p>
 
         <div className="blog-cta">

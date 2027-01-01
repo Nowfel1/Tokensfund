@@ -862,3 +862,11 @@ nav.mtabs a[href].on { color: #ff7a1a; border-color: rgba(255, 122, 26, 0.5); ba
 .xwh li + li { margin-top: 5px; }
 .xwh li b { color: var(--text); font-weight: 600; }
 .xwh p { margin: 2px 0 6px; font-size: 12px; }
+
+/* ---- market rate on the swap pair pages (components/PairRate.tsx) ---- */
+.pair-rate { color: var(--muted); line-height: 1.7; margin: 0 0 12px; }
+.pair-rate b { color: var(--text); }
+.pair-tb { width: 100%; max-width: 420px; border-collapse: collapse; margin: 0 0 14px; font-variant-numeric: tabular-nums; }
+.pair-tb th { text-align: left; font-size: 12px; color: var(--muted-2); font-weight: 600; padding: 6px 0; }
+.pair-tb td { padding: 8px 0; border-top: 1px solid var(--border-soft); color: var(--muted); }
+.pair-tb td + td { color: var(--text); font-weight: 600; }

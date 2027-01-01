@@ -149,7 +149,8 @@ export default function Post() {
           than a stranger&apos;s thread, and remember that anyone DMing you about &quot;urgent pool
           migration&quot; is running a scam. Second, this is a good moment to check that you
           actually hold shielded ZEC rather than transparent: as we covered in the{" "}
-          <Link href="/blog/swap-btc-to-xmr-zec-without-kyc-2026">BTC → XMR and ZEC guide</Link>,
+          <Link href="/blog/swap-btc-to-xmr-zec-without-kyc-2026">BTC → XMR and ZEC guide</Link>{" "}
+          (or go straight to <Link href="/swap/btc-to-zec">BTC to ZEC</Link>),
           swap routes often deliver to transparent (t1...) addresses, and the privacy only starts
           when you move the funds into a shielded address yourself.
         </p>

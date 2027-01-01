@@ -130,6 +130,10 @@ const HAND_PAIRS: PairPage[] = [
         a: "Enter the amount and your Ethereum address, compare the routes, then send one Bitcoin deposit to the address shown. The Ethereum arrives at your address automatically — no account is created at any point.",
       },
       {
+        q: "Can I swap BTC to ETH without a bridge?",
+        a: "Yes. You send native Bitcoin and receive native Ethereum. There is no bridge to use, no wrapped token and no wallet to connect.",
+      },
+      {
         q: "Which route gives the best BTC to ETH rate?",
         a: "It changes constantly with liquidity and size. That is the reason for the comparison: the terminal quotes every eligible provider at the moment you ask and highlights the best output.",
       },
@@ -151,7 +155,7 @@ const HAND_PAIRS: PairPage[] = [
     toLabel: "Zcash",
     title: "Swap BTC to ZEC — No Account, No KYC",
     description:
-      `Swap Bitcoin for Zcash without an account or KYC. Non-custodial, wallet to wallet, ${FEE_PHRASE}. Live quotes from every route that supports the pair.`,
+      `No-KYC Zcash exchange: swap Bitcoin for native ZEC without an account. Live BTC to ZEC price, wallet to wallet, ${FEE_PHRASE}. Live quotes from every route that supports the pair.`,
     intro:
       "Bitcoin in, Zcash out, wallet to wallet. Zcash is delisted from many custodial venues, so the routes that serve it are fewer than for major pairs — we show every one that genuinely does, and send your swap to the best rate.",
     notes: [
@@ -163,6 +167,10 @@ const HAND_PAIRS: PairPage[] = [
       {
         q: "Can I buy Zcash without KYC?",
         a: "Yes, for standard swaps. Send Bitcoin from your own wallet to the one-time deposit address and the ZEC arrives at an address you control. No registration required.",
+      },
+      {
+        q: "How long does a BTC to ZEC swap take?",
+        a: "Usually 15 to 60 minutes. Most of that is waiting for Bitcoin confirmations. After that, the Zcash payout is normally sent within minutes.",
       },
       {
         q: "Will my ZEC be shielded?",
@@ -434,13 +442,14 @@ const GENERATED: Array<[from: string, to: string, why: string]> = [
   ["SOL", "XMR", "Moves Solana holdings into Monero without bridging or an exchange account."],
   ["XMR", "SOL", "Gets you SOL for the Solana ecosystem straight from a Monero wallet."],
   ["DOGE", "XMR", "Turns Dogecoin into Monero in a single swap."],
-  ["TON", "XMR", "Moves Gram into Monero, wallet to wallet."],
+  ["TON", "XMR", "Gram is the new name of Toncoin. This moves it into Monero, which hides the amount and the receiver."],
   ["ZEC", "XMR", "Swaps between the two main privacy coins. Fewer routes serve this pair than most, so check the quote before sending."],
   ["XMR", "ZEC", "Swaps between the two main privacy coins. Fewer routes serve this pair than most, so check the quote before sending."],
   ["ZEC", "BTC", "Zcash is delisted from many exchanges; this is how holders move back into Bitcoin without one."],
   ["ETH", "ZEC", "Buys native Zcash with Ethereum, no exchange account and no wrapped token."],
   ["USDT", "ZEC", "Buys Zcash with dollar tokens, wallet to wallet."],
   ["LTC", "ZEC", "Moves Litecoin into Zcash in one step."],
+  ["ETH", "USDT", "Turns Ethereum into dollar tokens on the same network, without an exchange account."],
   ["BTC", "USDT", "Locks in a dollar value without selling on an exchange: Bitcoin in, ERC-20 USDT out."],
   ["BTC", "USDC", "Moves Bitcoin into USDC on Ethereum without an exchange account."],
   ["BTC", "SOL", "Gets you SOL straight from a Bitcoin wallet, with no bridge to manage."],
@@ -451,8 +460,8 @@ const GENERATED: Array<[from: string, to: string, why: string]> = [
   ["XRP", "BTC", "Moves XRP into Bitcoin, wallet to wallet."],
   ["BTC", "XRP", "Gets you XRP for fast, cheap transfers straight from a Bitcoin wallet."],
   ["USDT_TRC20", "BTC", "Tron USDT is how many people get paid. This route turns it into Bitcoin in one step."],
-  ["BTC", "TON", "Gets you Gram for the Telegram ecosystem straight from a Bitcoin wallet."],
-  ["TON", "BTC", "Moves Gram into Bitcoin without an exchange."],
+  ["BTC", "TON", "Gram is the new name of Toncoin, the coin used in Telegram's apps and wallets. This gets you some straight from a Bitcoin wallet."],
+  ["TON", "BTC", "Gram is the new name of Toncoin. If you hold either name, it is the same coin, and this moves it into Bitcoin without an exchange."],
   ["BNB", "BTC", "Moves BNB off BNB Smart Chain and into Bitcoin."],
   ["TRX", "XMR", "Moves Tron into Monero, wallet to wallet."],
   ["TRX", "BTC", "Moves Tron into Bitcoin without an exchange."],
@@ -462,11 +471,22 @@ const GENERATED: Array<[from: string, to: string, why: string]> = [
   ["SOL", "ETH", "Moves between Solana and Ethereum without using a bridge."],
 ];
 
+// Names used in page titles. People search both "btc to eth" and "bitcoin to
+// ethereum", so each title has the full names and the tickers.
+const TITLE_NAMES: Record<string, string> = {
+  USDT: "USDT ERC-20", USDT_TRC20: "USDT TRC-20", USDC: "USDC", TON: "Toncoin/Gram", TRX: "Tron", BNB: "BNB",
+};
+function pageTitle(fromId: string, toId: string): string {
+  const name = (id: string) => TITLE_NAMES[id] ?? COINS[id]?.label ?? id;
+  const sym = (id: string) => (id === "TON" ? "TON" : displaySym(id));
+  return `Swap ${name(fromId)} to ${name(toId)} (${sym(fromId)} to ${sym(toId)}), No KYC`;
+}
+
 function makePair(fromId: string, toId: string, why: string): PairPage | null {
   const f = COINS[fromId];
   const t = COINS[toId];
   if (!f || !t) return null;
-  const ticker = (c: CoinFacts) => (c.sym === "USDT" && c.slug === "usdt-trc20" ? "USDT (TRC-20)" : c.sym);
+  const ticker = (c: CoinFacts) => (c.sym === "USDT" && c.slug === "usdt-trc20" ? "USDT (TRC-20)" : c.sym === "GRAM" ? "GRAM (Toncoin)" : c.sym);
   return {
     slug: `${f.slug}-to-${t.slug}`,
     fromId,
@@ -479,6 +499,10 @@ function makePair(fromId: string, toId: string, why: string): PairPage | null {
     intro: `${f.label} in, ${t.label} out, wallet to wallet. ${why}`,
     notes: [f.sendTip, t.addressTip],
     faqs: [
+      ...(fromId === "TON" || toId === "TON" ? [{
+        q: "Is Gram the same as Toncoin?",
+        a: "Yes. Toncoin (TON) was renamed Gram (GRAM) on June 15, 2026. Balances and addresses did not change, and the blockchain is still called TON.",
+      }] : []),
       {
         q: `Can I swap ${f.sym} to ${t.sym} without an account?`,
         a: `Yes. Enter the amount and your ${t.label} address, compare the quotes, then send one ${f.label} deposit from your own wallet. The ${t.label} arrives at your address — no registration, and no KYC for standard swaps.`,
@@ -503,7 +527,7 @@ function makePair(fromId: string, toId: string, why: string): PairPage | null {
 const ALL_PAIRS: PairPage[] = [
   ...HAND_PAIRS.map((p) => ({ ...p, featured: true })),
   ...GENERATED.map(([f, t, why]) => makePair(f, t, why)).filter((p): p is PairPage => p !== null),
-];
+].map((p) => ({ ...p, title: pageTitle(p.fromId, p.toId) }));
 
 /** Every pair page that currently has at least one live route. */
 export const PAIRS: PairPage[] = ALL_PAIRS.filter(
@@ -512,16 +536,20 @@ export const PAIRS: PairPage[] = ALL_PAIRS.filter(
 
 export const PAIR_BY_SLUG = new Map(PAIRS.map((p) => [p.slug, p]));
 
-/** Related pairs for internal links: same coin in or out, featured ones first. */
+/** Related pairs for internal links: the closest matches first, then the next
+ *  few in the list, so every pair page gets links from other pairs. */
 export function relatedPairs(pair: PairPage, limit = 10): PairPage[] {
   const coins = [pair.fromId, pair.toId];
-  return PAIRS.filter((p) => p.slug !== pair.slug)
+  const closest = PAIRS.filter((p) => p.slug !== pair.slug)
     .map((p) => ({
       p,
       score: (coins.includes(p.fromId) ? 2 : 0) + (coins.includes(p.toId) ? 2 : 0) + (p.featured ? 1 : 0),
     }))
     .filter((x) => x.score > 1)
     .sort((a, b) => b.score - a.score)
-    .slice(0, limit)
+    .slice(0, limit - 4)
     .map((x) => x.p);
+  const at = PAIRS.findIndex((p) => p.slug === pair.slug);
+  const next = [...PAIRS.slice(at + 1), ...PAIRS.slice(0, at)].filter((p) => !closest.includes(p));
+  return [...closest, ...next.slice(0, 4)];
 }
