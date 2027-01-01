@@ -19,14 +19,14 @@ export const metadata = {
     title: "Buying the Casino Has Been Worse Than Buying the Chips",
     description:
       "Gemini −89% from debut, BitGo −77%, Bullish −71% — while Bitcoin holds up far better than the companies built on top of it.",
-    images: [{ url: "https://tokensfund.xyz/blog/banner_casino_chips.png", width: 1200, height: 400 }],
+    images: [{ url: "https://tokensfund.xyz/blog/banner_casino_chips_v2.png", width: 1200, height: 400 }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Buying the Casino Has Been Worse Than Buying the Chips",
     description:
       "Gemini −89% from debut, BitGo −77%, Bullish −71% — while Bitcoin holds up far better than the companies built on top of it.",
-    images: ["https://tokensfund.xyz/blog/banner_casino_chips.png"],
+    images: ["https://tokensfund.xyz/blog/banner_casino_chips_v2.png"],
   },
 };
 
@@ -44,7 +44,7 @@ export default function Post() {
         <h1>Buying the Casino Has Been Worse Than Buying the Chips</h1>
 
         <img
-          src="/blog/banner_casino_chips.png"
+          src="/blog/banner_casino_chips_v2.png"
           alt="Crypto exchange stocks collapsing while the underlying asset holds"
           className="blog-banner"
           style={{ width: "100%", height: "auto", borderRadius: "12px", marginBottom: "2rem" }}
@@ -128,9 +128,7 @@ export default function Post() {
           are simple and don&apos;t require an account anywhere. Hold your coins in self-custody
           (our <Link href="/blog/move-crypto-off-exchange-without-kyc-2026">step-by-step
           guide</Link> covers it), and when you want to move between assets, swap wallet-to-wallet:
-          TokensFund compares THORChain, Changee and CCE.Cash and routes
-          your swap to the best rate — no account, no KYC for standard swaps, no hidden fees in the quote, automatic refund to your own address if a swap can&apos;t fill. No shares, no
-          balances, no counterparty holding your position. Just the chips, in your hand.
+          TokensFund compares live quotes from several swap routes — no account, no KYC for standard swaps, every fee already in the quote, and a refund if a swap can&apos;t be completed. No shares, no account balance, no company holding your position. Just the chips, in your hand.
         </p>
 
         <h2>A note on risk</h2>

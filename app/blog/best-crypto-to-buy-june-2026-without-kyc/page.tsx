@@ -12,13 +12,13 @@ export const metadata = {
     url: "/blog/best-crypto-to-buy-june-2026-without-kyc",
     title: "Best Crypto to Buy in June 2026 Without KYC",
     description: "A look back at the top cryptocurrencies of June 2026.",
-    images: [{ url: "https://tokensfund.xyz/blog/banner_best_crypto_june_2026.png", width: 1200, height: 400 }],
+    images: [{ url: "https://tokensfund.xyz/blog/banner_best_crypto_june_2026_v2.png", width: 1200, height: 400 }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Best Crypto to Buy in June 2026 Without KYC",
     description: "A look back at the top cryptocurrencies of June 2026.",
-    images: ["https://tokensfund.xyz/blog/banner_best_crypto_june_2026.png"],
+    images: ["https://tokensfund.xyz/blog/banner_best_crypto_june_2026_v2.png"],
   },
 };
 
@@ -59,7 +59,7 @@ export default function Post() {
         <h1>Best Crypto to Buy in June 2026 Without KYC</h1>
 
         <img
-          src="/blog/banner_best_crypto_june_2026.png"
+          src="/blog/banner_best_crypto_june_2026_v2.png"
           alt="Best crypto to buy in June 2026 without KYC"
           className="blog-banner"
           style={bannerStyle}
@@ -169,9 +169,7 @@ export default function Post() {
         <h2>How to Buy These Assets Without KYC</h2>
         <p>
           Eight of the ten assets above (all except HYPE and NEAR) are swappable on TokensFund without
-          creating an account, and with no KYC for standard swaps. TokensFund compares live rates across
-          THORChain, Changee and CCE.Cash, so you always get routed
-          to the best available price for your specific pair and amount.
+          creating an account, and with no KYC for standard swaps. TokensFund compares live quotes from every route that supports your pair, so you can pick the best one for your amount.
         </p>
         <ol>
           <li>Go to <a href="https://tokensfund.xyz">tokensfund.xyz</a></li>

@@ -114,9 +114,7 @@ export default function Post() {
         </ul>
         <p>
           Every one of those is a wallet-to-wallet move, not an exchange-account move. TokensFund
-          handles the swap part non-custodially: it compares THORChain, Changee and CCE.Cash and routes to the best rate — no account, no KYC for standard swaps,
-          no hidden fees in the quote, automatic refund to your own address if a swap can&apos;t
-          fill. Rotate the mix; keep the keys.
+          handles the swap part non-custodially: it compares live quotes from several swap routes — no account, no KYC for standard swaps, every fee already in the quote, and a refund if a swap can&apos;t be completed. Rotate the mix; keep the keys.
         </p>
 
         <h2>A note on risk</h2>

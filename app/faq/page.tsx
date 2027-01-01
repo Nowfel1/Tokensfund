@@ -1,6 +1,7 @@
 import Header from "@/components/Header";
 import { FEE_FAQ_ANSWER } from "@/lib/fees";
-import { PROVIDERS_AND } from "@/lib/providerNames";
+import { ASSETS } from "@/lib/assets";
+import { LIVE_PROVIDERS_ORDERED, PROVIDER_INFO, isProtocol } from "@/lib/providerNames";
 
 export const metadata = {
   title: "Frequently Asked Questions",
@@ -19,7 +20,7 @@ export const metadata = {
     url: "/faq",
     title: "TokensFund FAQ — No-KYC Crypto Swaps",
     description:
-      "How non-custodial swaps work, which protocols and assets are supported, fees, safety, and privacy — answered.",
+      "How non-custodial swaps work, which routes and coins are supported, fees, safety, and privacy — answered.",
     images: [
       {
         url: "https://tokensfund.xyz/og-image-v3.png",
@@ -33,10 +34,23 @@ export const metadata = {
     card: "summary_large_image",
     title: "TokensFund FAQ — No-KYC Crypto Swaps",
     description:
-      "How non-custodial swaps work, which protocols and assets are supported, fees, safety, and privacy — answered.",
+      "How non-custodial swaps work, which routes and coins are supported, fees, safety, and privacy — answered.",
     images: ["https://tokensfund.xyz/og-image-v3.png"],
   },
 };
+
+// Coins and routes come from lib/assets.ts, so these answers stay right when
+// one is added or removed.
+const list = (a: string[], conj = "and") => (a.length > 1 ? `${a.slice(0, -1).join(", ")} ${conj} ${a[a.length - 1]}` : a[0] ?? "");
+// Coins on one network first, then those on several: "USDT on Ethereum, Tron and …".
+const networks = (symbol: string) => ASSETS.filter((a) => a.symbol === symbol).map((a) => a.chain);
+const SYMBOLS = Array.from(new Set(ASSETS.map((a) => a.symbol)));
+const COINS = [
+  ...SYMBOLS.filter((s) => networks(s).length === 1).map((s) => (s === "GRAM" ? "GRAM (formerly Toncoin)" : s)),
+  ...SYMBOLS.filter((s) => networks(s).length > 1).map((s) => `${s} on ${list(networks(s))}`),
+];
+const names = (protocol: boolean) =>
+  list(LIVE_PROVIDERS_ORDERED.filter((p) => isProtocol(p) === protocol).map((p) => PROVIDER_INFO[p].name));
 
 // Single source of truth: the visible FAQ and the JSON-LD schema are both built
 // from this array, so they can never fall out of sync.
@@ -44,62 +58,62 @@ const faqs = [
   {
     section: "The basics",
     q: "What is TokensFund?",
-    a: "TokensFund is a non-custodial cross-chain swap aggregator. Instead of giving you a single exchange's price, it compares live quotes from several independent swap routes and sends your swap through whichever offers the best rate. There's no account, no sign-up, and no KYC, and your funds never pass through us.",
+    a: "TokensFund is a non-custodial cross-chain swap aggregator. Instead of giving you a single exchange's price, it compares live quotes from several independent swap routes, shows the best one first, and lets you choose. There's no account, standard swaps need no KYC, and your funds never pass through us.",
   },
   {
     section: "The basics",
     q: "Do I need an account or to complete KYC?",
-    a: "No. There's no account, no email, and no identity verification. You enter what you want to swap, get a one-time deposit address, send from your own wallet, and receive in your own wallet.",
+    a: "No. There's no account and no email, and standard swaps need no KYC. You enter what you want to swap, get a one-time deposit address, send from your own wallet, and receive in your own wallet. One exception to know about: an instant exchanger is a company, so it can hold a deposit that its anti-money-laundering check flags, and then ask for ID. A decentralised protocol can't. The table on the homepage shows which type each route is.",
   },
   {
     section: "The basics",
     q: "Which assets can I swap?",
-    a: "TokensFund supports 15+ assets across multiple chains, including BTC, ETH, XMR, SOL, XRP, DOGE, LTC, TON, NEAR, and USDC and USDT on Ethereum and Tron. The full, current list is always shown in the swap dropdown on the homepage.",
+    a: `There are ${ASSETS.length} to choose from: ${COINS.slice(0, -1).join(", ")}, and ${COINS[COINS.length - 1]}. The swap form always shows the current list.`,
   },
   {
     section: "The basics",
-    q: "Which protocols does TokensFund route through?",
-    a: `TokensFund compares and routes across ${PROVIDERS_AND}. You always see which route a quote comes from before you confirm. The swap itself is executed by the underlying protocol — TokensFund is the comparison and routing layer on top.`,
+    q: "Which routes does TokensFund compare?",
+    a: `${names(true)} are decentralised protocols. ${names(false)} are instant exchangers, which are companies. You always see which route a quote comes from before you confirm. The route you choose carries out the swap; TokensFund only compares the quotes and creates the order.`,
   },
   {
     section: "Using TokensFund",
     q: "How does a swap work, step by step?",
-    a: "Choose the asset you're sending and the one you want to receive, enter the amount along with your destination and refund addresses, then compare the live quotes. Pick the best route to generate a one-time deposit address, send the funds from your own wallet as a normal on-chain transfer, and the swapped asset arrives directly in your destination wallet.",
+    a: "Choose the asset you're sending and the one you want to receive, then enter the amount, your destination address and a refund address. Compare the live quotes and pick one. Your order page shows a one-time deposit address: send the exact amount to it from your own wallet, and the new coin arrives at your destination address.",
   },
   {
     section: "Using TokensFund",
     q: "Why do you ask for both a destination address and a refund address?",
-    a: "The destination address is where your swapped crypto is delivered. The refund address is where your original funds are returned if a swap can't complete — for example, if the rate moves too far or a network fails. Both are required so that, whatever happens, your funds end up in a wallet you control.",
+    a: "The destination address is where your new coins are sent. The refund address is where your original coins can go back if the swap can't be completed, for example because the rate moved too far. Some routes need it, and some always send refunds to the wallet you paid from. So enter a refund address every time, and pay from your own wallet, not from an exchange.",
   },
   {
     section: "Using TokensFund",
     q: "How long does a swap take?",
-    a: "It depends on the assets and networks involved and on confirmation times on each chain. Most swaps finish within minutes, though slower or congested networks can take longer. You can follow live status on the Track page.",
+    a: "Most of the wait is your deposit confirming on its own network: often under a minute on Solana, a few minutes on Ethereum, about 20 minutes for Monero, and 10 to 60 minutes for Bitcoin. After that, the payout is usually sent within minutes. Your order page shows the progress.",
   },
   {
     section: "Using TokensFund",
     q: "Can I track a swap in progress?",
-    a: "Yes. Paste your deposit address or tracking ID into the Track page and select the provider you used. Live status depends on each provider's own system, so some swaps may show as unavailable until funds are sent.",
+    a: "Yes. Every swap has its own private page with a 12-character order code. Save the link, or enter the code on the Order status page. It shows when your deposit is seen, when the swap is running and when your coins are sent. The status comes from the route, so it can be a few minutes behind.",
   },
   {
     section: "Trust & safety",
     q: "Is TokensFund custodial? Do you ever hold my funds?",
-    a: "No. TokensFund is fully non-custodial. You send to a one-time deposit address generated by the routing protocol and receive at your own wallet. At no point do we take custody of, hold, or have access to your assets.",
+    a: "No. You send your coins straight to the route you choose, and the new ones go straight to your wallet. We never hold them and have no access to them. If that route is an instant exchanger, the company holds your coins for the minutes the swap takes. With a decentralised protocol, no company holds them.",
   },
   {
     section: "Trust & safety",
     q: "Is it safe? What are the risks?",
-    a: "The custody risk that affects most exchanges doesn't apply here, because we never hold your money. But cross-chain swaps still carry real risks: sending the wrong asset or using the wrong network can cause loss, quoted rates can move slightly with market conditions and liquidity before a swap executes, and each routing protocol carries its own smart-contract and liquidity risk. If a swap can't complete, your funds are returned to your refund address. No swap is risk-free, so always double-check the asset, network, and amount before sending.",
+    a: "We never hold your money, so there is no balance with us that could be frozen or stolen. But every cross-chain swap has risks. Sending the wrong coin or using the wrong network can mean losing it. The rate can move before the swap runs. A protocol can have a bug, and an instant exchanger can hold a deposit or stop paying. Check the coin, the network and the amount before you send, and start with a small amount.",
   },
   {
     section: "Trust & safety",
     q: "What happens if a swap fails or I send the wrong amount?",
-    a: "If a swap can't be completed, your original funds are sent back to the refund address you provided, minus unavoidable network fees. Sending an amount far from your quote, or on the wrong network, can cause a swap to fail — and sending on the wrong chain can result in lost funds — so check the deposit asset, network, and amount carefully before sending.",
+    a: "If a swap can't be completed, the route sends your original coins back, minus network fees. Depending on the route, they go to your refund address or to the wallet you paid from. Send the exact amount shown, in one payment and on the right network. A different amount can delay or cancel the swap, and coins sent on the wrong network can be lost. If a swap looks stuck, send us your order code on Telegram.",
   },
   {
     section: "Trust & safety",
     q: "Who is behind TokensFund?",
-    a: "TokensFund is built by a small independent team focused on one thing: a thin, honest aggregation layer over established swap protocols. We're reachable on X and Telegram. By design we hold none of your funds and collect none of your identity, so using TokensFund doesn't require trusting us with custody — the protocols do the swapping; we just find you the best route.",
+    a: "TokensFund is a small, independent project that does one thing: compare swap routes honestly. You can reach us on X and Telegram. We hold none of your funds and don't ask who you are, so you don't have to trust us with either.",
   },
   {
     section: "Fees & rates",
@@ -109,17 +123,17 @@ const faqs = [
   {
     section: "Fees & rates",
     q: "Will I get exactly the rate I'm quoted?",
-    a: "Quotes are live estimates, not locked guarantees. The amount you actually receive can move slightly with network conditions and the routing protocol's liquidity between the moment you get the quote and the moment the swap executes. Every fee is already built into the quote, so review the figure on screen before sending.",
+    a: "Not always. Quotes are live estimates, not guarantees. The amount can go up or down with the market until your deposit confirms and the swap runs. Every fee is already in the number you see, so compare the amounts you would receive.",
   },
   {
     section: "Fees & rates",
     q: "Are there minimum or maximum swap amounts?",
-    a: "No. TokensFund doesn't set minimum or maximum swap limits — you can swap any amount. Keep in mind that on very small swaps, network fees can take a meaningful bite out of the value, so extremely tiny amounts may not be worth it.",
+    a: "Yes. We set no limits of our own, but every route has a minimum, and some have a maximum. If your amount is outside a route's limits, that route shows as unavailable. Always send the amount on your order page: a deposit outside the limits can be lost. On very small swaps, network fees can also take a large share.",
   },
   {
     section: "Privacy & legal",
     q: "What data do you collect?",
-    a: "No account, no email, no ID. We don't store your identity or your wallet balances. We process only the minimal technical information needed to fetch quotes and run the service.",
+    a: "No name, no email and no ID. When you create a swap, we save an order record with the coins, the amounts, your addresses and the route, so you can follow the swap and we can help if something goes wrong. It isn't linked to your name or your IP address, and we delete it if you ask. The privacy policy has the details.",
   },
   {
     section: "Privacy & legal",
@@ -129,7 +143,7 @@ const faqs = [
   {
     section: "Privacy & legal",
     q: "Do you report swaps to any authority?",
-    a: "TokensFund doesn't collect the identity information that reporting would require, and it isn't a custodial exchange. Responsibility for any tax reporting on your own activity rests with you. Crypto-to-crypto swaps are taxable events in most countries regardless of the platform used.",
+    a: "TokensFund doesn't collect the identity information that reporting would require. If a valid legal order requires it, we may have to hand over what we have, which is an order record without your name. You are responsible for your own tax reporting: in many countries, swapping one coin for another is a taxable event.",
   },
 ];
 

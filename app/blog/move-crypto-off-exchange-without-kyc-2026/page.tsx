@@ -126,8 +126,7 @@ export default function Post() {
         </p>
         <p>
           You don&apos;t have to. A non-custodial swap lets you trade directly from your own wallet.
-          TokensFund is an aggregator that compares rates across established protocols and routes
-          your swap to the best one — without ever holding your funds. There&apos;s no account, no
+          TokensFund is an aggregator that compares live quotes from several swap routes, and you pick one — without us ever holding your funds. There&apos;s no account, no
           email, and no KYC for standard swaps, and every fee is already shown in the quote.
         </p>
         <ol>
@@ -139,8 +138,7 @@ export default function Post() {
           <li>Send from your wallet to the one-time deposit address — the swapped funds arrive back in your wallet automatically</li>
         </ol>
         <p>
-          Your coins go wallet-to-wallet the whole way; nothing sits in a custodial account in
-          between. More on why that matters:{" "}
+          Your coins go from your wallet to the route you chose, and the new ones come straight back to your wallet; nothing stays in an account in between. More on why that matters:{" "}
           <Link href="/blog/why-non-custodial-swaps-protect-privacy-2026">why non-custodial swaps
           protect your privacy and your funds</Link>.
         </p>

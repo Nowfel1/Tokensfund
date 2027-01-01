@@ -4,7 +4,7 @@ import { PROVIDERS_OR } from "@/lib/providerNames";
 export const metadata = {
   title: "Privacy Policy",
   description:
-    "How TokensFund handles data. No account, no KYC, minimal collection — but on-chain transactions are public and swap details are shared with the protocol that executes your swap.",
+    "How TokensFund handles data. No account, no KYC, minimal collection — but on-chain transactions are public and swap details are shared with the provider that executes your swap.",
   alternates: { canonical: "/privacy" },
   openGraph: {
     type: "website",
@@ -28,7 +28,7 @@ export default function Privacy() {
 
       <article className="blog-post">
         <h1>Privacy Policy</h1>
-        <p className="blog-date">Last updated: October 22, 2026</p>
+        <p className="blog-date">Last updated: January 1, 2027</p>
 
         <p>
           TokensFund is built to need as little of your data as possible. There&apos;s no account,
@@ -48,13 +48,10 @@ export default function Privacy() {
         <p>
           To provide a swap, the Service processes the details you enter — the assets you&apos;re
           swapping, the amount, your destination address, and your refund address. This information
-          is necessary to generate a quote and route your swap, and it is passed to the third-party
-          protocol that executes the transaction (see below).
+          is necessary to generate a quote and route your swap, and it is passed to the third-party provider that executes the transaction (see below).
         </p>
         <p>
-          When you create a swap, we store an order record: the provider, the assets and amount, the
-          amount you were quoted to receive, your destination and refund addresses, the deposit
-          address, the provider&apos;s tracking reference, and a random order code. We keep it so you
+          When you create a swap, we store an order record: the provider, the assets, the amount and its approximate value in dollars, the amount you were quoted to receive, your destination and refund addresses, the deposit address, the provider&apos;s tracking reference, the swap&apos;s status, your deposit&apos;s transaction ID on some routes, and a random order code. We keep it so you
           can check your swap through your private order link and so we can help if something goes
           wrong. Order records do not contain your name, email address, IP address, or any account
           details.
@@ -62,7 +59,7 @@ export default function Privacy() {
         <p>
           To stop scripts from flooding the site with fake orders, we keep a scrambled (salted and
           hashed) form of your IP address for up to two days when you open an order or create an
-          affiliate code. It isn&apos;t linked to the order, and the address itself isn&apos;t saved.
+          affiliate code. It isn&apos;t linked to the order, and the address itself isn&apos;t saved. For THORChain deposits that need no memo, we keep a scrambled form of the receiving address with it for the same two days.
         </p>
         <p>
           Our hosting provider, Vercel, receives standard technical data with every request — such as
@@ -87,9 +84,7 @@ export default function Privacy() {
 
         <h2>On-chain transactions are public</h2>
         <p>
-          Cryptocurrency transactions are recorded on public blockchains. Any swap you make — the
-          addresses and amounts involved — is publicly visible on-chain and is outside our control.
-          This is inherent to how blockchains work, not something TokensFund publishes. If on-chain
+          Cryptocurrency transactions are recorded on public blockchains. On most of them, including Bitcoin and Ethereum, anyone can see the addresses and amounts of your swap. Monero hides them, and Zcash can if you use a shielded address. This is how blockchains work, not something TokensFund publishes or controls. If on-chain
           privacy matters to you, understand the privacy properties of the specific assets you use.
         </p>
 
@@ -102,8 +97,7 @@ export default function Privacy() {
 
         <h2>Who we share with</h2>
         <p>
-          We share swap details with the third-party protocol that executes your swap — {PROVIDERS_OR} — because they need your destination and
-          refund addresses to complete the transaction. Each operates independently and under its own
+          We share swap details with the third-party provider that executes your swap ({PROVIDERS_OR}), because it needs your destination address, and sometimes your refund address, to complete the transaction. Each operates independently and under its own
           privacy practices, which we do not control. We also rely on Vercel (hosting and
           analytics) and Neon (database hosting) to run the Service. Prices come from CoinGecko,
           which receives no information about you. We may disclose information if required by law

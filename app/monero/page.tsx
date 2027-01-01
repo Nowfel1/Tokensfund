@@ -71,7 +71,7 @@ const SECTIONS: Section[] = [
     title: "Get XMR",
     sub: "Swap or trade without an exchange account",
     entries: [
-      { name: "TokensFund", url: "/swap/btc-to-xmr", text: "Compare routes, including a decentralised protocol. Fee at most 0.5%, order tracking, Tor mirror.", tags: ["nokyc"], internal: true },
+      { name: "TokensFund", url: "/swap/btc-to-xmr", text: "Compares live quotes from several swap services. Fee at most 0.5%, order tracking, Tor mirror.", tags: ["nokyc"], internal: true },
       { name: "Monero Markets", url: "/monero/markets", text: "Live XMR price, which exchanges still list it, and which dropped it.", tags: ["browser"], internal: true },
       { name: "eigenwallet", url: "https://eigenwallet.org/", text: "Trustless BTC → XMR atomic swaps, formerly UnstoppableSwap. New: a Firefox and Tor Browser extension for swapping in the browser. Swaps complete or refund. Keep the browser open until done. Desktop app too.", tags: ["nokyc", "oss", "browser", "desktop"] },
       { name: "Bisq", url: "https://bisq.network/", text: "Peer-to-peer exchange app that trades XMR against BTC, with security deposits from both sides.", tags: ["nokyc", "oss", "desktop"] },

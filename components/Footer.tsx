@@ -10,8 +10,8 @@ export default function Footer() {
         <div className="ft-about">
           <span className="brand"><Logo size={30} /><span>tokensfund<span className="tld">.xyz</span></span></span>
           <p>
-            Non-custodial crypto swap aggregator. Funds move directly between your wallet and the
-            protocol — TokensFund never takes custody of your assets.
+            Non-custodial crypto swap aggregator. Your coins go from your wallet to the route you choose, and never
+            pass through TokensFund.
           </p>
         </div>
         <div>

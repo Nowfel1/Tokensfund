@@ -13,15 +13,15 @@ const STATIC_PAGES: Array<{ path: string; lastmod: string; changefreq: string; p
   { path: "/", lastmod: "2027-01-01", changefreq: "daily", priority: "1.0" },
   { path: "/blog", lastmod: "2027-01-01", changefreq: "weekly", priority: "0.8" },
   { path: "/order", lastmod: "2026-09-27", changefreq: "monthly", priority: "0.6" },
-  { path: "/monero", lastmod: "2026-12-31", changefreq: "monthly", priority: "0.8" },
+  { path: "/monero", lastmod: "2027-01-01", changefreq: "monthly", priority: "0.8" },
   { path: "/monero/markets", lastmod: "2027-01-01", changefreq: "daily", priority: "0.8" },
   { path: "/monero/explorer", lastmod: "2026-12-29", changefreq: "monthly", priority: "0.7" },
-  { path: "/affiliate", lastmod: "2026-12-19", changefreq: "monthly", priority: "0.5" },
-  { path: "/lite", lastmod: "2026-12-26", changefreq: "monthly", priority: "0.5" },
-  { path: "/faq", lastmod: "2026-12-24", changefreq: "monthly", priority: "0.6" },
-  { path: "/sitemap", lastmod: "2026-12-29", changefreq: "weekly", priority: "0.4" },
-  { path: "/terms", lastmod: "2026-12-24", changefreq: "yearly", priority: "0.3" },
-  { path: "/privacy", lastmod: "2026-12-29", changefreq: "yearly", priority: "0.3" },
+  { path: "/affiliate", lastmod: "2027-01-01", changefreq: "monthly", priority: "0.5" },
+  { path: "/lite", lastmod: "2027-01-01", changefreq: "monthly", priority: "0.5" },
+  { path: "/faq", lastmod: "2027-01-01", changefreq: "monthly", priority: "0.6" },
+  { path: "/sitemap", lastmod: "2027-01-01", changefreq: "weekly", priority: "0.4" },
+  { path: "/terms", lastmod: "2027-01-01", changefreq: "yearly", priority: "0.3" },
+  { path: "/privacy", lastmod: "2027-01-01", changefreq: "yearly", priority: "0.3" },
 ];
 
 // Old news posts that are marked noindex. They stay on the site, but asking
@@ -42,6 +42,19 @@ const UPDATED: Record<string, string> = {
   "buy-privacy-coins-without-kyc-2026": "2027-01-01",
   "privacy-coins-bull-market-xmr-zec-2026": "2027-01-01",
   "best-btc-to-xmr-rate-2026": "2027-01-01",
+  "swap-xmr-btc-no-kyc": "2027-01-01",
+  "swap-btc-to-xmr-zec-without-kyc-2026": "2027-01-01",
+  "why-non-custodial-swaps-protect-privacy-2026": "2027-01-01",
+  "no-kyc-monero-swap-aggregators-compared-2026": "2027-01-01",
+  "thorchain-320-native-xmr-zec-2026": "2027-01-01",
+  "monero-price-predictions-what-they-tell-you-2026": "2027-01-01",
+  "near-intents-stuck-swap-incident-2026": "2027-01-01",
+  "zcash-nu7-faster-blocks-sprout-freeze-2026": "2027-01-01",
+  "zcash-ironwood-turnstile-supply-integrity-2026": "2027-01-01",
+  "spacex-ipo-hyperliquid-perpetuals": "2027-01-01",
+    "coinex-sanctions-exchange-surveillance-2026": "2027-01-01",
+  "we-removed-zcash-and-it-4x-2026": "2027-01-01",
+  "bitget-hack-withdrawals-frozen-2026": "2027-01-01",
 };
 
 // Parse "July 19, 2026" → "2026-07-19" without Date() to avoid any

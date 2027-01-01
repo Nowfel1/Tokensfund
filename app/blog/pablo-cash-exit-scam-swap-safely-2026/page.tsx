@@ -44,7 +44,7 @@ export default function Post() {
 
       <article className="blog-post">
         <div className="blog-post-meta">
-          <span className="blog-tag">Guides</span>
+          <span className="blog-tag">Guide</span>
           <span className="blog-date">December 17, 2026</span>
         </div>
 
@@ -237,7 +237,7 @@ export default function Post() {
         </p>
 
         <div className="blog-cta">
-          <p>Compare routes side by side, including ones that never hold your funds</p>
+          <p>Compare live quotes side by side before you send</p>
           <Link
             href="/swap/btc-to-xmr"
             style={{

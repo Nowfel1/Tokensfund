@@ -168,8 +168,7 @@ export default function Post() {
           be around</Link> for it.
         </p>
         <p>
-          TokensFund compares THORChain, Changee and CCE.Cash on every swap and routes
-          wallet to wallet — no account, no KYC for standard swaps, no hidden fees in the quote. Every
+          TokensFund compares live quotes from several swap routes, wallet to wallet — no account, no KYC for standard swaps, every fee already in the quote. Every
           swap lands at an address you generated, which is the version of this that stays true
           regardless of what breaks next.
         </p>

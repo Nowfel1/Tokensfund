@@ -38,7 +38,7 @@ export default function Post() {
       <article className="blog-post">
         <div className="blog-post-meta">
           <span className="blog-tag">Privacy</span>
-          <span className="blog-date">June 25, 2026</span>
+          <span className="blog-date">June 28, 2026</span>
         </div>
 
         <h1>Your Data Is the Honeypot: Why Custodial Exchanges Are a Privacy Liability</h1>
@@ -97,11 +97,7 @@ export default function Post() {
         <h2>Handing over less, legally</h2>
         <p>
           A non-custodial swap is one way to reduce that exposure. TokensFund doesn&apos;t hold your
-          funds and doesn&apos;t ask for an account, an email, or KYC for standard swaps — so there
-          is no identity file and no central trade history for it to store, leak, or be compelled to
-          share. It compares rates across THORChain, Changee and CCE.Cash
-          and routes your swap wallet-to-wallet, with an automatic refund to your own address if a
-          swap can&apos;t complete.
+          funds and doesn&apos;t ask for an account, an email, or KYC for standard swaps — so there is no identity file for it to store, leak, or be compelled to share. It does save an order record — coins, amounts and addresses, but no name — so you can follow your swap, and deletes it if you ask. It compares live quotes from several swap routes, and your coins go wallet to wallet.
         </p>
         <p>
           To be equally clear here: non-custodial and no-KYC does not place anyone above the law.

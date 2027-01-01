@@ -201,9 +201,8 @@ export default function Post() {
           We hold others to a standard of disclosure, so here is ours. In August we{" "}
           <Link href="/blog/near-intents-stuck-swap-incident-2026">suspended NEAR Intents</Link>{" "}
           after a user&apos;s swap stalled without settling or refunding and others reported the
-          same. That removed Zcash from our site for six weeks —{" "}
-          <Link href="/blog/we-removed-zcash-and-it-4x-2026">during which it roughly
-          quadrupled</Link>. It is back now, through Changee. We also cut our fee to a flat 1%, and
+          same. That removed Zcash from our site for five weeks —{" "}
+          <Link href="/blog/we-removed-zcash-and-it-4x-2026">during which it roughly tripled</Link>. It is back now, through Changee. We also cut our fee to a flat 1% (since then, to at most 0.5%), and
           every swap now gets its own private status link.
         </p>
 
@@ -221,9 +220,7 @@ export default function Post() {
         <p>
           Whatever Q4 brings, the advice that held all summer still holds: keys in your own
           custody, backed up offline; a fresh address for every receive; and a test amount before
-          anything that matters. When you need to move between assets, TokensFund compares
-          THORChain, Changee and CCE.Cash on every swap and routes wallet to wallet —
-          no account, no KYC for standard swaps, no hidden fees in the quote.
+          anything that matters. When you need to move between assets, TokensFund compares live quotes from several swap routes, wallet to wallet — no account, no KYC for standard swaps, every fee already in the quote.
         </p>
 
         <h2>A note on risk</h2>

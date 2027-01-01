@@ -38,7 +38,7 @@ export default function Post() {
       <article className="blog-post">
         <div className="blog-post-meta">
           <span className="blog-tag">Regulation</span>
-          <span className="blog-date">July 2, 2026</span>
+          <span className="blog-date">July 5, 2026</span>
         </div>
 
         <h1>Binance and USDT Just Lost the EU: What the Delistings Actually Mean</h1>
@@ -121,9 +121,7 @@ export default function Post() {
           <li><strong>If you&apos;re keeping USDT</strong>, that&apos;s your call and it&apos;s lawful — just know the licensed off-ramps have narrowed, so plan your eventual exit route accordingly.</li>
         </ol>
         <p>
-          TokensFund handles the swap step non-custodially: it compares THORChain, Changee and CCE.Cash and routes your swap to the best rate, wallet to wallet. No
-          account, no KYC for standard swaps, no hidden fees in the quote, automatic refund to
-          your own address if a swap can&apos;t complete. Your funds never sit on a platform that a
+          TokensFund handles the swap step non-custodially: it compares live quotes from several swap routes, and you swap straight from your own wallet. No account, no KYC for standard swaps, every fee already in the quote, and a refund if a swap can&apos;t be completed. Your funds never sit on a platform that a
           licensing deadline can freeze.
         </p>
 

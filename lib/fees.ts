@@ -38,12 +38,12 @@ export const FEE_STEP = FEE_FREE
 // "What does it cost?" answers on pair pages.
 export const FEE_ANSWER = FEE_FREE
   ? "Nothing from TokensFund — we charge no fee, so every quote is the provider's own rate. Each provider's own fees and the blockchains' network fees still apply, and they're already reflected in the quote you see."
-  : `Our fee is at most ${FEE_PCT}, already included in the quote you see. Each provider's own fees and the blockchains' network fees are reflected in the quote as well.`;
+  : `Our fee is at most ${FEE_PCT}, and it's already in the quote. So are the route's own fees and the network fee for the payout. You only pay your wallet's normal network fee to send the deposit.`;
 
 // FAQ: "How does TokensFund make money? Do you charge a fee?"
 export const FEE_FAQ_ANSWER = FEE_FREE
   ? "Right now, it doesn't. TokensFund charges no fee of its own, so every quote you see is the provider's own rate. Providers' fees and network fees still apply and are already reflected in the quote. If we ever introduce a fee, it will be shown inside the quote before you confirm — never added at the end."
-  : `TokensFund charges a fee of at most ${FEE_PCT} per swap, and it's already included in the rate you see before you confirm. There's no separate charge added at the end — the quoted output is what you receive, aside from network fees.`;
+  : `TokensFund charges a fee of at most ${FEE_PCT} per swap. It's already inside the quote, together with the route's own fees and the network fee for the payout. The only extra cost is the network fee your wallet charges to send the deposit.`;
 
 // Terms of service fee clause.
 export const FEE_TERMS = FEE_FREE

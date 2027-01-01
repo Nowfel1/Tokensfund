@@ -35,7 +35,7 @@ export default function Post() {
 
       <article className="blog-post">
         <div className="blog-post-meta">
-          <span className="blog-tag">Guides</span>
+          <span className="blog-tag">Guide</span>
           <span className="blog-date">December 10, 2026</span>
         </div>
 
@@ -51,7 +51,7 @@ export default function Post() {
         <p>
           With Monero delisted from Binance, OKX, MEXC, KuCoin and Kraken in much of the world (we
           covered the timeline in{" "}
-          <Link href="/blog/monero-cex-delisting-kucoin-2026">our KuCoin delisting post</Link>, and
+          <Link href="/blog/monero-cex-delisting-kucoin-2026">our KuCoin delisting post</Link>, and{" "}
           <Link href="/monero/markets">this page shows who still lists it</Link>), most
           people now get XMR through swap services: you send one coin and receive Monero at your own
           address, with no account. Aggregators sit on top of those services and compare them for you.
@@ -74,8 +74,7 @@ export default function Post() {
             for each. It is popular in the Monero community and also supports Tor.
           </li>
           <li>
-            <strong>TokensFund</strong> compares fewer routes, but mixes instant exchanges with
-            THORChain, a decentralised protocol where no company holds your funds mid-swap. Its own fee is
+            <strong>TokensFund</strong> compares fewer routes. For Monero they are instant exchanges too. For other pairs it adds decentralised protocols, where no company holds your funds mid-swap. Its own fee is
             at most 0.5%, already in the quote. It gives every swap a private order page, offers plain-send (memoless) deposits
             on several THORChain routes, and has a Tor mirror and a{" "}
             <Link href="/lite">no-JavaScript swap page</Link>.
@@ -87,8 +86,7 @@ export default function Post() {
           <li><strong>You want the widest choice of exchanges for a big XMR swap:</strong> Trocador&apos;s partner list is the largest of the three.</li>
           <li><strong>You want options beyond instant exchanges, like atomic swaps or P2P:</strong> OrangeFren lists them.</li>
           <li>
-            <strong>You want a route where no company holds your coins, or a simple flow with order
-            tracking:</strong> TokensFund, especially for pairs THORChain supports.
+            <strong>You want a simple flow with order tracking:</strong> TokensFund. For pairs without Monero, such as BTC to ETH, you can also pick a protocol, where no company holds your coins.
           </li>
         </ul>
         <p>
@@ -102,17 +100,15 @@ export default function Post() {
           <li>
             <strong>Who holds your funds mid-swap.</strong> An instant exchanger is a company: it needs
             no ID for standard swaps, but it can hold a deposit it flags for anti-money-laundering checks.
-            A protocol has no company that can do that. On our{" "}
-            <Link href="/">homepage table</Link> this is the &quot;Holds funds&quot; column and the KYC
-            tag on each route.
+            A protocol has no company that can do that. Our{" "}
+            <Link href="/">homepage table</Link> shows the type of each route and how likely it is to ask for ID.
           </li>
           <li>
             <strong>The real cost, not the headline fee.</strong> Compare what you actually receive. Our
             table converts every route&apos;s quote into an all-in percentage against the market price.
           </li>
           <li>
-            <strong>A refund address.</strong> Enter one even when it&apos;s optional, so a failed swap
-            comes back to you automatically.
+            <strong>A refund address.</strong> Enter one even when it&apos;s optional. If a swap fails, the service needs to know where to send your coins back.
           </li>
           <li>
             <strong>A test amount first,</strong> especially with a service you haven&apos;t used.

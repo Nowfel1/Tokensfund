@@ -4,7 +4,7 @@ import { getAffiliateByKey, affiliateStats, recentReferrals, usd, MIN_PAYOUT_USD
 import { STATE_LABEL } from "@/lib/statusLabels";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Your affiliate stats — TokensFund", robots: { index: false, follow: false } };
+export const metadata = { title: "Your affiliate stats", robots: { index: false, follow: false } };
 
 export default async function Stats({ searchParams }: { searchParams: { key?: string; new?: string } }) {
   noStore();

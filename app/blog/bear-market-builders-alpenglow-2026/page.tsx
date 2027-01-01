@@ -4,7 +4,7 @@ import Link from "next/link";
 export const metadata = {
   title: "The Market Is in Extreme Fear. The Chains Are Having Their Best Shipping Year",
   description:
-    "Solana's Alpenglow upgrade could cut finality from 12.8 seconds to 150 milliseconds as early as Q3 — announced with SOL down 74%. Monero shipped its biggest upgrade ever. Zcash's Ironwood lands this month. Why price cycles and shipping cycles are out of phase, what history says about it, and what it doesn't promise.",
+    "Solana's Alpenglow upgrade could cut finality from 12.8 seconds to 150 milliseconds as early as Q3 — announced with SOL down 74%. Monero is testing its biggest upgrade ever. Zcash's Ironwood lands this month. Why price cycles and shipping cycles are out of phase, what history says about it, and what it doesn't promise.",
   keywords: [
     "solana alpenglow upgrade",
     "crypto bear market building",
@@ -102,18 +102,14 @@ export default function Post() {
           Here&apos;s our stake in this, stated plainly: TokensFund runs <em>on</em> this
           infrastructure. When Alpenglow cuts Solana finality to 150 milliseconds, swaps touching
           SOL on our routes settle noticeably faster — that&apos;s not a narrative, it&apos;s our
-          product getting better without us writing a line of code. When Monero&apos;s anonymity
-          set grew by orders of magnitude, every XMR swap we route got more private. When the
-          protocols we compare — THORChain, Changee and the rest — ship upgrades,
-          the comparison itself improves. The rails are appreciating while the tokens depreciate,
+          product getting better without us writing a line of code. When Monero&apos;s upgrade goes live, every XMR payment gets more private. When the routes we compare ship upgrades, the comparison itself improves. The rails are appreciating while the tokens depreciate,
           and if you use crypto rather than only holding it, the rails are what you actually touch.
         </p>
         <p>
           The practical read for a fear-index-22 market is the same one from{" "}
           <Link href="/blog/bitcoin-307-day-range-2026">the boredom-phase playbook</Link>: quiet
           markets are for homework — custody done properly, allocations set deliberately, and
-          swaps done wallet-to-wallet. TokensFund handles that last part non-custodially: five
-          protocols compared, best rate wins, no account, no KYC for standard swaps, no hidden fees in the quote, automatic refund to your own address if a swap can&apos;t fill. Use the rails;
+          swaps done wallet-to-wallet. TokensFund handles that last part non-custodially: live quotes from several routes, no account, no KYC for standard swaps, every fee already in the quote, and a refund if a swap can&apos;t be completed. Use the rails;
           keep the keys.
         </p>
 

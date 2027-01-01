@@ -92,7 +92,7 @@ export default function Post() {
           withdrawal button doesn&apos;t work.</em>
         </p>
 
-        <h2>&quot;Withdrawals under manual review&quot; — the five words that mean go</h2>
+        <h2>&quot;Withdrawals under manual review&quot; — the four words that mean go</h2>
         <p>
           There&apos;s a pattern to how custodial platforms fail, and it&apos;s been the same from
           Mt. Gox to FTX to this week: first withdrawals slow, then they need &quot;review,&quot;
@@ -124,10 +124,7 @@ export default function Post() {
           <li><strong>Swap without re-depositing.</strong> The usual reason people keep funds on exchanges is convenience: it&apos;s where you trade. Non-custodial swaps remove that reason — you can rotate between BTC, ETH, stables and more directly from your own wallet.</li>
         </ol>
         <p>
-          That last step is what TokensFund does: it compares THORChain, Changee and CCE.Cash and routes your swap to the best rate, wallet to wallet. No account,
-          no KYC for standard swaps, no hidden fees in the quote, automatic refund to your own
-          address if a swap can&apos;t fill. There is no balance to freeze because there is no
-          balance — funds move from your wallet to your wallet.
+          That last step is what TokensFund does: it compares live quotes from several swap routes, and you swap straight from your own wallet. No account, no KYC for standard swaps, every fee already in the quote, and a refund if a swap can&apos;t be completed. There is no account balance with us to freeze, because there is no account.
         </p>
 
         <h2>A fair caveat</h2>

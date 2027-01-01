@@ -39,7 +39,7 @@ function Picture({ slug, sizes, first }: { slug: string; sizes: string; first?: 
 }
 
 const Meta = ({ p }: { p: PostMeta }) => (
-  <span className="bl-m"><span className="blog-tag">{p.tag}</span><span className="blog-date">{p.date}</span></span>
+  <span className="bl-m"><span className="blog-tag">{p.tag === "Guides" ? "Guide" : p.tag}</span><span className="blog-date">{p.date}</span></span>
 );
 
 export default function Blog() {

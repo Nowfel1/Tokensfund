@@ -50,6 +50,12 @@ export default function Post() {
           style={{ width: "100%", height: "auto", borderRadius: "12px", marginBottom: "2rem" }}
         />
 
+        <p className="warn" style={{ marginBottom: "1.75rem" }}>
+          <strong>Update, January 1, 2027:</strong> both dates below have passed. KuCoin ended XMR trading on
+          November 30, and December 31 was its last day for withdrawals. If you still have XMR there, contact
+          KuCoin support.
+        </p>
+
         <p>
           KuCoin has announced that it will end Monero trading on <strong>November 30, 2026</strong>.
           XMR deposits are already switched off and won&apos;t come back. For years KuCoin was the

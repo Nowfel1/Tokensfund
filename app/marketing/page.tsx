@@ -1,7 +1,7 @@
 import Header from "@/components/Header";
 
 export const metadata = {
-  title: "BitcoinTalk Campaign Management & Marketing — TokensFund",
+  title: "BitcoinTalk Campaign Management & Marketing",
   description:
     "Signature campaigns, bounty campaigns, ANN threads and local-board promotion for crypto projects on BitcoinTalk, run by Murat (Hero Member) for over a decade. See the campaigns we've managed.",
   alternates: { canonical: "/marketing" },

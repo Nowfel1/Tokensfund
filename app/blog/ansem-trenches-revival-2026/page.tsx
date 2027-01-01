@@ -125,7 +125,7 @@ export default function Post() {
           Straight talk on where we fit: TokensFund doesn&apos;t route pump.fun tokens — our
           routes handle the majors and privacy coins, not the trenches. Where we come in is the
           before and after: getting your stack into self-custody in the first place, and swapping
-          wins back into BTC, ETH or stables wallet-to-wallet — no account, no KYC, no hidden fees in the quote, refund to your own address if a swap can&apos;t fill.
+          wins back into BTC, ETH or stables wallet-to-wallet — no account, no KYC for standard swaps, every fee already in the quote, and a refund if a swap can&apos;t be completed.
         </p>
 
         <h2>The bigger signal</h2>

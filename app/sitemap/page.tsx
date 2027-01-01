@@ -5,7 +5,7 @@ import { PAIRS, displaySym } from "@/lib/pairs";
 
 export const metadata = {
   title: "Sitemap",
-  description: "All sections and pages of tokensfund.xyz — swap, track, guides, and every blog post.",
+  description: "All sections and pages of tokensfund.xyz: swaps, order status, guides and every blog post.",
   alternates: { canonical: "/sitemap" },
 };
 

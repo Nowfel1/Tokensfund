@@ -4,7 +4,7 @@ import Link from "next/link";
 export const metadata = {
   title: "What Monero Price Predictions Actually Tell You (It Isn't the Price)",
   description:
-    "For the same month, published XMR forecasts ranged from $355 to $470. End-2026 targets run from $825 to over $1,000. They can't all be right, and the spread is the useful information. What actually moves Monero: tail emission, delisting-driven liquidity fragmentation, and the arrival of native protocol routes.",
+    "For the same month, published XMR forecasts ranged from $332 to $470. End-2026 targets run from $825 to over $1,000. They can't all be right, and the spread is the useful information. What actually moves Monero: tail emission, delisting-driven liquidity fragmentation, and the arrival of native protocol routes.",
   keywords: [
     "monero price prediction 2026",
     "XMR price forecast",
@@ -18,14 +18,14 @@ export const metadata = {
     url: "/blog/monero-price-predictions-what-they-tell-you-2026",
     title: "What Monero Price Predictions Actually Tell You (It Isn't the Price)",
     description:
-      "Published XMR forecasts for the same month ranged from $355 to $470. The spread is the information.",
+      "Published XMR forecasts for the same month ranged from $332 to $470. The spread is the information.",
     images: [{ url: "https://tokensfund.xyz/blog/banner_xmr_predictions.png", width: 1200, height: 400 }],
   },
   twitter: {
     card: "summary_large_image",
     title: "What Monero Price Predictions Actually Tell You (It Isn't the Price)",
     description:
-      "Published XMR forecasts for the same month ranged from $355 to $470. The spread is the information.",
+      "Published XMR forecasts for the same month ranged from $332 to $470. The spread is the information.",
     images: ["https://tokensfund.xyz/blog/banner_xmr_predictions.png"],
   },
 };
@@ -110,9 +110,7 @@ export default function Post() {
         </p>
         <p>
           <strong>The routing map is changing right now.</strong> THORChain&apos;s{" "}
-          <Link href="/blog/thorchain-320-native-xmr-zec-2026">v3.20 release</Link> brings native
-          XMR support to a decentralised protocol — swaps against BTC and stablecoins with no
-          company holding funds mid-trade. If those pools mature, it is the first time in years the
+          <Link href="/blog/thorchain-320-native-xmr-zec-2026">v3.20 release</Link> is meant to bring native XMR to a decentralised protocol — swaps against BTC and stablecoins with no company holding funds mid-trade. (As of January 2027 that pool <Link href="/blog/thorchain-monero-vault-vote-xmr-2026">isn&apos;t open yet</Link>.) If it opens and grows, it is the first time in years the
           liquidity trend for Monero has run in the opposite direction to the delistings. That is a
           structural development worth watching, and it is more consequential than any monthly
           target.
@@ -150,9 +148,7 @@ export default function Post() {
           <li><strong>Compare routes when you do buy.</strong> Because of the liquidity fragmentation described above, quotes for the same XMR trade differ more between services than for almost any other pair — often by more than a percentage point. That gap is real money and it is the one thing you can actually control.</li>
         </ul>
         <p>
-          Which is what we built: TokensFund compares THORChain, Changee and CCE.Cash on
-          every swap and routes to the best rate, wallet to wallet — no account, no KYC for
-          standard swaps, no hidden fees in the quote. Our{" "}
+          Which is what we built: TokensFund compares live quotes from every route that supports your pair, wallet to wallet — no account, no KYC for standard swaps, every fee already in the quote. Our{" "}
           <Link href="/blog/best-btc-to-xmr-rate-2026">BTC→XMR rate guide</Link> explains what
           actually moves a quote, and the{" "}
           <Link href="/blog/swap-btc-to-xmr-zec-without-kyc-2026">step-by-step walkthrough</Link>{" "}

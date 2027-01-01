@@ -38,9 +38,9 @@ async function post<T>(path: string, body: object): Promise<T> {
   });
   const data = await res.json();
 
-  // TEMPORARY DEBUG: logs CCE's raw response to your Vercel function logs.
-  // Remove once tracking is confirmed working.
-  console.log("CCE", path, "→", res.status, JSON.stringify(data));
+  // Codes only. The full answer holds the customer's addresses, which don't
+  // belong in the logs.
+  console.log("CCE", path, "→", res.status, data.code, data.code === 0 ? "" : data.msg);
 
   if (data.code !== 0) {
     throw new Error(`CCE Error: ${data.msg || "Unknown error"}`);
@@ -64,8 +64,7 @@ async function get<T>(path: string, params: Record<string, string>): Promise<T> 
     const res = await fetch(url, { method: "GET", cache: "no-store", headers });
     const data = await res.json();
 
-    // TEMPORARY DEBUG: remove once tracking is confirmed working.
-    console.log("CCE GET", path, qs, `sign=${signBody === "" ? "empty" : "qs"}`, "→", res.status, JSON.stringify(data));
+    console.log("CCE GET", path, `sign=${signBody === "" ? "empty" : "qs"}`, "→", res.status, data.code, "status", data.data?.status);
 
     if (data.code === 0) return data.data;
     lastData = data;
@@ -137,11 +136,6 @@ export async function buildSwap(
     ],
   };
   const data = await post<any>("/openapi/order/place", body);
-
-  // TEMPORARY DEBUG: log the raw place response so the exact field names and
-  // formats of the order identifiers are visible in Vercel logs. Remove once
-  // CCE tracking is confirmed working.
-  console.log("CCE place →", JSON.stringify(data));
 
   // CCE returns the order number as `no` (8-char) AND `query_code` (12-char,
   // the code shown on cce.cash). We don't know which the query endpoint keys
@@ -241,15 +235,13 @@ export async function getStatus(trackingId: string): Promise<SwapStatus> {
   // order page rather than surfacing an error.
   if (data === undefined) {
     const code = queryCode ?? orderNo ?? parts[0] ?? "";
-    // TEMPORARY: surface CCE's actual error in the hint so the failure reason is
-    // visible on the page. Remove the ` [debug: ...]` part once tracking works.
-    const dbg = lastErr?.message ? ` [debug: ${lastErr.message}]` : "";
+    if (lastErr) console.warn("CCE order lookup failed:", lastErr.message);
     return {
       provider: "cce",
       state: "unknown",
       detail: code
-        ? `Track this order on CCE.cash (order code ${dashCode(code)})${dbg}`
-        : `Track this order on CCE.cash${dbg}`,
+        ? `CCE.Cash isn't giving a status right now. You can check this order on cce.cash with the code ${dashCode(code)}.`
+        : "CCE.Cash isn't giving a status right now. You can check this order on cce.cash.",
     };
   }
 

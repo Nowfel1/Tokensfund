@@ -25,5 +25,23 @@ export function liveProviderList(conj: "and" | "or" = "and"): string {
   return `${names.slice(0, -1).join(", ")} ${conj} ${names[names.length - 1]}`;
 }
 
+/** Routes with no company behind them. The others are instant exchangers. */
+const PROTOCOLS: ProviderId[] = ["thorchain", "chainflip"];
+export const isProtocol = (p: ProviderId) => PROTOCOLS.includes(p);
+
+// Two routes don't use the refund address from the form: THORChain pays back the
+// wallet that sent the deposit, and so does CCE.Cash (its API isn't given one).
+const REFUNDS_TO_SENDER: ProviderId[] = ["thorchain", "cce"];
+
+/** What to tell a customer who picked one of those routes, or null. */
+export function refundNote(routes: ProviderId[], fromId: string): string | null {
+  const names = routes.filter((p) => REFUNDS_TO_SENDER.includes(p)).map((p) => PROVIDER_INFO[p].name);
+  if (!names.length) return null;
+  const who = names.join(" and ");
+  return fromId === "XMR"
+    ? `Monero hides the sender, so ${who} can only refund you through its support. Save your order link: it shows the reference they ask for.`
+    : `${who} ${names.length > 1 ? "send" : "sends"} refunds to the wallet you pay from, so pay from your own wallet, not from an exchange.`;
+}
+
 export const PROVIDERS_AND = liveProviderList("and");
 export const PROVIDERS_OR = liveProviderList("or");

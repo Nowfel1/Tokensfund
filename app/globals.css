@@ -138,10 +138,6 @@ a { color: inherit; }
 .btn-primary:hover:not(:disabled) { filter: brightness(1.06); }
 .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
 
-/* ---- trust line ---- */
-.trust-line { display: flex; justify-content: center; gap: 18px; margin-top: 18px; }
-.trust-line span { font-family: var(--mono); font-size: 10.5px; color: var(--muted-2); display: flex; align-items: center; gap: 5px; }
-
 /* ---- deposit panel ---- */
 .deposit { margin: 20px auto 0; max-width: 480px; border: 1px solid var(--gold-ring); border-radius: var(--radius); background: var(--surface); padding: 20px; }
 .deposit h3 { margin: 0 0 4px; font-size: 15px; }
@@ -217,6 +213,7 @@ a { color: inherit; }
 .addr-row.addr-warn { border-color: var(--gold-ring); }
 .addr-tick { color: var(--green); font-weight: 700; }
 .addr-caution { color: var(--gold); text-transform: none; letter-spacing: 0; font-weight: 600; }
+.addr-note { margin: 2px 6px 4px; font-size: 13px; line-height: 1.5; color: var(--muted); }
 .opt-tag { color: var(--muted-2); text-transform: none; letter-spacing: 0; }
 .route-extra-delta { font-family: var(--mono); font-size: 11px; color: var(--danger); margin-right: 8px; }
 .deposit-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 2px; }
@@ -406,7 +403,6 @@ button.token-btn { font: inherit; color: inherit; text-align: left; }
 .hx-card .amount-input { padding: 0; }
 .hx-nojs { margin: 14px 0 0; text-align: center; font-size: 14px; color: #b0b9da; }
 .hx-nojs a { color: var(--gold); }
-.hx-card .trust-line { display: none; }
 .hx-card .deposit, .hx-card .error { max-width: 100%; margin-left: 0; margin-right: 0; }
 /* The button says how many routes there are, so the line above it can go. */
 .hx-card .route-strip:not(.best):has(.route-strip-meta) { display: none; }

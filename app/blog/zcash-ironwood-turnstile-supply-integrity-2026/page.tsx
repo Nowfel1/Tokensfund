@@ -161,17 +161,11 @@ export default function Post() {
           you&apos;d expect for coins that keep getting delisted from the custodial ones.
         </p>
         <p>
-          <strong>An update, added August 2026:</strong> TokensFund no longer routes ZEC. Zcash&apos;s
-          only route on our platform was NEAR Intents, and we have suspended that provider entirely
-          after a swap of ours stalled without settling or refunding — see our{" "}
-          <Link href="/blog/near-intents-stuck-swap-incident-2026">incident report</Link>. We expect
-          to restore Zcash when THORChain&apos;s ZEC pool goes live. In the meantime our terminal
-          compares THORChain, Changee and CCE.Cash across the assets we do support —
-          Monero included — wallet to wallet, no account, no KYC for standard swaps, no hidden fees in the quote.
-        </p>
-        <p>
-          <strong>Update, October 2026:</strong> Zcash is available on TokensFund again — through
-          THORChain and Changee.
+          <strong>Update:</strong> TokensFund dropped ZEC in August, because its only route here was
+          NEAR Intents, which we removed after a user&apos;s swap stalled without settling or
+          refunding — see our{" "}
+          <Link href="/blog/near-intents-stuck-swap-incident-2026">incident report</Link>. Zcash came
+          back on 22 September through other routes.
         </p>
         <p>
           The broader point is one worth sitting with. A blockchain found a flaw that could have
@@ -194,9 +188,9 @@ export default function Post() {
         </p>
 
         <div className="blog-cta">
-          <p>Shielded ZEC, no account required</p>
+          <p>Swap into ZEC, no account required</p>
           <Link
-            href="/swap/btc-to-xmr"
+            href="/swap/btc-to-zec"
             style={{
               display: "inline-block",
               textDecoration: "none",

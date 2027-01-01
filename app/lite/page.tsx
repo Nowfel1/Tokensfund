@@ -2,6 +2,7 @@ import Header from "@/components/Header";
 import XmrWalletHelp from "@/components/XmrWalletHelp";
 import { ASSETS, getAsset, providersForPair } from "@/lib/assets";
 import { aggregateQuotes } from "@/lib/aggregator";
+import { refundNote } from "@/lib/providerNames";
 
 // No-JavaScript swap page. Works in Tor Browser on "Safest" and in any browser
 // with scripts off: plain HTML forms, quotes fetched on the server, and the
@@ -10,7 +11,7 @@ import { aggregateQuotes } from "@/lib/aggregator";
 export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: "Swap without JavaScript — TokensFund",
+  title: "Swap without JavaScript",
   description:
     "A no-JavaScript version of the TokensFund swap: compare routes and create a swap with plain HTML forms. Works in Tor Browser on the Safest setting.",
   alternates: { canonical: "/lite" },
@@ -35,6 +36,7 @@ export default async function Lite({
 
   const agg = valid && routes.length ? await aggregateQuotes({ fromAssetId: from, toAssetId: to, amount }).catch(() => null) : null;
   const quotes = agg ? agg.quotes.filter((q) => !q.error && q.expectedOut > 0) : [];
+  const refundHint = refundNote(quotes.map((q) => q.provider), from);
   const toSym = getAsset(to)?.symbol ?? to;
   const fromSym = getAsset(from)?.symbol ?? from;
 
@@ -97,9 +99,10 @@ export default async function Lite({
                 <input name="destination" required autoComplete="off" />
               </label>
               {to === "XMR" && <div className="lt-w"><XmrWalletHelp /></div>}
-              <label className="fl">Your {fromSym} refund address (recommended; required for Chainflip)
+              <label className="fl">Your {fromSym} refund address (recommended{quotes.some((q) => q.provider === "chainflip") && "; required for Chainflip"})
                 <input name="refund" autoComplete="off" />
               </label>
+              {refundHint && <p className="hint">{refundHint}</p>}
               <button type="submit" className="btn">Create swap</button>
               <p className="hint">
                 You&apos;ll be taken to your order page with the deposit address. Amounts are estimates until the swap completes.

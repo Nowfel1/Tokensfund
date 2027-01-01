@@ -19,14 +19,14 @@ export const metadata = {
     title: "While Bitcoin Slept in Its Box, Privacy Coins Had a Bull Market",
     description:
       "XMR hit new all-time highs, ZEC ran 110% in a month, and privacy is 2026's strongest sector — also the hardest to buy on a big exchange.",
-    images: [{ url: "https://tokensfund.xyz/blog/banner_privacy_bull.png", width: 1200, height: 400 }],
+    images: [{ url: "https://tokensfund.xyz/blog/banner_privacy_bull_v2.png", width: 1200, height: 400 }],
   },
   twitter: {
     card: "summary_large_image",
     title: "While Bitcoin Slept in Its Box, Privacy Coins Had a Bull Market",
     description:
       "XMR hit new all-time highs, ZEC ran 110% in a month, and privacy is 2026's strongest sector — also the hardest to buy on a big exchange.",
-    images: ["https://tokensfund.xyz/blog/banner_privacy_bull.png"],
+    images: ["https://tokensfund.xyz/blog/banner_privacy_bull_v2.png"],
   },
 };
 
@@ -44,7 +44,7 @@ export default function Post() {
         <h1>While Bitcoin Slept in Its Box, Privacy Coins Had a Bull Market</h1>
 
         <img
-          src="/blog/banner_privacy_bull.png"
+          src="/blog/banner_privacy_bull_v2.png"
           alt="Monero and Zcash rallying while Bitcoin trades sideways"
           className="blog-banner"
           style={{ width: "100%", height: "auto", borderRadius: "12px", marginBottom: "2rem" }}
@@ -109,12 +109,7 @@ export default function Post() {
           privacy coins without KYC</Link>.
         </p>
         <p>
-          TokensFund exists for exactly this corner of the market: it compares the non-custodial
-          routes that still serve privacy coins — XMR and ZEC both route through our providers
-          today — and sends your swap to the best rate, wallet to wallet. No account, no KYC for
-          standard swaps, no hidden fees in the quote, automatic refund to your own address if a
-          swap can&apos;t fill. The coins whose whole point is that nobody keeps a file on you,
-          bought in a way that doesn&apos;t create one.
+          TokensFund exists for exactly this corner of the market: it compares the routes that still serve privacy coins, XMR and ZEC included, wallet to wallet. No account, no KYC for standard swaps, every fee already in the quote, and a refund if a swap can&apos;t be completed. The coins whose whole point is that nobody keeps a file on you, bought without handing over your ID.
         </p>
 
         <h2>A note on risk</h2>

@@ -19,14 +19,14 @@ export const metadata = {
     title: "Japan Is Doing the Opposite of Europe — Regulation's Two Blades",
     description:
       "MiCA closed Europe's doors. The same month, Japan voted to open its own: financial-instrument status, a 20% flat tax, ETFs by 2027.",
-    images: [{ url: "https://tokensfund.xyz/blog/banner_japan_two_blades.png", width: 1200, height: 400 }],
+    images: [{ url: "https://tokensfund.xyz/blog/banner_japan_two_blades_v2.png", width: 1200, height: 400 }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Japan Is Doing the Opposite of Europe — Regulation's Two Blades",
     description:
       "MiCA closed Europe's doors. The same month, Japan voted to open its own: financial-instrument status, a 20% flat tax, ETFs by 2027.",
-    images: ["https://tokensfund.xyz/blog/banner_japan_two_blades.png"],
+    images: ["https://tokensfund.xyz/blog/banner_japan_two_blades_v2.png"],
   },
 };
 
@@ -44,7 +44,7 @@ export default function Post() {
         <h1>Japan Is Doing the Opposite of Europe. Regulation Has Two Blades</h1>
 
         <img
-          src="/blog/banner_japan_two_blades.png"
+          src="/blog/banner_japan_two_blades_v2.png"
           alt="Japan opening crypto access while Europe restricts it"
           className="blog-banner"
           style={{ width: "100%", height: "auto", borderRadius: "12px", marginBottom: "2rem" }}
@@ -120,9 +120,7 @@ export default function Post() {
           ever.
         </p>
         <p>
-          TokensFund is built for that position: non-custodial swaps across THORChain, Changee and CCE.Cash, best rate wins, wallet to wallet. No account, no KYC
-          for standard swaps, no hidden fees in the quote, automatic refund to your own address if a
-          swap can&apos;t fill. Whatever your local rules are — and you&apos;re responsible for
+          TokensFund is built for that position: non-custodial swaps, wallet to wallet, with live quotes from several routes side by side. No account, no KYC for standard swaps, every fee already in the quote, and a refund if a swap can&apos;t be completed. Whatever your local rules are — and you&apos;re responsible for
           following them, in Tokyo or Lisbon — your keys work the same everywhere.
         </p>
 

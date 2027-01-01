@@ -106,9 +106,9 @@ export async function buildSwap(
   const res = await changeeFetch(`${BASE}/exchange-create?${params.toString()}`);
   const data = await readJson(res, "create");
 
-  // TEMPORARY DEBUG: log the raw create response so the actual id field (if
-  // any) names itself. Remove once the tracking id is confirmed.
-  console.log("CHANGEE create →", res.status, JSON.stringify(data));
+  // Field names only. The values hold the customer's addresses, which don't
+  // belong in the logs.
+  console.log("CHANGEE create →", res.status, Object.keys(data ?? {}).join(","));
 
   if (!res.ok || data.result !== true || !data.depositAddress) {
     throw new Error("Changee could not create the exchange. " + (data.message ?? ""));
@@ -142,9 +142,7 @@ export async function getStatus(trackingId: string): Promise<SwapStatus> {
     const res = await changeeFetch(`${BASE}/exchange-status?${params.toString()}`);
     const data = await readJson(res, "status");
 
-    // TEMPORARY DEBUG: log the raw response so failures name themselves.
-    // Remove once tracking is confirmed working.
-    console.log("CHANGEE status", id, "→", res.status, JSON.stringify(data));
+    console.log("CHANGEE status →", res.status, data?.status ?? data?.message);
 
     // Changee signals errors as { result: false, message: "..." } — the same
     // check getQuote/buildSwap already make. Without it, a failed lookup reads

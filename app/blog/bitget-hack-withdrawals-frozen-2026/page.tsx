@@ -55,6 +55,10 @@ export default function Post() {
           reporting as of the evening of 24 September 2026. Bitget&apos;s official channels are the
           authoritative source for anything affecting your account, and figures may be revised.
         </p>
+        <p className="warn" style={{ marginBottom: "1.75rem" }}>
+          <strong>Update:</strong> Bitget later raised the loss to about $387.5 million. Bitcoin withdrawals
+          came back on 28 September, and the other coins followed in steps.
+        </p>
 
         <p>
           At <strong>18:31 UTC today</strong>, Bitget&apos;s security systems detected unauthorised
@@ -140,8 +144,7 @@ export default function Post() {
         </p>
         <p>
           The reason this site exists is the other arrangement. TokensFund never holds your funds:
-          swaps route from your wallet, through THORChain, Changee or CCE.Cash, to an
-          address you control — no account, no KYC for standard swaps, no hidden fees in the quote.
+          swaps go from your wallet, through the route you choose, to an address you control — no account, no KYC for standard swaps, every fee already in the quote.
           There is no balance of yours for us to freeze, because there is never a balance of yours
           here at all. That design doesn&apos;t make you safe from everything. It makes you safe
           from tonight.

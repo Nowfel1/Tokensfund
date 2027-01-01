@@ -15,13 +15,13 @@ export const metadata = {
     url: "/blog/btc-to-eth-without-kyc-2026",
     title: "How to Swap BTC to ETH Without KYC, Wallet to Wallet (2027)",
     description: "From your own wallet, with no account and no bridge. The steps, the real costs, and the risks.",
-    images: [{ url: "https://tokensfund.xyz/blog/banner_btc_eth.png", width: 1200, height: 400 }],
+    images: [{ url: "https://tokensfund.xyz/blog/banner_btc_eth_v2.png", width: 1200, height: 400 }],
   },
   twitter: {
     card: "summary_large_image",
     title: "How to Swap BTC to ETH Without KYC, Wallet to Wallet (2027)",
     description: "From your own wallet, with no account and no bridge. The steps, the real costs, and the risks.",
-    images: ["https://tokensfund.xyz/blog/banner_btc_eth.png"],
+    images: ["https://tokensfund.xyz/blog/banner_btc_eth_v2.png"],
   },
 };
 
@@ -62,7 +62,7 @@ export default function Post() {
         <h1>How to Swap BTC to ETH Without KYC, Wallet to Wallet</h1>
 
         <img
-          src="/blog/banner_btc_eth.png"
+          src="/blog/banner_btc_eth_v2.png"
           alt="How to swap BTC to ETH without KYC"
           className="blog-banner"
           style={bannerStyle}

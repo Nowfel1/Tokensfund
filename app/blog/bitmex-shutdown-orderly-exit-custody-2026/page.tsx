@@ -21,14 +21,14 @@ export const metadata = {
     title: "BitMEX Is Shutting Down. Even the Best-Case Exchange Ending Puts a Deadline on Your Money",
     description:
       "The perp's inventor closes 23 September — orderly, solvent, and still a deadline with force-closes and dormancy fees attached. Both kinds of exchange death teach the same lesson.",
-    images: [{ url: "https://tokensfund.xyz/blog/banner_bitmex_sunset.png", width: 1200, height: 400 }],
+    images: [{ url: "https://tokensfund.xyz/blog/banner_bitmex_sunset_v2.png", width: 1200, height: 400 }],
   },
   twitter: {
     card: "summary_large_image",
     title: "BitMEX Is Shutting Down. Even the Best-Case Exchange Ending Puts a Deadline on Your Money",
     description:
       "The perp's inventor closes 23 September — orderly, solvent, and still a deadline with force-closes and dormancy fees attached.",
-    images: ["https://tokensfund.xyz/blog/banner_bitmex_sunset.png"],
+    images: ["https://tokensfund.xyz/blog/banner_bitmex_sunset_v2.png"],
   },
 };
 
@@ -46,7 +46,7 @@ export default function Post() {
         <h1>BitMEX Is Shutting Down. Even the Best-Case Exchange Ending Puts a Deadline on Your Money</h1>
 
         <img
-          src="/blog/banner_bitmex_sunset.png"
+          src="/blog/banner_bitmex_sunset_v2.png"
           alt="The sun setting behind an exchange as coins exit to self-custody before the closing date"
           className="blog-banner"
           style={{ width: "100%", height: "auto", borderRadius: "12px", marginBottom: "2rem" }}
@@ -137,9 +137,7 @@ export default function Post() {
           <Link href="/blog/bitcoin-exchange-outflows-custody-migration-2026">outflows
           piece</Link> ended on: once withdrawn, how do you manage a portfolio without depositing
           onto the <em>next</em> venue that will someday publish its own closure notice? That&apos;s
-          the gap non-custodial swaps close. TokensFund compares THORChain, Changee and CCE.Cash and routes each swap to the best rate, wallet to wallet —
-          no account, no KYC for standard swaps, no hidden fees in the quote, automatic refund to your own
-          address if a swap can&apos;t fill. Your BTC, ETH, stables and privacy assets rotate
+          the gap non-custodial swaps close. TokensFund compares live quotes from several swap routes, wallet to wallet — no account, no KYC for standard swaps, every fee already in the quote, and a refund if a swap can&apos;t be completed. Your BTC, ETH, stables and privacy assets rotate
           without ever sitting on a balance sheet with a closure date. Our{" "}
           <Link href="/blog/move-crypto-off-exchange-without-kyc-2026">self-custody guide</Link>{" "}
           covers the withdrawal; the terminal covers everything after.

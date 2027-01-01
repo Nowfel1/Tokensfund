@@ -11,13 +11,13 @@ export const metadata = {
     url: "/blog/cross-chain-swap-without-kyc-2026",
     title: "Cross-Chain Swap Without KYC: How It Works (2027)",
     description: "Protocols, instant exchangers and bridges compared, with costs, timing and risks.",
-    images: [{ url: "https://tokensfund.xyz/blog/banner_cross_chain.png", width: 1200, height: 400 }],
+    images: [{ url: "https://tokensfund.xyz/blog/banner_cross_chain_v2.png", width: 1200, height: 400 }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Cross-Chain Swap Without KYC: How It Works (2027)",
     description: "Protocols, instant exchangers and bridges compared, with costs, timing and risks.",
-    images: ["https://tokensfund.xyz/blog/banner_cross_chain.png"],
+    images: ["https://tokensfund.xyz/blog/banner_cross_chain_v2.png"],
   },
 };
 
@@ -35,7 +35,7 @@ export default function Post() {
         <h1>Cross-Chain Swap Without KYC: How It Works</h1>
 
         <img
-          src="/blog/banner_cross_chain.png"
+          src="/blog/banner_cross_chain_v2.png"
           alt="Cross chain swap without KYC in 2026"
           className="blog-banner"
           style={{ width: "100%", height: "auto", borderRadius: "12px", marginBottom: "2rem" }}

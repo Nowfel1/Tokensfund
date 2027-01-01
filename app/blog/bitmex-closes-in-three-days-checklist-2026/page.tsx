@@ -135,8 +135,7 @@ export default function Post() {
         </p>
         <p>
           Once your coins are out, moving between assets doesn&apos;t require going back to a
-          venue with a closure date. TokensFund compares THORChain, Changee and CCE.Cash
-          and routes wallet to wallet — no account, no KYC for standard swaps, no hidden fees in the quote, refunds to your own address if a route can&apos;t fill.
+          venue with a closure date. TokensFund compares live quotes from several swap routes, wallet to wallet — no account, no KYC for standard swaps, every fee already in the quote, and a refund if a swap can&apos;t be completed.
         </p>
 
         <h2>A note on risk</h2>

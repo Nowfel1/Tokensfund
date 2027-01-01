@@ -19,14 +19,14 @@ export const metadata = {
     title: "$686 Million Left Exchanges in One Day. The Custody Migration Is Showing Up in the Data",
     description:
       "Binance's largest daily net outflow since April. After a year of custody lessons, the coins are walking — here's what the data does and doesn't prove.",
-    images: [{ url: "https://tokensfund.xyz/blog/banner_exchange_outflows.png", width: 1200, height: 400 }],
+    images: [{ url: "https://tokensfund.xyz/blog/banner_exchange_outflows_v2.png", width: 1200, height: 400 }],
   },
   twitter: {
     card: "summary_large_image",
     title: "$686 Million Left Exchanges in One Day. The Custody Migration Is Showing Up in the Data",
     description:
       "Binance's largest daily net outflow since April. After a year of custody lessons, the coins are walking — here's what the data does and doesn't prove.",
-    images: ["https://tokensfund.xyz/blog/banner_exchange_outflows.png"],
+    images: ["https://tokensfund.xyz/blog/banner_exchange_outflows_v2.png"],
   },
 };
 
@@ -44,7 +44,7 @@ export default function Post() {
         <h1>$686 Million Left Exchanges in One Day. The Custody Migration Is Showing Up in the Data</h1>
 
         <img
-          src="/blog/banner_exchange_outflows.png"
+          src="/blog/banner_exchange_outflows_v2.png"
           alt="Bitcoin flowing out of exchange wallets toward self-custody"
           className="blog-banner"
           style={{ width: "100%", height: "auto", borderRadius: "12px", marginBottom: "2rem" }}
@@ -123,11 +123,7 @@ export default function Post() {
           every time you want to rebalance.
         </p>
         <p>
-          That&apos;s the gap non-custodial swaps exist to close. TokensFund compares THORChain, Changee and CCE.Cash and routes your swap to the best rate,
-          wallet to wallet — rotate BTC, ETH, stables, XMR and more without an account, without
-          KYC for standard swaps, with no hidden fees in the quote and automatic refund to your
-          own address if a swap can&apos;t fill. The coins never touch an exchange balance sheet
-          again. Our <Link href="/blog/move-crypto-off-exchange-without-kyc-2026">self-custody
+          That&apos;s the gap non-custodial swaps exist to close. TokensFund compares live quotes from several swap routes, wallet to wallet — rotate BTC, ETH, stables, XMR and more without an account, without KYC for standard swaps, with every fee already in the quote and a refund if a swap can&apos;t be completed. The coins never go back into an exchange account. Our <Link href="/blog/move-crypto-off-exchange-without-kyc-2026">self-custody
           guide</Link> covers the withdrawal step; the swap terminal covers everything after.
         </p>
 

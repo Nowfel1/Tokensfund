@@ -3,7 +3,7 @@ import Link from "next/link";
 import { RATE_BPS, MIN_PAYOUT_USD, PAYOUT_COINS } from "@/lib/affiliates";
 
 export const metadata = {
-  title: "Affiliate Programme — Earn on Every Swap You Refer | TokensFund",
+  title: "Affiliate Programme — Earn on Every Swap You Refer",
   description:
     "Refer swaps to TokensFund and earn a share of the volume, paid in XMR, USDT, BTC or LTC. No account, no email, no KYC: create a code in seconds and track it with a private link.",
   alternates: { canonical: "/affiliate" },

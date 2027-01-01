@@ -171,9 +171,7 @@ export default function Post() {
           transaction that never required it.
         </p>
         <p>
-          That is the gap TokensFund fills. Swaps run wallet to wallet across THORChain, Changee and CCE.Cash, routed to the best rate, with no account and no KYC for standard
-          swaps and no hidden fees in the quote. We collect no identity documents, so there is no
-          file to lose. It is not a substitute for a fiat on-ramp; it is a reason not to use one
+          That is the gap TokensFund fills. Swaps run wallet to wallet, with live quotes from several routes, no account, no KYC for standard swaps and every fee already in the quote. We collect no identity documents, so there is no such file to lose. It is not a substitute for a fiat on-ramp; it is a reason not to use one
           more often than you need to.
         </p>
 
@@ -188,7 +186,7 @@ export default function Post() {
         </p>
 
         <div className="blog-cta">
-          <p>No account. No documents. Nothing to leak.</p>
+          <p>No account. No identity documents.</p>
           <Link
             href="/swap/btc-to-xmr"
             style={{

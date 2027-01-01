@@ -19,14 +19,14 @@ export const metadata = {
     title: "Self-Custody's Failure Mode Is Software: The Fake Wallet Lawsuit Apple Is Facing",
     description:
       "Leaving the exchange moves your risk from a custodian to your software supply chain. Here's how to verify a wallet before you trust it with keys.",
-    images: [{ url: "https://tokensfund.xyz/blog/banner_fake_wallet.png", width: 1200, height: 400 }],
+    images: [{ url: "https://tokensfund.xyz/blog/banner_fake_wallet_v2.png", width: 1200, height: 400 }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Self-Custody's Failure Mode Is Software: The Fake Wallet Lawsuit Apple Is Facing",
     description:
       "Leaving the exchange moves your risk from a custodian to your software supply chain. Here's how to verify a wallet before you trust it with keys.",
-    images: ["https://tokensfund.xyz/blog/banner_fake_wallet.png"],
+    images: ["https://tokensfund.xyz/blog/banner_fake_wallet_v2.png"],
   },
 };
 
@@ -44,7 +44,7 @@ export default function Post() {
         <h1>Self-Custody&apos;s Failure Mode Is Software</h1>
 
         <img
-          src="/blog/banner_fake_wallet.png"
+          src="/blog/banner_fake_wallet_v2.png"
           alt="A counterfeit wallet app sitting beside a genuine one"
           className="blog-banner"
           style={{ width: "100%", height: "auto", borderRadius: "12px", marginBottom: "2rem" }}
@@ -118,9 +118,7 @@ export default function Post() {
           the other doesn&apos;t yield to anything.
         </p>
         <p>
-          Which is also why we build the way we do. TokensFund never holds your funds — swaps route
-          from your wallet through THORChain, Changee or CCE.Cash to your
-          own destination address, no account, no KYC for standard swaps, no hidden fees in the quote. That design removes the custodian from the equation. It cannot verify that the
+          Which is also why we build the way we do. TokensFund never holds your funds — swaps go from your wallet through the route you choose to your own destination address, no account, no KYC for standard swaps, every fee already in the quote. That design takes the exchange account out of the equation. It cannot verify that the
           wallet you&apos;re swapping into is genuine, and it can&apos;t undo a payment sent to an
           address that malware rewrote. Non-custodial infrastructure and careful software habits
           are two halves of the same protection; neither substitutes for the other. Our{" "}

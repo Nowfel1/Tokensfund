@@ -57,7 +57,7 @@ export default function Post() {
           Three weeks ago we wrote about{" "}
           <Link href="/blog/bitcoin-quantum-sell-off-december-2026">bitcoin&apos;s quantum sell-off</Link>.
           The fall went on for a few more days, to about <strong>$41,000</strong> on the weekend of
-          December 5. On Christmas Day bitcoin went back above
+          December 5. On Christmas Day bitcoin went back above{" "}
           <strong>$50,000</strong> for a short time, reaching about $50,650, then slipped below it again.
         </p>
         <p>

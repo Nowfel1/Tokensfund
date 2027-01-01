@@ -10,13 +10,13 @@ export const metadata = {
     url: "/blog/spacex-ipo-hyperliquid-perpetuals",
     title: "SpaceX's $2 Trillion Debut and the Crypto Bets That Called It Early",
     description: "The biggest IPO in history, priced on-chain weeks in advance through Hyperliquid perpetual futures.",
-    images: [{ url: "https://tokensfund.xyz/blog/banner_spacex_ipo.png", width: 1200, height: 400 }],
+    images: [{ url: "https://tokensfund.xyz/blog/banner_spacex_ipo_v2.png", width: 1200, height: 400 }],
   },
   twitter: {
     card: "summary_large_image",
     title: "SpaceX's $2 Trillion Debut and the Crypto Bets That Called It Early",
     description: "The biggest IPO in history, priced on-chain weeks in advance through Hyperliquid perpetual futures.",
-    images: ["https://tokensfund.xyz/blog/banner_spacex_ipo.png"],
+    images: ["https://tokensfund.xyz/blog/banner_spacex_ipo_v2.png"],
   },
 };
 
@@ -57,7 +57,7 @@ export default function Post() {
         <h1>SpaceX's $2 Trillion Debut and the Crypto Bets That Called It Early</h1>
 
         <img
-          src="/blog/banner_spacex_ipo.png"
+          src="/blog/banner_spacex_ipo_v2.png"
           alt="SpaceX IPO and Hyperliquid perpetual futures"
           className="blog-banner"
           style={bannerStyle}
@@ -65,7 +65,7 @@ export default function Post() {
 
         <p>
           SpaceX shares opened at 150 dollars and rose as high as 176.52 dollars during trading,
-          closing at 161.11 dollars on their first day on the Nasdaq. That finished up over 19
+          closing at 160.95 dollars on their first day on the Nasdaq. That finished up over 19
           percent from the IPO target price of 135 dollars, instantly making the company one of
           the most valuable in the world and capping off the biggest initial public offering in
           stock market history.
@@ -143,13 +143,11 @@ export default function Post() {
         </p>
 
         <p>
-          If you are looking to get exposure to HYPE or move funds between chains to participate
-          in markets like this, TokensFund compares rates across multiple non-custodial swap
-          protocols so you can find the best route with no account and no KYC required.
+          TokensFund doesn&apos;t offer HYPE or perpetual futures. If you need to move funds between chains, such as BTC to ETH or USDC, it compares live quotes from several swap routes, with no account and no KYC for standard swaps.
         </p>
 
         <div className="blog-cta">
-          <p>Want to swap into HYPE or other assets without KYC?</p>
+          <p>Need to move funds between chains?</p>
           <a href="/" style={ctaStyle}>
             Swap Now at TokensFund
           </a>

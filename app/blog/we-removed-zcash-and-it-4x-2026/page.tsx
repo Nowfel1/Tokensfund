@@ -2,9 +2,9 @@ import Header from "@/components/Header";
 import Link from "next/link";
 
 export const metadata = {
-  title: "We Removed Zcash Six Weeks Ago. It's Up Roughly 4x Since",
+  title: "We Removed Zcash Five Weeks Ago. It's Up Roughly 3x Since",
   description:
-    "In August we dropped ZEC rather than keep routing users through a provider with unresolved stuck funds. Zcash has since gone from about $400 to $1,609 and into the top ten. An honest accounting of what that decision cost, why it was still right, and what actually drove the run.",
+    "In August we dropped ZEC rather than keep routing users through a provider with unresolved stuck funds. Zcash has since gone from about $500 to $1,609 and into the top ten. An honest accounting of what that decision cost, why it was still right, and what actually drove the run.",
   keywords: [
     "zcash price 2026",
     "ZEC all time high",
@@ -16,17 +16,17 @@ export const metadata = {
   openGraph: {
     type: "article",
     url: "/blog/we-removed-zcash-and-it-4x-2026",
-    title: "We Removed Zcash Six Weeks Ago. It's Up Roughly 4x Since",
+    title: "We Removed Zcash Five Weeks Ago. It's Up Roughly 3x Since",
     description:
-      "We dropped ZEC rather than route users through a provider we didn't trust. It went from ~$400 to $1,609. An honest accounting.",
-    images: [{ url: "https://tokensfund.xyz/blog/banner_zec_4x.png", width: 1200, height: 400 }],
+      "We dropped ZEC rather than route users through a provider we didn't trust. It went from ~$500 to $1,609. An honest accounting.",
+    images: [{ url: "https://tokensfund.xyz/blog/banner_zec_3x.png", width: 1200, height: 400 }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "We Removed Zcash Six Weeks Ago. It's Up Roughly 4x Since",
+    title: "We Removed Zcash Five Weeks Ago. It's Up Roughly 3x Since",
     description:
-      "We dropped ZEC rather than route users through a provider we didn't trust. It went from ~$400 to $1,609. An honest accounting.",
-    images: ["https://tokensfund.xyz/blog/banner_zec_4x.png"],
+      "We dropped ZEC rather than route users through a provider we didn't trust. It went from ~$500 to $1,609. An honest accounting.",
+    images: ["https://tokensfund.xyz/blog/banner_zec_3x.png"],
   },
 };
 
@@ -41,10 +41,10 @@ export default function Post() {
           <span className="blog-date">September 22, 2026</span>
         </div>
 
-        <h1>We Removed Zcash Six Weeks Ago. It&apos;s Up Roughly 4x Since</h1>
+        <h1>We Removed Zcash Five Weeks Ago. It&apos;s Up Roughly 3x Since</h1>
 
         <img
-          src="/blog/banner_zec_4x.png"
+          src="/blog/banner_zec_3x.png"
           alt="Zcash's price rising steeply after the point where it was delisted from the site"
           className="blog-banner"
           style={{ width: "100%", height: "auto", borderRadius: "12px", marginBottom: "2rem" }}
@@ -63,10 +63,9 @@ export default function Post() {
           sentences we have written.
         </p>
         <p>
-          ZEC traded around <strong>$400 at the end of June</strong>. It is around{" "}
-          <strong>$1,609 today</strong>, having set an all-time high near $1,595 last Friday before
-          pushing higher. It is up roughly 148% year to date, around 80% in the last month, and is
-          now a top-ten asset by market capitalisation at roughly $26 billion. Through the entire
+          ZEC traded around <strong>$500 when we removed it</strong> in mid-August. It is around{" "}
+          <strong>$1,609 today</strong>, its highest price since its launch in 2016. It is up around 80% in
+          the last month alone, and is now a top-ten asset by market capitalisation at roughly $26 billion. Through the entire
           run, our users could not buy it here.
         </p>
 
@@ -87,8 +86,7 @@ export default function Post() {
           and that is the only standard any decision can be judged by. We had a user&apos;s funds
           unresolved, a support channel that had gone silent, corroborating reports of the same
           failure, and no second route for the asset. Routing people into that while the price ran
-          would have been worse, not better — a customer whose ZEC purchase stalls in a $400-to-$1,600
-          market has lost far more than someone who simply had to buy elsewhere.
+          would have been worse, not better — a customer whose ZEC purchase stalls in a $500-to-$1,600 market has lost far more than someone who simply had to buy elsewhere.
         </p>
 
         <h2>What actually drove the run</h2>
@@ -153,7 +151,7 @@ export default function Post() {
         </p>
         <p>
           The lesson is about <strong>route concentration</strong>. Zcash disappeared from our site
-          for six weeks because it had exactly one route, and one route means one point of failure
+          for five weeks because it had exactly one route, and one route means one point of failure
           for an entire asset. That is the same structural argument we make about custody, applied
           to ourselves: a single dependency is a single decision away from an outage. XRP and GRAM
           currently sit in the same position, and that is a fragility worth fixing before it costs

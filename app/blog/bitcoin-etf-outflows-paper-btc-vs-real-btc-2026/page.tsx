@@ -110,10 +110,7 @@ export default function Post() {
         </p>
         <p>
           TokensFund is a non-custodial swap aggregator: if you hold any crypto — stablecoins, ETH,
-          anything else — you can swap it directly into BTC (or out of it) from your own wallet. It
-          compares rates across THORChain, Changee and CCE.Cash and routes
-          your swap to the best one. No account, no email, no KYC for standard swaps; every fee is already shown in the quote, and funds go wallet-to-wallet with an automatic refund
-          to your own address if a swap can&apos;t complete.
+          anything else — you can swap it directly into BTC (or out of it) from your own wallet. It compares live quotes from several swap routes, and you pick one. No account, no email, no KYC for standard swaps; every fee is already in the quote, and funds go wallet to wallet, with a refund if a swap can&apos;t be completed.
         </p>
         <ol>
           <li>Go to <Link href="/">tokensfund.xyz</Link></li>
@@ -137,7 +134,7 @@ export default function Post() {
         <div className="blog-cta">
           <p>Prefer the real thing?</p>
           <Link
-            href="/swap/btc-to-eth"
+            href="/swap/usdt-to-btc"
             style={{
               display: "inline-block",
               textDecoration: "none",

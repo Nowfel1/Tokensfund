@@ -131,8 +131,7 @@ export default function Post() {
           A move like this makes people want to rebalance — take profit, rotate into something
           else, move stablecoins around. The practical note we keep making applies double when
           markets are fast: <em>you don&apos;t have to go back to an exchange to do it</em>.
-          TokensFund compares THORChain, Changee and CCE.Cash on every swap and routes
-          to the best rate, wallet to wallet — no account, no KYC for standard swaps, no hidden fees in the quote, refunds to your own address if a route can&apos;t fill.
+          TokensFund compares live quotes from several swap routes, wallet to wallet — no account, no KYC for standard swaps, every fee already in the quote, and a refund if a swap can&apos;t be completed.
         </p>
         <p>
           And in a week when everything is moving, the boring advice earns its keep: verify

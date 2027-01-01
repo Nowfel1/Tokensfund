@@ -19,14 +19,14 @@ export const metadata = {
     title: "How to Get the Best BTC to XMR Rate in 2026",
     description:
       "What actually moves a BTC→XMR quote, why sites show different numbers, and how to compare routes properly — no account, no KYC.",
-    images: [{ url: "https://tokensfund.xyz/blog/banner_btc_xmr_rate.png", width: 1200, height: 400 }],
+    images: [{ url: "https://tokensfund.xyz/blog/banner_btc_xmr_rate_v2.png", width: 1200, height: 400 }],
   },
   twitter: {
     card: "summary_large_image",
     title: "How to Get the Best BTC to XMR Rate in 2026",
     description:
       "What actually moves a BTC→XMR quote, why sites show different numbers, and how to compare routes properly — no account, no KYC.",
-    images: ["https://tokensfund.xyz/blog/banner_btc_xmr_rate.png"],
+    images: ["https://tokensfund.xyz/blog/banner_btc_xmr_rate_v2.png"],
   },
 };
 
@@ -38,13 +38,13 @@ export default function Post() {
       <article className="blog-post">
         <div className="blog-post-meta">
           <span className="blog-tag">Guide</span>
-          <span className="blog-date">July 6, 2026</span>
+          <span className="blog-date">Updated January 1, 2027</span>
         </div>
 
         <h1>How to Get the Best BTC to XMR Rate in 2026</h1>
 
         <img
-          src="/blog/banner_btc_xmr_rate.png"
+          src="/blog/banner_btc_xmr_rate_v2.png"
           alt="Comparing BTC to XMR swap rates across routes"
           className="blog-banner"
           style={{ width: "100%", height: "auto", borderRadius: "12px", marginBottom: "2rem" }}
@@ -87,11 +87,7 @@ export default function Post() {
           shop-around approach, automated: one quote request fans out to multiple swap protocols and
           exchangers, and you pick from the results. You see the best available output across
           several routes at once, at the same instant, with the same amount — the exact comparison
-          you&apos;d otherwise do by hand across tabs. This is what TokensFund does: it quotes the
-          pair across its supported protocols (for Monero pairs, the providers that actually route
-          XMR — not every protocol does) and shows you the best, with every fee already included
-          in the number on screen. What lands in your wallet is what was quoted, or the swap refunds
-          to your own address.
+          you&apos;d otherwise do by hand across tabs. This is what TokensFund does: it asks every route that supports the pair and shows you the best, with every fee already included in the number on screen. For Monero these are instant exchangers today, and their quotes float: the final amount can move with the market until your deposit confirms.
         </p>
         <p>
           <strong>3. P2P markets (Haveno, Bisq).</strong> The most private route, full stop:
@@ -99,8 +95,7 @@ export default function Post() {
           P2P often carry a premium over instant services, liquidity is thinner, trades take longer,
           and the tooling assumes you know what you&apos;re doing. If maximum privacy outranks
           rate and convenience for you, P2P is the answer and we&apos;d rather tell you that than
-          pretend otherwise. For most people swapping at normal sizes, an instant non-custodial
-          route hits the better balance.
+          pretend otherwise. For most people swapping at normal sizes, an instant swap hits the better balance.
         </p>
 
         <h2>How to actually compare (two minutes, done right)</h2>
@@ -112,7 +107,7 @@ export default function Post() {
           <li><strong>Same amount, same moment.</strong> Quotes drift by the minute — comparisons across time are meaningless.</li>
           <li><strong>Compare the landed XMR, not the &quot;rate&quot; or the fee.</strong> Output amount is the only honest number; it absorbs every spread and fee automatically.</li>
           <li><strong>Match quote types.</strong> Float against float, fixed against fixed.</li>
-          <li><strong>Check the refund path.</strong> A serious non-custodial service asks for your refund address before you send anything. If a swap can&apos;t fill, funds come back to you — not into a support ticket.</li>
+          <li><strong>Check the refund path.</strong> A serious service asks for your refund address before you send anything, and tells you what happens if a swap can&apos;t be completed.</li>
           <li><strong>Then move.</strong> A good XMR quote has a shelf life of minutes. Decide, send, done.</li>
         </ol>
 
@@ -121,8 +116,7 @@ export default function Post() {
           We&apos;ll be straight about our angle: TokensFund <em>is</em> approach #2. We don&apos;t
           claim to beat every site on every quote — nobody honestly can on a pair this fragmented,
           and any site telling you otherwise is hoping you won&apos;t check. What we do is run the
-          comparison for you: one click quotes the pair across multiple non-custodial routes
-          simultaneously and hands you the best one, no account, no KYC, wallet to wallet. The
+          comparison for you: one click quotes the pair across every route that supports it and puts the best one first, with no account and no KYC for standard swaps, wallet to wallet. The
           shopping-around is the product. If you&apos;d rather do it manually across tabs, the
           checklist above is exactly how — it&apos;s the same comparison, just slower.
         </p>

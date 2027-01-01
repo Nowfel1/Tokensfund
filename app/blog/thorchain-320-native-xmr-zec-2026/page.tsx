@@ -19,14 +19,14 @@ export const metadata = {
     title: "THORChain v3.20: Native XMR and ZEC, and What Actually Shipped",
     description:
       "Monero and Zcash on a protocol instead of an exchange — plus the recovery from May's TSS exploit. What's live, what's staged.",
-    images: [{ url: "https://tokensfund.xyz/blog/banner_thorchain_320.png", width: 1200, height: 400 }],
+    images: [{ url: "https://tokensfund.xyz/blog/banner_thorchain_320_v2.png", width: 1200, height: 400 }],
   },
   twitter: {
     card: "summary_large_image",
     title: "THORChain v3.20: Native XMR and ZEC, and What Actually Shipped",
     description:
       "Monero and Zcash on a protocol instead of an exchange — plus the recovery from May's TSS exploit. What's live, what's staged.",
-    images: ["https://tokensfund.xyz/blog/banner_thorchain_320.png"],
+    images: ["https://tokensfund.xyz/blog/banner_thorchain_320_v2.png"],
   },
 };
 
@@ -44,7 +44,7 @@ export default function Post() {
         <h1>THORChain v3.20: Native XMR and ZEC, and What Actually Shipped</h1>
 
         <img
-          src="/blog/banner_thorchain_320.png"
+          src="/blog/banner_thorchain_320_v2.png"
           alt="Monero and Zcash connecting directly to a decentralised liquidity protocol"
           className="blog-banner"
           style={{ width: "100%", height: "auto", borderRadius: "12px", marginBottom: "2rem" }}
@@ -54,6 +54,11 @@ export default function Post() {
           <strong>Disclosure:</strong> TokensFund integrates THORChain as one of its swap routes
           and earns an affiliate fee on swaps routed through it. Read this with that in mind — and
           note that we spend most of the piece on what hasn&apos;t shipped yet.
+        </p>
+        <p className="warn" style={{ marginBottom: "1.75rem" }}>
+          <strong>Update, 1 January 2027:</strong> THORChain&apos;s Zcash pool opened in October, and ZEC is
+          back on TokensFund. Monero is not live yet: nodes approved building its vault in December. See{" "}
+          <Link href="/blog/thorchain-monero-vault-vote-xmr-2026">how close native XMR swaps are</Link>.
         </p>
 
         <p>

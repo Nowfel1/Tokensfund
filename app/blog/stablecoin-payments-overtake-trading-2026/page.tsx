@@ -82,8 +82,7 @@ export default function Post() {
         </ul>
         <p>
           The why isn&apos;t mysterious, and it has nothing to do with ideology. Nigeria&apos;s
-          naira lost over 40% against the dollar in 2024; Argentina&apos;s peso lost a comparable
-          share. Conventional remittance corridors into those markets still charge 5–8% per
+          naira lost over 40% against the dollar in 2024; Argentina cut the official value of its peso by more than half in December 2023. Conventional remittance corridors into those markets still charge 5–8% per
           transfer. Against that, a wallet holding dollar-denominated tokens that settles in
           minutes for cents isn&apos;t a crypto position — it&apos;s the better checking account.
           Capital has noticed too: Tether just put $20M into Mercado Bitcoin, Brazil&apos;s largest
@@ -141,9 +140,7 @@ export default function Post() {
           being about entry price and start being about mechanics: keys backed up properly, and the
           ability to move between assets without asking permission. Our{" "}
           <Link href="/blog/move-crypto-off-exchange-without-kyc-2026">self-custody guide</Link>{" "}
-          covers the first. The second is what we build: TokensFund compares THORChain, Changee and CCE.Cash and routes your swap to the best rate, wallet to
-          wallet — no account, no KYC for standard swaps, no hidden fees in the quote, automatic
-          refund to your own address if a swap can&apos;t fill.
+          covers the first. The second is what we build: TokensFund compares live quotes from several swap routes, wallet to wallet — no account, no KYC for standard swaps, every fee already in the quote, and a refund if a swap can&apos;t be completed.
         </p>
         <p>
           That includes the move this data implies for anyone thinking a step ahead: rotating part
@@ -165,7 +162,7 @@ export default function Post() {
         <div className="blog-cta">
           <p>An account nobody can freeze</p>
           <Link
-            href="/swap/btc-to-eth"
+            href="/swap/usdt-to-btc"
             style={{
               display: "inline-block",
               textDecoration: "none",

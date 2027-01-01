@@ -40,7 +40,7 @@ export default function Post() {
       <article className="blog-post">
         <div className="blog-post-meta">
           <span className="blog-tag">Markets</span>
-          <span className="blog-date">June 25, 2026</span>
+          <span className="blog-date">June 27, 2026</span>
         </div>
 
         <h1>Fear &amp; Greed Hit 12: The Bear-Market Case for Self-Custody</h1>
@@ -56,7 +56,7 @@ export default function Post() {
           The mood in crypto right now is about as dark as the gauge goes. As of June 25, 2026, the
           Crypto Fear &amp; Greed Index has fallen to 12 out of 100 — deep in &quot;Extreme
           Fear&quot; and near its all-time lows, down from 24 just two days earlier. It dropped there
-          as Bitcoin briefly broke below $60,000, hitting its lowest levels in years, with Ethereum
+          as Bitcoin briefly broke below $60,000, hitting its lowest level in almost two years, with Ethereum
           following it down.
         </p>
 
@@ -96,15 +96,15 @@ export default function Post() {
         <p>
           Whatever you decide — wait, rotate into stablecoins, or accumulate — you can do it without
           parking your funds on a custodial platform. That&apos;s where a non-custodial swap comes
-          in. TokensFund compares rates across THORChain, Changee and CCE.Cash and routes your swap to the best one, wallet to wallet. It never holds your funds,
+          in. TokensFund compares live quotes from several swap routes, and you swap wallet to wallet. It never holds your funds,
           there&apos;s no account, and no KYC for standard swaps — so you can move between assets
           while staying entirely in self-custody.
         </p>
         <ul>
           <li>✅ Rotate to stables or majors without depositing to an exchange</li>
-          <li>✅ Non-custodial — your keys, the whole way through</li>
+          <li>✅ Non-custodial — TokensFund never holds your coins</li>
           <li>✅ Best rate across every route in one click</li>
-          <li>✅ Automatic refund to your own address if a swap can&apos;t fill</li>
+          <li>✅ A refund if a swap can&apos;t be completed</li>
         </ul>
 
         <h2>How to swap while staying in self-custody</h2>

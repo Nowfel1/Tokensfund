@@ -5,7 +5,7 @@ import { PROVIDERS_AND } from "@/lib/providerNames";
 export const metadata = {
   title: "Terms of Service",
   description:
-    "The terms governing use of TokensFund, a non-custodial cryptocurrency swap aggregator. Swaps are final, executed by third-party protocols, and you are responsible for compliance in your jurisdiction.",
+    "The terms governing use of TokensFund, a non-custodial cryptocurrency swap aggregator. Swaps are final, executed by third-party providers, and you are responsible for compliance in your jurisdiction.",
   alternates: { canonical: "/terms" },
   openGraph: {
     type: "website",
@@ -29,7 +29,7 @@ export default function Terms() {
 
       <article className="blog-post">
         <h1>Terms of Service</h1>
-        <p className="blog-date">Last updated: November 10, 2026</p>
+        <p className="blog-date">Last updated: January 1, 2027</p>
 
         <p>
           These Terms of Service (&quot;Terms&quot;) govern your access to and use of tokensfund.xyz
@@ -39,12 +39,9 @@ export default function Terms() {
 
         <h2>1. What TokensFund is (and isn&apos;t)</h2>
         <p>
-          TokensFund is a non-custodial swap aggregator. It compares rates across third-party
-          liquidity protocols and routes your swap to one of them. TokensFund is not an exchange,
+          TokensFund is a non-custodial swap aggregator. It compares rates across third-party swap providers (decentralised protocols and instant exchangers) and sends your swap to the one you choose. TokensFund is not an exchange,
           a broker, a wallet, or a custodian. It does not hold, control, or have access to your
-          funds at any point. It does not match orders or operate its own liquidity. Every swap is
-          executed by an independent third-party protocol, and your funds move directly between
-          your wallet, that protocol, and your destination address.
+          funds at any point. It does not match orders or operate its own liquidity. Every swap is executed by an independent third-party provider, and your funds move directly between your wallet, that provider, and your destination address.
         </p>
 
         <h2>2. Eligibility and your responsibilities</h2>
@@ -54,8 +51,7 @@ export default function Terms() {
           for determining whether your use of the Service is lawful where you are, and for complying
           with all applicable laws, including tax and reporting obligations. The Service is not
           offered to, and may not be used by, persons in jurisdictions where it would be unlawful,
-          or by persons subject to applicable sanctions [LIST RESTRICTED JURISDICTIONS / SANCTIONS
-          REGIMES — confirm with counsel].
+          or by persons subject to applicable sanctions.
         </p>
 
         <h2>3. Non-custodial swaps are final</h2>
@@ -64,27 +60,22 @@ export default function Terms() {
           the swap cannot be cancelled, reversed, or refunded by TokensFund. You are responsible for
           providing the correct destination address, on the correct network, and for verifying all
           details before sending. TokensFund cannot recover funds sent to a wrong address, on the
-          wrong network, below or above a protocol&apos;s supported range, or otherwise lost due to
-          user error. Where a swap cannot be completed by the underlying protocol, funds are
-          returned to the refund address you provide, subject to that protocol&apos;s rules.
+          wrong network, below or above a provider&apos;s supported range, or otherwise lost due to
+          user error. Where a swap cannot be completed, the provider returns the funds under its own rules, minus network fees, either to the refund address you provide or to the address they were sent from.
         </p>
 
-        <h2>4. Third-party protocols</h2>
+        <h2>4. Third-party providers</h2>
         <p>
-          Swaps are executed by independent protocols including {PROVIDERS_AND}. These protocols are operated by third parties and are not controlled
-          by TokensFund. Their availability, pricing, execution, slippage, and outcomes are outside
-          our control, and their own terms and risks apply to your transaction. TokensFund is not
-          responsible for any loss, delay, downtime, failed swap, or price difference arising from a
-          third-party protocol.
+          Swaps are executed by independent providers, including {PROVIDERS_AND}. They are operated by third parties and are not controlled by TokensFund. Their availability, pricing, execution, slippage, and outcomes are outside
+          our control, and their own terms and risks apply to your transaction. An instant exchanger may hold a deposit that its anti-money-laundering checks flag, and may ask for identity documents before it continues. TokensFund is not responsible for any loss, delay, downtime, failed swap, or price difference arising from a third-party provider.
         </p>
 
         <h2>5. Fees and quotes</h2>
         <p>
           {FEE_TERMS}{" "}
-          Network (gas) fees and any spread charged by the underlying protocol are separate and
-          outside our control. All quotes are estimates based on live conditions and are not
+          The provider&apos;s own fees and spread, and the network fee for the payout, are also reflected in the quote and are outside our control. The network fee for sending your deposit is separate, and you pay it from your own wallet. All quotes are estimates based on live conditions and are not
           guaranteed until a swap is executed; the amount you ultimately receive may differ due to
-          market movement, network conditions, or protocol behavior.
+          market movement, network conditions, or provider behavior.
         </p>
 
         <h2>6. No financial or legal advice</h2>
@@ -125,8 +116,7 @@ export default function Terms() {
         <p>
           To the maximum extent permitted by law, TokensFund and its contributors will not be liable
           for any indirect, incidental, special, consequential, or exemplary damages, or for any
-          loss of funds, profits, or data, arising from or related to your use of the Service or any
-          third-party protocol — even if advised of the possibility. To the extent liability cannot
+          loss of funds, profits, or data, arising from or related to your use of the Service or any third-party provider — even if advised of the possibility. To the extent liability cannot
           be excluded, it is limited to the amount of fees you paid to TokensFund for the transaction
           giving rise to the claim.
         </p>

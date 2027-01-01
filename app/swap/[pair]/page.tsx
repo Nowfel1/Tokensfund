@@ -103,7 +103,7 @@ export default async function PairPage({ params }: { params: { pair: string } })
             <ul className="hx-ok">
               <li>Non-custodial</li>
               <li>No account</li>
-              <li>No KYC</li>
+              <li>No KYC for standard swaps</li>
               <li>{FEE_SHORT}</li>
             </ul>
           </div>

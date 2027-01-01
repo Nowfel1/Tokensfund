@@ -120,8 +120,7 @@ export default function Post() {
         <p>
           Whichever way you rotate — USDT to USDC, stables into BTC or ETH, or back — you don&apos;t
           need a licensed venue or an account to do it. TokensFund swaps between them
-          non-custodially: it compares THORChain, Changee and CCE.Cash and
-          routes to the best rate, wallet to wallet, no KYC for standard swaps, no hidden fees in the quote, automatic refund to your own address if a swap can&apos;t fill. The venue chokepoint
+          non-custodially: it compares live quotes from several swap routes, wallet to wallet, with no KYC for standard swaps, every fee already in the quote, and a refund if a swap can&apos;t be completed. The venue chokepoint
           is exactly the thing a wallet-to-wallet swap doesn&apos;t have.
         </p>
 
@@ -137,7 +136,7 @@ export default function Post() {
         <div className="blog-cta">
           <p>Rotate stables without a venue</p>
           <Link
-            href="/swap/btc-to-eth"
+            href="/swap/usdt-to-btc"
             style={{
               display: "inline-block",
               textDecoration: "none",

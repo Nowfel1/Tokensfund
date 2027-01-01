@@ -38,7 +38,7 @@ export default function Post() {
       <article className="blog-post">
         <div className="blog-post-meta">
           <span className="blog-tag">Privacy</span>
-          <span className="blog-date">June 24, 2026</span>
+          <span className="blog-date">Updated January 1, 2027</span>
         </div>
 
         <h1>Privacy Coins Are 2026&apos;s Top Performers — How to Buy XMR and ZEC Without KYC</h1>
@@ -110,12 +110,12 @@ export default function Post() {
         </p>
         <ol>
           <li>Go to <Link href="/">tokensfund.xyz</Link></li>
-          <li>Pick what you&apos;re sending (BTC, ETH, USDT and more) in the &quot;You send&quot; field</li>
+          <li>Pick what you&apos;re sending (BTC, ETH, USDT and more) in the &quot;You pay&quot; field</li>
           <li>Select <strong>XMR</strong> in the &quot;You receive&quot; field</li>
           <li>Enter your amount — the live estimated output updates automatically</li>
           <li>Enter your Monero receiving address</li>
-          <li>Enter a refund address (used only if the swap can&apos;t complete)</li>
-          <li>Click <strong>&quot;Compare routes&quot;</strong> — TokensFund checks every provider that supports the pair</li>
+          <li>Enter a refund address, in case the swap can&apos;t be completed</li>
+          <li>Click <strong>&quot;Compare routes&quot;</strong> — TokensFund checks every route that supports the pair</li>
           <li>Pick the best rate and confirm</li>
           <li>Send your crypto to the one-time deposit address shown</li>
           <li>Receive XMR at your wallet automatically — no further action needed</li>
@@ -127,8 +127,7 @@ export default function Post() {
 
         <h2>What about Zcash (ZEC)?</h2>
         <p>
-          TokensFund routes ZEC through THORChain and Changee, which pay to a transparent (t1)
-          address — move the coins to a shielded address yourself afterwards. The flow is the same as for XMR: choose your send asset, select ZEC
+          Swap routes pay ZEC to a transparent (t1) address, so move the coins to a shielded address yourself afterwards. The flow is the same as for XMR: choose your send asset, select ZEC
           to receive, enter your Zcash address, then compare routes and swap — no account required.
         </p>
         <p>
@@ -140,14 +139,13 @@ export default function Post() {
         <h2>Why non-custodial matters for privacy coins</h2>
         <p>
           When an exchange delists a coin, holders can get stuck — frozen balances, forced conversions,
-          or withdrawal-only windows. Non-custodial swaps sidestep that entirely: you never hand the
-          asset to a third party that can delist it, freeze it, or demand ID before releasing it.
+          or withdrawal-only windows. With a swap from your own wallet there is no exchange balance to get stuck. One honest limit: an instant exchanger holds your coins for the minutes the swap takes, and it can stop a deposit that its anti-money-laundering check flags.
         </p>
         <ul>
-          <li>✅ Compares every supporting protocol in one click — you always get the best available rate</li>
-          <li>✅ Non-custodial — funds move directly between wallets via a one-time deposit address</li>
-          <li>✅ No account, no email, no KYC</li>
-          <li>✅ Automatic refund to your own address if a swap can&apos;t complete</li>
+          <li>✅ Compares every route that supports the pair in one click, best rate first</li>
+          <li>✅ Non-custodial — TokensFund never holds your coins</li>
+          <li>✅ No account, no email, no KYC for standard swaps</li>
+          <li>✅ A refund if a swap can&apos;t be completed</li>
           <li>✅ No central pot of user funds for attackers to target</li>
         </ul>
         <p>
@@ -159,8 +157,7 @@ export default function Post() {
         <p>
           Any TokensFund fee is always built into the quote you see — never added at the end, and
           there&apos;s no separate withdrawal fee. Minimum amounts depend on the route and the pair.
-          You compare the final receive amount across routes and pick the best one, so what you see
-          is what you get.
+          Compare the amount you would receive across routes and pick the best one. It&apos;s an estimate until your deposit confirms.
         </p>
 
         <h2>A note on risk</h2>

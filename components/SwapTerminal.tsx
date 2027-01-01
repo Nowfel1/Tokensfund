@@ -1,6 +1,7 @@
 "use client";
 
 import XmrWalletHelp from "@/components/XmrWalletHelp";
+import { refundNote } from "@/lib/providerNames";
 import { useMemo, useState, useEffect, useRef } from "react";
 import { ASSETS, providersForPair } from "@/lib/assets";
 import { AggregatedQuotes, ProviderId, SwapInstruction, SwapStatus } from "@/lib/types";
@@ -245,6 +246,9 @@ export default function SwapTerminal({
   // Chainflip refunds to this address if a swap can't be filled, so it is
   // required for that route and recommended for the others.
   const needsRefund = selected === "chainflip";
+  const refundHint = selected ? refundNote([selected], fromId) : null;
+  const sameNetwork =
+    ASSETS.find((a) => a.id === fromId)?.chain === ASSETS.find((a) => a.id === toId)?.chain;
 
   const canQuote =
     amount && Number(amount) > 0 && fromId !== toId && eligible.length > 0 && destination.trim().length > 0;
@@ -315,7 +319,9 @@ export default function SwapTerminal({
           toAssetId: toId,
           amount,
           destinationAddress: destination,
-          refundAddress: refund || destination,
+          // Left empty, the receiving address can only stand in for it when both
+          // coins are on the same network.
+          refundAddress: refund.trim() || (sameNetwork ? destination.trim() : undefined),
           slippageBps: 100,
         }),
       });
@@ -376,7 +382,7 @@ export default function SwapTerminal({
       ? "Enter an amount"
       : !destination.trim()
         ? "Enter destination address"
-        : "Compare " + eligible.length + " routes";
+        : eligible.length === 1 ? "Get a quote" : "Compare " + eligible.length + " routes";
 
   const expirySecs = deposit?.expiresAt ? Math.max(0, Math.floor(deposit.expiresAt - now / 1000)) : null;
   const expiryStr = expirySecs != null && expirySecs > 0
@@ -478,6 +484,7 @@ export default function SwapTerminal({
                   )}
                 </div>
               </div>
+              {refundHint && <p className="addr-note">{refundHint}</p>}
             </div>
           </>
         )}
@@ -491,7 +498,9 @@ export default function SwapTerminal({
                 <div className="route-strip-name">
                   {liveLoading ? "Finding best route..." : eligible.length === 1 ? "1 route supports this pair" : eligible.length + " routes support this pair"}
                 </div>
-                <div className="route-strip-meta">Compare to see each route&apos;s rate and lock in the best</div>
+                <div className="route-strip-meta">
+                  {eligible.length === 1 ? "See what you would receive" : "Compare to see what each one pays"}
+                </div>
               </div>
             </div>
           </div>
@@ -576,13 +585,6 @@ export default function SwapTerminal({
             {opening ? "Creating your order..." : "Swap via " + label(selected)}
           </button>
         )}
-      </div>
-
-      {/* trust line */}
-      <div className="trust-line">
-        <span><CheckIcon />Non-custodial</span>
-        <span><CheckIcon />No account</span>
-        <span><CheckIcon />No KYC</span>
       </div>
 
       {error && <div className="error">{error}</div>}
@@ -840,14 +842,6 @@ function TokenPicker({ current, exclude, onClose, onPick }: {
         )}
       </div>
     </div>
-  );
-}
-
-function CheckIcon() {
-  return (
-    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#5fd6a6" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M20 6L9 17l-5-5" />
-    </svg>
   );
 }
 

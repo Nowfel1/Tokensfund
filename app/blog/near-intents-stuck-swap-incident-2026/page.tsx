@@ -19,14 +19,14 @@ export const metadata = {
     title: "Why We Removed NEAR Intents: 5 BTC Stuck With No Settlement and No Refund",
     description:
       "Past deadline, no settlement, no refund — and independent reports describing the same pattern. Why we suspended the provider.",
-    images: [{ url: "https://tokensfund.xyz/blog/banner_stuck_swap.png", width: 1200, height: 400 }],
+    images: [{ url: "https://tokensfund.xyz/blog/banner_stuck_swap_v2.png", width: 1200, height: 400 }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Why We Removed NEAR Intents: 5 BTC Stuck With No Settlement and No Refund",
     description:
       "Past deadline, no settlement, no refund — and independent reports describing the same pattern. Why we suspended the provider.",
-    images: ["https://tokensfund.xyz/blog/banner_stuck_swap.png"],
+    images: ["https://tokensfund.xyz/blog/banner_stuck_swap_v2.png"],
   },
 };
 
@@ -44,7 +44,7 @@ export default function Post() {
         <h1>Why We Removed NEAR Intents</h1>
 
         <img
-          src="/blog/banner_stuck_swap.png"
+          src="/blog/banner_stuck_swap_v2.png"
           alt="A swap held at the processing stage, with neither settlement nor refund"
           className="blog-banner"
           style={{ width: "100%", height: "auto", borderRadius: "12px", marginBottom: "2rem" }}
@@ -52,10 +52,7 @@ export default function Post() {
 
         <div className="warn" style={{ marginBottom: "1.75rem" }}>
           <strong>Update, 20 August 2026:</strong> NEAR Intents has been removed from TokensFund
-          entirely — from routing, from the site, and from our materials. We now compare four
-          providers: THORChain, Changee and CCE.Cash. The cost of that decision is
-          Zcash, which NEAR Intents was our only route for; ZEC swaps are unavailable until
-          THORChain&apos;s ZEC pool goes live. The original report follows.
+          entirely — from routing, from the site, and from our materials. The cost of that decision was Zcash, because NEAR Intents was our only route for it. (Zcash <Link href="/blog/we-removed-zcash-and-it-4x-2026">came back on 22 September</Link> through other routes.) The original report follows.
         </div>
 
         <p>
@@ -117,11 +114,11 @@ export default function Post() {
         <h2>What this means for TokensFund users</h2>
         <ul>
           <li><strong>Nothing routes to NEAR Intents any more.</strong> Quotes, deposits and tracking for that provider are all removed.</li>
-          <li><strong>ZEC is unavailable for now.</strong> NEAR Intents was our only Zcash route. THORChain has announced a ZEC pool but it is not live yet; we will restore Zcash when it is. We would rather drop an asset than keep a route open that we do not trust.</li>
-          <li><strong>Everything else is unaffected.</strong> THORChain, Changee and CCE.Cash continue to quote and settle normally.</li>
-          <li><strong>Always set a refund address</strong>, on any service. It is the only mechanism that returns funds without anyone&apos;s intervention.</li>
+          <li><strong>ZEC was unavailable for five weeks.</strong> NEAR Intents was our only Zcash route, and we would rather drop an asset than keep a route open that we do not trust. It returned on 22 September 2026.</li>
+          <li><strong>Everything else is unaffected.</strong> Every other route continues to quote and settle normally.</li>
+          <li><strong>Always set a refund address</strong>, on any service. On many routes it is how your coins get back to you if a swap fails.</li>
           <li><strong>Test with a small amount</strong> before moving size through any route, on any aggregator including ours. It is the cheapest insurance in crypto.</li>
-          <li><strong>Non-custodial does not mean nothing can go wrong.</strong> We never hold your funds — but the protocols we route to are independent systems that can fail. When they do, we would rather say so plainly than quietly hope you don&apos;t notice.</li>
+          <li><strong>Non-custodial does not mean nothing can go wrong.</strong> We never hold your funds — but the routes we compare are independent services that can fail. When they do, we would rather say so plainly than quietly hope you don&apos;t notice.</li>
         </ul>
 
         <h2>Why we published at all</h2>

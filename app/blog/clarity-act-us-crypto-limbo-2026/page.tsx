@@ -129,10 +129,7 @@ export default function Post() {
           identically today while Washington holds hearings about holding votes.
         </p>
         <p>
-          That&apos;s the whole case for the way TokensFund is built: non-custodial swaps across
-          THORChain, Changee and CCE.Cash, wallet to wallet, best rate
-          wins. No account, no KYC for standard swaps, no hidden fees in the quote, automatic
-          refund to your own address if a swap can&apos;t fill. You&apos;re responsible for
+          That&apos;s the whole case for the way TokensFund is built: non-custodial swaps, wallet to wallet, with live quotes from several routes side by side. No account, no KYC for standard swaps, every fee already in the quote, and a refund if a swap can&apos;t be completed. You&apos;re responsible for
           following the laws where you live, whatever they turn out to be — but your keys
           don&apos;t have to wait for the gavel to find out.
         </p>

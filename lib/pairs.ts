@@ -33,6 +33,15 @@ export interface PairPage {
   featured?: boolean;
 }
 
+// "What if it fails?" Some routes refund to the address the customer entered,
+// others to the wallet that paid. Monero hides the sender, so there the
+// refund address matters most.
+function refundAnswer(coin: string): string {
+  return coin === "Monero"
+    ? "The route sends your Monero back, minus network fees. Monero hides the sender, so a route can't see where your coins came from. Always enter a refund address, and keep your order code in case you need help."
+    : `The route sends your ${coin} back, minus network fees. Depending on the route, it goes to your refund address or to the wallet you paid from. So enter a refund address, and pay from your own wallet, not from an exchange.`;
+}
+
 const HAND_PAIRS: PairPage[] = [
   {
     slug: "btc-to-xmr",
@@ -44,7 +53,7 @@ const HAND_PAIRS: PairPage[] = [
     description:
       `Compare live BTC to XMR rates from every route that supports the pair. Non-custodial, no account, no KYC for standard swaps, ${FEE_PHRASE}.`,
     intro:
-      "Bitcoin in, Monero out, wallet to wallet. We quote every route that supports the pair and send your swap to the best one — no account, no KYC for standard swaps, and the number you see is what you receive.",
+      "Bitcoin in, Monero out, wallet to wallet. We quote every route that supports the pair and show the best one first — no account, no KYC for standard swaps, and every fee is already in the number you see.",
     notes: [
       "BTC→XMR rates vary more between services than almost any other pair, which is exactly why comparing routes matters here.",
       "Your XMR address is ~95 characters starting with 4 (or 8 for a subaddress) — check the first and last five characters before sending.",
@@ -69,7 +78,7 @@ const HAND_PAIRS: PairPage[] = [
       },
       {
         q: "What happens if the swap cannot be completed?",
-        a: "Funds are returned automatically to the refund address you provide, which is why we recommend entering one even when it is optional for the route.",
+        a: refundAnswer("Bitcoin"),
       },
     ],
   },
@@ -86,8 +95,8 @@ const HAND_PAIRS: PairPage[] = [
       "Monero in, Bitcoin out, wallet to wallet. We quote every provider that serves the pair and route your swap to the best rate — no account, no KYC for standard swaps, every fee already included in the quote.",
     notes: [
       "Monero transactions are irreversible and private by default — verify your destination Bitcoin address carefully before sending.",
-      "XMR deposits usually confirm faster than Bitcoin ones, so the Bitcoin payout leg is often the longer wait.",
-      "A refund address is recommended: if a route cannot fill, funds return to an address you control rather than needing support.",
+      "Monero deposits are usually accepted after 10 confirmations, about 20 minutes. The Bitcoin payout then confirms on Bitcoin's own schedule.",
+      "Always enter a refund address. Monero hides the sender, so a route can't see where your coins came from.",
     ],
     faqs: [
       {
@@ -96,7 +105,7 @@ const HAND_PAIRS: PairPage[] = [
       },
       {
         q: "Which providers support XMR to BTC?",
-        a: "The terminal queries every integrated route that supports Monero and shows the quotes side by side, so you can see which is best at the moment you swap rather than guessing.",
+        a: "The swap form asks every route that supports Monero and shows the quotes side by side, so you can see which is best at the moment you swap.",
       },
       {
         q: "What does the swap cost?",
@@ -120,7 +129,7 @@ const HAND_PAIRS: PairPage[] = [
     intro:
       "Bitcoin in, Ethereum out, wallet to wallet. This is one of the most widely supported pairs, so the comparison is at its widest — the best rate wins and every fee is already in the number.",
     notes: [
-      "Every provider typically quotes this pair, so spreads between routes are usually tighter than on privacy pairs — comparing still routinely finds 1% or more.",
+      "Every route usually quotes this pair, so the quotes are closer together than on privacy pairs. Compare the amount you would receive, not only the fee.",
       "Your ETH address is the standard 0x format. Double-check it: the same format is used by several other EVM chains, and funds sent to the wrong network are unrecoverable.",
       "Bitcoin confirmation time dominates the wait; the Ethereum payout is usually fast once the deposit clears.",
     ],
@@ -135,7 +144,7 @@ const HAND_PAIRS: PairPage[] = [
       },
       {
         q: "Which route gives the best BTC to ETH rate?",
-        a: "It changes constantly with liquidity and size. That is the reason for the comparison: the terminal quotes every eligible provider at the moment you ask and highlights the best output.",
+        a: "It changes constantly with liquidity and size. That is the reason for the comparison: the swap form quotes every available route at the moment you ask and puts the best one first.",
       },
       {
         q: "What is the fee?",
@@ -143,7 +152,7 @@ const HAND_PAIRS: PairPage[] = [
       },
       {
         q: "Do I need a refund address?",
-        a: "It is required for some routes and recommended for all of them. If a swap cannot be completed, funds are returned there automatically.",
+        a: "It is required for some routes and recommended for all of them. If a swap can't be completed, your Bitcoin goes back to that address or to the wallet you paid from, depending on the route.",
       },
     ],
   },
@@ -178,7 +187,7 @@ const HAND_PAIRS: PairPage[] = [
       },
       {
         q: "Which routes support ZEC?",
-        a: "The terminal asks every route that currently supports Zcash and shows the quotes side by side, highlighting whichever gives you more ZEC. You receive native ZEC, not a wrapped token.",
+        a: "The swap form asks every route that currently supports Zcash and shows the quotes side by side, highlighting whichever gives you more ZEC. You receive native ZEC, not a wrapped token.",
       },
       {
         q: "What does it cost?",
@@ -209,15 +218,15 @@ const HAND_PAIRS: PairPage[] = [
       },
       {
         q: "Which route is cheapest for ETH to BTC?",
-        a: "It varies with liquidity and trade size, which is the reason for the comparison — the terminal quotes every eligible route at the moment you ask.",
+        a: "It varies with liquidity and trade size, which is the reason for the comparison — the swap form quotes every available route at the moment you ask.",
       },
       {
         q: "Are there any other fees?",
-        a: "Each provider's own fee is already reflected in the quote. Beyond that, only the blockchains' network fees: Ethereum gas is paid by you when you send the deposit, and the Bitcoin payout carries a standard mining fee.",
+        a: "The route's own fee and the network fee for the Bitcoin payout are already in the quote. You only pay Ethereum gas on top, when you send the deposit.",
       },
       {
         q: "What if the route cannot fill my swap?",
-        a: "Funds are refunded automatically to the refund address you provide, which is why we recommend entering one even when it is optional.",
+        a: refundAnswer("Ethereum"),
       },
     ],
   },
@@ -233,7 +242,7 @@ const HAND_PAIRS: PairPage[] = [
     intro:
       "Stablecoins in, Bitcoin out, wallet to wallet. A useful route if you hold dollar-denominated tokens and want an asset with no issuer, no freeze function and no closure date attached.",
     notes: [
-      "Check which USDT network you hold. The terminal lists Tether on Ethereum, Tron and BNB Smart Chain separately — sending the wrong one is the most common way funds are lost.",
+      "Check which USDT network you hold. The swap form lists Tether on Ethereum, Tron and BNB Smart Chain separately — sending the wrong one is a common way to lose funds.",
       "Ethereum-based USDT costs more to send at busy times; Tron and BSC transfers are usually cheaper.",
       "Stablecoins carry issuer risk that Bitcoin does not: the tokens are a liability of a company that can freeze addresses.",
     ],
@@ -287,7 +296,7 @@ const HAND_PAIRS: PairPage[] = [
       },
       {
         q: "Do you support MWEB addresses?",
-        a: "Support depends on the individual route. If a quote does not appear for an MWEB address, use a standard Litecoin address and move funds to MWEB inside your own wallet afterwards.",
+        a: "Use a standard Litecoin address (ltc1, L or M), because routes may not accept an MWEB one. You can move the coins to MWEB inside your own wallet afterwards.",
       },
     ],
   },
@@ -404,7 +413,7 @@ const COINS: Record<string, CoinFacts> = {
   TON: {
     sym: "GRAM", label: "Gram", slug: "gram",
     confirm: "under a minute",
-    sendTip: "Gram transfers on the TON network are fast. If you send from an exchange, make sure it sends to the exact deposit address shown, with nothing added.",
+    sendTip: "Gram transfers on the TON network are fast. Send from a wallet you control, and if the deposit screen shows a memo or comment, include it exactly.",
     addressTip: "Gram is received at a TON network address starting with UQ or EQ. If you're receiving to an exchange account, it will need a comment/memo — sending to your own wallet avoids that problem.",
     addressShort: "a TON network address starting with UQ or EQ",
   },
@@ -433,7 +442,7 @@ export function displaySym(id: string): string {
 const GENERATED: Array<[from: string, to: string, why: string]> = [
   ["ETH", "XMR", "A common way to move Ethereum holdings into Monero without passing through an exchange that may have delisted it."],
   ["XMR", "ETH", "Useful when you need Ethereum for a payment, a fee or DeFi and your savings sit in Monero."],
-  ["USDT", "XMR", "Turns dollar tokens that an issuer can freeze into Monero, which nobody can freeze or trace."],
+  ["USDT", "XMR", "Turns dollar tokens that an issuer can freeze into Monero, which has no issuer and hides every amount."],
   ["XMR", "USDT", "Gives you a stable dollar balance on Ethereum without opening an exchange account."],
   ["USDT_TRC20", "XMR", "Tron USDT is how many people get paid. This route turns it into Monero in one step."],
   ["USDC", "XMR", "Moves a USDC balance into Monero, wallet to wallet."],
@@ -518,7 +527,7 @@ function makePair(fromId: string, toId: string, why: string): PairPage | null {
       { q: `What does the ${f.sym} to ${t.sym} swap cost?`, a: FEE_ANSWER },
       {
         q: "What happens if the swap can't be completed?",
-        a: "The funds are returned automatically to your refund address, which is why we recommend entering one even when a route doesn't require it.",
+        a: refundAnswer(f.label),
       },
     ],
   };
