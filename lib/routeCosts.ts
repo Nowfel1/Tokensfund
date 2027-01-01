@@ -1,3 +1,4 @@
+import { unstable_cache } from "next/cache";
 import { aggregateQuotes } from "./aggregator";
 
 // Shared by /api/route-costs and the homepage, which renders the latest costs
@@ -83,12 +84,28 @@ export async function computeRouteCosts(): Promise<RouteCostResult> {
   return { updatedAt: new Date().toISOString(), amount: ROUTE_COST_AMOUNT, costs, prices, errors, breakdown };
 }
 
-/** Same, but gives up after `ms` so a slow provider can't hold up a page. */
-export async function computeRouteCostsWithin(ms: number): Promise<RouteCostResult | null> {
+/**
+ * For the homepage: the last known costs, straight away. When they are more
+ * than 5 minutes old, the server gets new ones in the background, so no visitor
+ * waits for the routes to answer. (The table then also refreshes itself in the
+ * browser.) Only the very first visit, with nothing saved yet, has to wait.
+ */
+const savedRouteCosts = unstable_cache(
+  async () => {
+    const r = await computeRouteCosts();
+    // Never save an empty result over good numbers.
+    if (!Object.keys(r.costs).length) throw new Error("No route costs to save");
+    return r;
+  },
+  ["route-costs"],
+  { revalidate: 300 }
+);
+
+export async function lastRouteCosts(): Promise<RouteCostResult | null> {
   try {
     return await Promise.race([
-      computeRouteCosts(),
-      new Promise<null>((resolve) => setTimeout(() => resolve(null), ms)),
+      savedRouteCosts(),
+      new Promise<null>((resolve) => setTimeout(() => resolve(null), 8000)),
     ]);
   } catch {
     return null;

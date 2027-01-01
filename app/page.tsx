@@ -4,87 +4,122 @@ import Header from "@/components/Header";
 import { POSTS } from "@/lib/posts";
 import SwapTerminal from "@/components/SwapTerminal";
 import HomePairs from "@/components/HomePairs";
+import CoinIcon from "@/components/CoinIcon";
 import RouteCosts from "@/components/RouteCosts";
-import { computeRouteCostsWithin } from "@/lib/routeCosts";
-import { FEE_PROMO_LINE } from "@/lib/fees";
-import { ASSETS } from "@/lib/assets";
+import { lastRouteCosts } from "@/lib/routeCosts";
+import { FEE_PCT } from "@/lib/fees";
+import { ASSETS, LIVE_PROVIDERS } from "@/lib/assets";
 
 export const metadata = {
   alternates: { canonical: "/" },
 };
 
+// Coins shown as icons under the headline. The "+" counts the rest.
+const HERO_COINS = ["BTC", "XMR", "ETH", "ZEC", "SOL", "LTC", "USDT"];
+
 // Auto-derived from lib/posts.ts — the homepage always links the two newest
 // posts. This matters beyond looks: the homepage is the most-crawled page, so
-// a link here is how new posts get discovered and indexed fastest.
+// a link here is how new posts get discovered and indexed fastest. Chip titles
+// are truncated to keep the strip compact.
+function chipTitle(title: string, max = 48): string {
+  if (title.length <= max) return title;
+  const cut = title.slice(0, max);
+  return cut.slice(0, cut.lastIndexOf(" ")) + "\u2026";
+}
+
 const LATEST_POSTS = POSTS.slice(0, 2).map((p) => ({
-  title: p.title,
+  tag: p.tag,
+  title: chipTitle(p.title),
   href: "/blog/" + p.slug,
 }));
 
-// Rebuild the page at most every 5 minutes, so it carries recent route costs.
-export const revalidate = 300;
+// Built on each visit, so the market rates are fresh. Nothing slow may run here:
+// the route costs come from a saved copy (see lib/routeCosts.ts).
+export const dynamic = "force-dynamic";
 
 export default async function Home() {
-  // Latest route costs, rendered into the page so the table is never empty on
-  // first load. Gives up after 8 seconds; the table then loads them live.
-  const rc = await computeRouteCostsWithin(8000);
+  // The last known costs, so the table is never empty while it loads new ones.
+  const rc = await lastRouteCosts();
   const initialCosts = rc && Object.keys(rc.costs).length ? { costs: rc.costs, updatedAt: rc.updatedAt } : null;
   return (
-    <main className="wrap hp">
+    <main className="wrap">
       <Header />
 
-      <section className="hp-head">
-        <h1>Swap crypto without an account</h1>
-        <p>
-          Bitcoin, Monero, Ethereum and more, from your own wallet to your own wallet. Compare live
-          quotes and pick the one you want. No KYC for standard swaps, and we never hold your funds.
-        </p>
+      <section className="hx">
+        <div className="hx-text">
+          <div>
+            <span className="hx-live"><i />Comparing {LIVE_PROVIDERS.length} routes live</span>
+            <h1>
+              Swap crypto.<br />
+              No account.<br />
+              <span>Your own wallet.</span>
+            </h1>
+            <p className="hx-sub">
+              Compare live quotes, pick the one you want, and the coins go straight to you. No KYC
+              for standard swaps, and we never hold your funds.
+            </p>
+          </div>
+
+          <div className="hx-foot">
+            <div className="hx-coins">
+              {HERO_COINS.map((id) => <CoinIcon key={id} id={id} size={40} />)}
+              <span className="hx-more">+{ASSETS.length - HERO_COINS.length}</span>
+            </div>
+            <ul className="hx-facts">
+              <li><b>{FEE_PCT} or less</b>our fee, already in the quote</li>
+              <li><b>Works on Tor</b>with our own .onion address</li>
+              <li><b>No JavaScript?</b><a href="/lite">Use the simple version</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="hx-card" id="swap">
+          <SwapTerminal />
+          <noscript>
+            <p className="hx-nojs">This form needs JavaScript. <a href="/lite">Use the simple version</a>.</p>
+          </noscript>
+        </div>
       </section>
 
-      <div className="hp-swap" id="swap">
-        <SwapTerminal />
-        <p className="hp-facts">
-          {FEE_PROMO_LINE}. On Tor Browser&apos;s Safest setting, use the{" "}
-          <a href="/lite">version without JavaScript</a>.
-        </p>
-      </div>
+      <section className="hx-sec">
+        <div className="hx-row">
+          <h2>Popular swaps</h2>
+          <span>Market rates by <a href="https://www.coingecko.com/" target="_blank" rel="noopener noreferrer">CoinGecko</a>. Your quote includes every fee.</span>
+        </div>
+        <HomePairs />
+      </section>
 
       <RouteCosts initial={initialCosts} />
 
-      <section className="hp-sec">
-        <h2>Popular swaps</h2>
-        <HomePairs />
-        <p className="hp-note">Market rates by CoinGecko. Your quote already includes every fee, so it will be a little lower.</p>
-      </section>
-
-      <section className="hp-sec" id="how">
-        <h2>How a swap works</h2>
-        <ol className="hp-steps">
-          <li><h3>Enter the amount and your address</h3><p>Choose from {ASSETS.length} coins. Add a refund address too, in case the swap can&apos;t be completed.</p></li>
-          <li><h3>Compare the quotes</h3><p>Look at the amount you will receive. Our fee is already in that number.</p></li>
-          <li><h3>Send one deposit</h3><p>Use your own wallet. The new coin goes straight to your address, and you can follow it on your order page.</p></li>
-        </ol>
-      </section>
-
-      <section className="hp-sec hp-two">
-        <div>
-          <h2>Free Monero tools</h2>
-          <ul className="hp-links">
-            <li><a href="/monero/markets">Which exchanges still list Monero</a></li>
-            <li><a href="/monero/explorer">Check a Monero payment</a></li>
-            <li><a href="/monero">Wallets and places to spend XMR</a></li>
-          </ul>
-        </div>
-        <div>
-          <h2>From the blog</h2>
-          <ul className="hp-links">
-            {LATEST_POSTS.map((p) => (
-              <li key={p.href}><Link href={p.href}>{p.title}</Link></li>
-            ))}
-            <li><Link href="/blog">All posts</Link></li>
-          </ul>
+      <section className="hiw2" id="how">
+        <h2 className="hiw2-title">How a swap works</h2>
+        <div className="hiw2-grid">
+          <div className="hiw2-card">
+            <span className="hx-n">1</span>
+            <h3>Pick your pair</h3>
+            <p>Choose the coin you have and the coin you want. There are {ASSETS.length}, including Monero and Zcash.</p>
+          </div>
+          <div className="hiw2-card">
+            <span className="hx-n">2</span>
+            <h3>Compare routes</h3>
+            <p>See every live quote side by side. Our fee is already in the number, so compare what you will receive.</p>
+          </div>
+          <div className="hiw2-card">
+            <span className="hx-n">3</span>
+            <h3>Receive in your wallet</h3>
+            <p>Send one deposit, and the new coin comes straight to your address. If a swap can&apos;t be completed, you get a refund.</p>
+          </div>
         </div>
       </section>
+
+      <div className="blog-chips">
+        {LATEST_POSTS.map((p) => (
+          <Link key={p.href} href={p.href} className="blog-chip">
+            <span className="blog-chip-tag">{p.tag}</span> {p.title}
+          </Link>
+        ))}
+        <Link href="/blog" className="blog-chip more">All posts →</Link>
+      </div>
 
       {/* Monerica's official badge, exactly as their listing provides it. */}
       <div className="reviews-strip">

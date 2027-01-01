@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 import SiteAnalytics from "@/components/SiteAnalytics";
 import Footer from "@/components/Footer";
 import "./globals.css";
@@ -8,6 +9,16 @@ import "./globals.css";
 const TITLE = "Crypto Swap Without an Account, No KYC | TokensFund";
 const DESC =
   "Compare live quotes for Bitcoin, Ethereum, Monero, Zcash and more. Coins go straight to your own wallet. No account, no KYC for standard swaps.";
+
+// Inter, the site's font, served from our own domain: no request goes to
+// Google. Browsers that block fonts (Tor on Safest) use their system font.
+const inter = localFont({
+  src: "./fonts/inter.woff2",
+  weight: "100 900",
+  variable: "--font-inter",
+  display: "swap",
+  adjustFontFallback: false,
+});
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -81,7 +92,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className={inter.variable}>
       <body>
         {children}
         <Footer />

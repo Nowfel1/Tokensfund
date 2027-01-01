@@ -1,4 +1,5 @@
 import { marketPrices } from "@/lib/marketPrices";
+import CoinIcon from "@/components/CoinIcon";
 import { PAIR_BY_SLUG, displaySym } from "@/lib/pairs";
 
 // The most searched swaps, with today's market rate. Each row links to its own
@@ -16,15 +17,18 @@ export default async function HomePairs() {
   const p = await marketPrices();
   const pairs = SLUGS.map((s) => PAIR_BY_SLUG.get(s)).filter((x): x is NonNullable<typeof x> => !!x);
   return (
-    <ul className="hp-pairs">
+    <ul className="hx-pairs">
       {pairs.map((x) => {
         const a = p[x.fromId];
         const b = p[x.toId];
         return (
           <li key={x.slug}>
             <a href={"/swap/" + x.slug}>
-              <span>{short(x.fromLabel)} to {short(x.toLabel)}</span>
-              {a && b ? <b>1 {displaySym(x.fromId)} ≈ {fmt(a / b)} {displaySym(x.toId)}</b> : null}
+              <span className="hx-two"><CoinIcon id={x.fromId} size={33} /><CoinIcon id={x.toId} size={33} /></span>
+              <span>
+                <b>{short(x.fromLabel)} to {short(x.toLabel)}</b>
+                {a && b ? <small>1 {displaySym(x.fromId)} ≈ {fmt(a / b)} {displaySym(x.toId)}</small> : null}
+              </span>
             </a>
           </li>
         );

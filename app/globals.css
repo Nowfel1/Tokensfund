@@ -24,7 +24,7 @@
   --radius: 18px;
   --radius-sm: 12px;
   --mono: ui-monospace, "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
-  --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --sans: var(--font-inter, "Inter"), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -177,7 +177,7 @@ a { color: inherit; }
 .btn-primary {
   width: 100%; margin-top: 6px; padding: 17px;
   background: var(--gold); color: #1a1405; border: none; border-radius: 14px;
-  font-weight: 700; font-size: 15px; cursor: pointer; letter-spacing: -0.01em;
+  font-family: inherit; font-weight: 700; font-size: 15px; cursor: pointer; letter-spacing: -0.01em;
   transition: filter 0.15s ease, opacity 0.15s ease;
 }
 .btn-primary:hover:not(:disabled) { filter: brightness(1.06); }
@@ -871,69 +871,94 @@ nav.mtabs a[href].on { color: #ff7a1a; border-color: rgba(255, 122, 26, 0.5); ba
 .pair-tb td { padding: 8px 0; border-top: 1px solid var(--border-soft); color: var(--muted); }
 .pair-tb td + td { color: var(--text); font-weight: 600; }
 
-/* ---- homepage (app/page.tsx). Everything here is inside .hp or .hp-*, so
-   the swap form on other pages keeps its own look. ---- */
-.hp-head { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 20px 56px; align-items: end; margin: 52px 0 30px; }
-.hp-head h1 { font-size: 54px; font-weight: 800; line-height: 1.04; letter-spacing: -0.035em; margin: 0; text-wrap: balance; }
-.hp-head p { font-size: 17px; line-height: 1.6; color: var(--muted); margin: 0 0 4px; max-width: 56ch; }
-
-.hp-swap .card.pro { max-width: none; padding: 10px; border-radius: 22px; }
-.hp-swap .trust-line { display: none; }
-.hp-swap .addr-row-label, .hp-swap .leg .label.est { font-family: inherit; font-size: 12px; text-transform: none; letter-spacing: 0; color: var(--muted); font-weight: 500; }
-.hp-swap .route-strip-meta { font-family: inherit; font-size: 12px; color: var(--muted); }
-.hp-swap .addr-row input { font-size: 14px; }
-.hp-swap .amount-input { padding: 0; }
-.hp-swap .deposit, .hp-swap .error { max-width: 720px; margin-left: auto; margin-right: auto; }
-.hp-facts { font-size: 13.5px; color: var(--muted); margin: 14px 8px 0; line-height: 1.6; }
-.hp-facts a { color: var(--text); }
-
-@media (min-width: 861px) {
-  .hp-swap .card.pro { display: grid; grid-template-columns: minmax(0, 1fr) 0 minmax(0, 1fr); column-gap: 5px; }
-  .hp-swap .card.pro > * { grid-column: 1 / -1; }
-  .hp-swap .card.pro > .leg:first-child { grid-column: 1; }
-  .hp-swap .card.pro > .swap-flip { grid-column: 2; margin: 0; align-items: center; }
-  .hp-swap .card.pro > .swap-flip + .leg { grid-column: 3; margin: 0; }
-  .hp-swap .leg { padding: 24px 28px; }
-  .hp-swap .leg + .leg { margin: 0; }
-  .hp-swap .flip-btn { width: 46px; height: 46px; border-radius: 50%; flex: none; }
-  .hp-swap .flip-btn svg { transform: rotate(90deg); }
-  .hp-swap .amount-input, .hp-swap .amount-readout { font-size: 44px; }
-  .hp-swap .card-divider { display: none; }
-  .hp-swap .rate-line { margin: 12px 18px 0; padding: 0; }
-  .hp-swap .addr-rows { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; margin-top: 10px; padding: 0; }
-  .hp-swap .addr-row { padding: 14px 18px; order: 1; }
-  .hp-swap .xwh { order: 2; grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; }
-  .hp-swap .xwh summary { padding: 6px 0; }
-  .hp-swap .xwh details[open] { flex-basis: 100%; max-width: 62ch; }
-  .hp-swap .route-strip, .hp-swap .route-extra { margin-left: 0; margin-right: 0; margin-top: 10px; }
-  .hp-swap .btn-primary { margin-top: 10px; padding: 19px; font-size: 16px; }
+/* ---- homepage (app/page.tsx) ----
+   .hx is the panel at the top that holds the headline and the swap form.
+   Everything here starts with .hx, so the swap form on other pages keeps its
+   own look. */
+.hx {
+  display: grid; grid-template-columns: minmax(0, 1fr) 456px; gap: 58px;
+  margin: 26px 0 0; padding: 46px 46px 46px 54px; border-radius: 30px; border: 1px solid #2a365a;
+  background:
+    radial-gradient(760px 600px at 79% 44%, rgba(96, 112, 255, 0.42), transparent 70%),
+    linear-gradient(140deg, #151e3d 0%, #0b1020 62%);
 }
+/* A container, so the headline can size itself to the column. */
+.hx-text { container-type: inline-size; display: flex; flex-direction: column; justify-content: space-between; gap: 34px; padding: 6px 0 2px; }
+.hx-live { display: inline-flex; align-items: center; gap: 11px; font-size: 14.5px; font-weight: 600; color: #b9c1e0; margin-bottom: 20px; }
+.hx-live i { width: 8px; height: 8px; margin-left: 4px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px var(--green-soft); }
+.hx h1 { font-size: 54px; font-size: min(70px, 13cqi); font-weight: 800; line-height: 1.03; letter-spacing: -0.04em; margin: 0 0 20px; color: var(--text); }
+.hx h1 span { color: var(--gold); }
+.hx-sub { font-size: 18px; line-height: 1.6; color: #b0b9da; margin: 0; max-width: 46ch; }
 
-.hp .rc { margin: 64px 0 0; max-width: none; }
-.hp .rc-note { max-width: 95ch; color: var(--muted); }
-.hp .rc-title, .hp-sec h2 { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; color: var(--text); margin: 0 0 16px; }
-.hp-sec { margin-top: 64px; }
-.hp-note { font-size: 12.5px; color: var(--muted); margin: 12px 0 0; }
-.hp-pairs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 56px; }
-.hp-pairs a { display: flex; justify-content: space-between; gap: 16px; padding: 15px 0; border-bottom: 1px solid var(--border-soft); text-decoration: none; color: var(--text); font-weight: 600; }
-.hp-pairs a:hover span { color: var(--gold); }
-.hp-pairs b { font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.hp-steps { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
-.hp-steps li { counter-increment: s; }
-.hp-steps li::before { content: counter(s); display: block; font-size: 34px; font-weight: 800; letter-spacing: -0.03em; color: var(--gold); margin-bottom: 8px; }
-.hp-steps h3 { font-size: 17px; margin: 0 0 6px; color: var(--text); }
-.hp-steps p { font-size: 15px; line-height: 1.6; color: var(--muted); margin: 0; }
-.hp-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px 56px; }
-.hp-links { list-style: none; margin: 0; padding: 0; }
-.hp-links a { display: block; padding: 11px 0; color: var(--muted); text-decoration: none; line-height: 1.45; }
-.hp-links a:hover { color: var(--gold); text-decoration: none; }
-.hp .reviews-strip { margin-top: 56px; }
-@media (max-width: 860px) {
-  .hp-head { grid-template-columns: 1fr; margin: 28px 0 22px; gap: 12px; }
-  .hp-head h1 { font-size: 38px; }
-  .hp-head p { font-size: 16px; }
-  .hp-pairs, .hp-steps, .hp-two { grid-template-columns: 1fr; }
-  .hp-steps { gap: 26px; }
-  .hp-sec, .hp .rc { margin-top: 48px; }
+.coin-ic { display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; color: #fff; font-weight: 800; flex: none; }
+.hx-coins { display: flex; align-items: center; margin-bottom: 24px; }
+.hx-coins .coin-ic + .coin-ic { margin-left: -6px; box-shadow: 0 0 0 3px #10172f; }
+.hx-more { margin-left: 12px; font-weight: 700; font-size: 15px; color: var(--text); }
+.hx-facts { list-style: none; margin: 0; padding: 22px 0 0; border-top: 1px solid #2a365a; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; font-size: 13.5px; line-height: 1.45; color: #a3acd0; }
+.hx-facts b { display: block; color: var(--text); font-size: 15px; margin-bottom: 3px; }
+.hx-facts a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.hx-facts a:hover { color: var(--gold); }
+
+.hx-card { align-self: center; }
+.hx-card .card.pro { max-width: 100%; margin: 0; border-color: rgba(244, 198, 78, 0.34); box-shadow: 0 34px 80px -26px rgba(0, 0, 0, 0.9); }
+.hx-card .amount-input { padding: 0; }
+.hx-nojs { margin: 14px 0 0; text-align: center; font-size: 14px; color: #b0b9da; }
+.hx-nojs a { color: var(--gold); }
+.hx-card .trust-line { display: none; }
+.hx-card .deposit, .hx-card .error { max-width: 100%; margin-left: 0; margin-right: 0; }
+/* The button says how many routes there are, so the line above it can go. */
+.hx-card .route-strip:not(.best):has(.route-strip-meta) { display: none; }
+.hx-card .btn-primary { margin-top: 10px; }
+.hx-card .btn-primary:disabled { opacity: 1; background: #182041; color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold-ring); }
+
+.hx-sec { margin-top: 56px; }
+.hx-row { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 16px; flex-wrap: wrap; margin-bottom: 16px; }
+.hx-sec .hx-row h2 { margin: 0; }
+.hx-row span { font-size: 12.5px; color: var(--muted); }
+.hx-row a { color: inherit; }
+.hx-sec h2, .hx ~ .rc .rc-title, .hx ~ .hiw2 .hiw2-title { text-align: left; font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; color: var(--text); margin: 0 0 16px; }
+.hx-pairs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.hx-pairs a { display: flex; align-items: center; gap: 13px; height: 100%; padding: 15px 16px; border-radius: 15px; background: var(--surface); border: 1px solid var(--border-soft); text-decoration: none; transition: border-color 0.15s ease; }
+.hx-pairs a:hover { border-color: var(--gold-ring); text-decoration: none; }
+.hx-pairs b { display: block; font-size: 14.5px; color: var(--text); line-height: 1.3; }
+.hx-pairs small { display: block; margin-top: 3px; font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.hx-two { display: flex; flex: none; }
+.hx-two .coin-ic + .coin-ic { margin-left: -6px; box-shadow: 0 0 0 3px var(--surface); }
+
+.hx ~ .rc { max-width: none; margin: 56px 0 0; padding: 0; }
+.hx ~ .rc .rc-note { max-width: 100ch; color: var(--muted); }
+.hx ~ .hiw2 { max-width: none; margin-top: 56px; }
+.hx ~ .hiw2 .hiw2-card { padding: 22px; }
+.hx ~ .hiw2 .hiw2-card h3 { font-size: 17px; margin: 14px 0 6px; }
+.hx ~ .hiw2 .hiw2-card p { font-size: 14px; }
+.hx-n { display: inline-flex; width: 34px; height: 34px; border-radius: 50%; align-items: center; justify-content: center; background: var(--gold-soft); border: 1px solid var(--gold-ring); color: var(--gold); font-weight: 800; }
+
+@media (max-width: 1160px) {
+  .hx { grid-template-columns: minmax(0, 1fr) 432px; gap: 36px; padding: 34px; }
+  .hx-facts { grid-template-columns: 1fr; gap: 11px; }
+  .hx-facts b { display: inline; margin-right: 6px; }
+  .hx-pairs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@media (max-width: 420px) { .hp-pairs a { flex-direction: column; gap: 3px; } }
+@media (max-width: 920px) {
+  .hx { display: block; padding: 26px 6px 6px; border-radius: 26px; margin-top: 18px; }
+  .hx-text { display: block; padding: 0 16px; margin-bottom: 22px; }
+  .hx h1 { margin-bottom: 14px; }
+  .hx-sub { font-size: 16px; }
+  .hx-foot { display: none; }
+  .hx-card { max-width: 480px; margin: 0 auto; }
+  .hx-sec, .hx ~ .rc, .hx ~ .hiw2 { margin-top: 44px; }
+}
+/* Tablets: one centred column. */
+@media (min-width: 561px) and (max-width: 920px) {
+  .hx { padding: 34px 20px 24px; }
+  .hx-text { text-align: center; margin-bottom: 26px; }
+  .hx h1 { font-size: 58px; }
+  .hx-sub { margin: 0 auto; }
+}
+@media (max-width: 560px) {
+  .hx-pairs { grid-template-columns: 1fr; gap: 9px; }
+  .hx-pairs small { margin-top: 1px; }
+  .hx-card .leg { padding: 16px 14px; }
+  .hx-card .amount-input, .hx-card .amount-readout { font-size: 25px; letter-spacing: -0.045em; }
+}
+@media (max-width: 380px) { .hx-card .amount-input, .hx-card .amount-readout { font-size: 21px; } }
