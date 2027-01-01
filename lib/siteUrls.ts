@@ -11,7 +11,7 @@ export const SITE = "https://tokensfund.xyz";
 // Static pages with their own cadence/priority.
 const STATIC_PAGES: Array<{ path: string; lastmod: string; changefreq: string; priority: string }> = [
   { path: "/", lastmod: "2026-12-10", changefreq: "daily", priority: "1.0" },
-  { path: "/blog", lastmod: "2026-12-27", changefreq: "weekly", priority: "0.8" },
+  { path: "/blog", lastmod: "2027-01-01", changefreq: "weekly", priority: "0.8" },
   { path: "/order", lastmod: "2026-09-27", changefreq: "monthly", priority: "0.6" },
   { path: "/monero", lastmod: "2026-12-31", changefreq: "monthly", priority: "0.8" },
   { path: "/monero/markets", lastmod: "2026-12-31", changefreq: "daily", priority: "0.8" },
