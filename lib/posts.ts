@@ -90,9 +90,9 @@ export const POSTS: PostMeta[] = [
   },
     {
     slug: "we-removed-zcash-and-it-4x-2026",
-    title: "We Removed Zcash Six Weeks Ago. It's Up Roughly 4x Since",
+    title: "We Removed Zcash Five Weeks Ago. It's Up Roughly 3x Since",
     date: "September 22, 2026",
-    description: "In August we dropped ZEC rather than keep routing users through a provider with unresolved stuck funds. Zcash has since gone from about $400 to $1,609 and into the top ten. An honest accounting of what that decision cost, why it was still right, and what actually drove the run.",
+    description: "In August we dropped ZEC rather than keep routing users through a provider with unresolved stuck funds. Zcash has since gone from about $500 to $1,609 and into the top ten. An honest accounting of what that decision cost, why it was still right, and what actually drove the run.",
     tag: "Privacy",
   },
     {
@@ -106,7 +106,7 @@ export const POSTS: PostMeta[] = [
     slug: "monero-price-predictions-what-they-tell-you-2026",
     title: "What Monero Price Predictions Actually Tell You",
     date: "September 2, 2026",
-    description: "For the same month, published XMR forecasts ranged from $355 to $470. End-2026 targets run from $825 to over $1,000. They can't all be right, and the spread is the useful information. What actually moves Monero: tail emission, delisting-driven liquidity fragmentation, and the arrival of native protocol routes.",
+    description: "For the same month, published XMR forecasts ranged from $332 to $470. End-2026 targets run from $825 to over $1,000. They can't all be right, and the spread is the useful information. What actually moves Monero: tail emission, delisting-driven liquidity fragmentation, and the arrival of native protocol routes.",
     tag: "Privacy",
   },
     {
@@ -125,9 +125,9 @@ export const POSTS: PostMeta[] = [
   },
   {
     slug: "near-intents-stuck-swap-incident-2026",
-    title: "Incident Report: 5 BTC Stuck in a NEAR Intents Swap for Three Days",
+    title: "Why We Removed NEAR Intents: 5 BTC Stuck With No Settlement and No Refund",
     date: "August 14, 2026",
-    description: "A swap deposited on August 11 has remained in PROCESSING since, past its quote deadline, with no destination transfer and no refund. What the documentation says should happen, what we have observed, what we are asking for, and what we do not yet know.",
+    description: "A user reported roughly 5 BTC stuck in a NEAR Intents swap since August 10: past its deadline, with no payout and no refund. What we could verify, what we don't know, and why we removed the provider.",
     tag: "Incident",
   },
   {
@@ -330,7 +330,7 @@ export const POSTS: PostMeta[] = [
     slug: "best-crypto-to-buy-june-2026-without-kyc",
     title: "Best Crypto to Buy in June 2026 Without KYC",
     date: "June 19, 2026",
-    description: "BTC, ETH, SOL, XRP, HYPE, TON and more - the top cryptocurrencies for June 2026, all swappable without KYC or account creation.",
+    description: "Bitcoin, Ethereum, Solana, XRP, Monero and five more: the coins that got the most attention in June 2026, and how to swap into eight of them without an account.",
     tag: "Markets",
   },
   {
@@ -365,7 +365,7 @@ export const POSTS: PostMeta[] = [
     slug: "swap-xmr-btc-no-kyc",
     title: "How to Swap XMR to BTC Without KYC in 2026",
     date: "June 12, 2026",
-    description: "Compare THORChain, Chainflip and Changee - get the best Monero to Bitcoin rate in seconds, no account required.",
+    description: "How to swap Monero to Bitcoin from your own wallet: which routes support it, the steps, the fees, and why you should always enter a refund address.",
     tag: "Guide",
   },
 ];
