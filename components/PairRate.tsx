@@ -10,7 +10,7 @@ function amounts(usd: number): number[] {
   return [100, 500, 1000, 5000];
 }
 
-const fmt = (n: number) =>
+export const fmtRate = (n: number) =>
   n.toLocaleString("en-US", n >= 1000 ? { maximumFractionDigits: 0 } : n >= 1 ? { maximumFractionDigits: 3 } : { maximumSignificantDigits: 4 });
 
 export default async function PairRate({ fromId, toId, from, to }: { fromId: string; toId: string; from: string; to: string }) {
@@ -26,13 +26,13 @@ export default async function PairRate({ fromId, toId, from, to }: { fromId: str
     <>
       <h2>How much is 1 {from} in {to}?</h2>
       <p className="pair-rate">
-        <b>1 {from} ≈ {fmt(rate)} {to}</b> at the market price on {at} UTC.
+        <b>1 {from} ≈ {fmtRate(rate)} {to}</b> at the market price on {at} UTC.
       </p>
       <table className="pair-tb">
         <thead><tr><th>{from}</th><th>{to}</th></tr></thead>
         <tbody>
           {amounts(a).map((n) => (
-            <tr key={n}><td>{n.toLocaleString("en-US")} {from}</td><td>≈ {fmt(n * rate)} {to}</td></tr>
+            <tr key={n}><td>{n.toLocaleString("en-US")} {from}</td><td>≈ {fmtRate(n * rate)} {to}</td></tr>
           ))}
         </tbody>
       </table>

@@ -15,19 +15,20 @@ export const metadata: Metadata = {
 };
 
 const CSS = `
-body > footer { display: none; }
-.swo { min-height: 100vh; display: flex; flex-direction: column; padding: 24px 20px; }
+.ft { display: none; }
+.swo { min-height: 100vh; display: flex; flex-direction: column; padding: 24px 20px; background: radial-gradient(820px 620px at 50% 48%, rgba(96, 112, 255, 0.34), transparent 72%); }
 .swo-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 1200px; width: 100%; margin: 0 auto; }
-.swo-links { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; color: var(--muted); }
+.swo-links { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 14.5px; font-weight: 600; color: #a3acd0; }
 .swo-links a { text-decoration: none; }
-.swo-links a:hover { color: var(--text); }
-.swo-mid { flex: 1; width: 100%; max-width: 480px; margin: 0 auto; padding: 48px 0; }
-.swo-mid h1 { font-size: 30px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; text-align: center; margin: 0 0 24px; }
+.swo-links a:hover { color: var(--gold); }
+.swo-mid { flex: 1; width: 100%; max-width: 480px; margin: 0 auto; padding: 44px 0; }
+.swo-mid h1 { font-size: 46px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.08; text-align: center; margin: 0 0 26px; }
 .swo-bot { justify-content: center; }
 @media (max-width: 560px) {
-  .swo { padding: 18px 14px; }
-  .swo-mid { padding: 32px 0; }
-  .swo-mid h1 { font-size: 25px; }
+  .swo { padding: 16px 12px 20px; }
+  .swo-top { padding: 0 6px; }
+  .swo-mid { padding: 28px 0; }
+  .swo-mid h1 { font-size: 34px; margin-bottom: 20px; }
 }
 `;
 
@@ -47,11 +48,11 @@ export default function SwapOnly() {
         </nav>
       </header>
 
-      <div className="swo-mid">
+      <div className="swo-mid hx-card">
         <h1>Swap across chains</h1>
         <SwapTerminal />
         <noscript>
-          <p style={{ textAlign: "center", marginTop: 16 }}>
+          <p className="hx-nojs">
             This page needs JavaScript. <a href={MAIN + "/lite"}>Use the no-JavaScript swap</a>.
           </p>
         </noscript>

@@ -21,10 +21,6 @@ const label = (id: string) => {
   return a ? `${a.symbol} — ${a.name}` : id;
 };
 
-const box: React.CSSProperties = { background: "#0e1424", border: "1px solid #25304d", borderRadius: 14, padding: 18, marginTop: 18 };
-const input: React.CSSProperties = { width: "100%", padding: "10px 12px", background: "#11182b", color: "#f1f3fa", border: "1px solid #25304d", borderRadius: 8, font: "inherit", marginTop: 4 };
-const btn: React.CSSProperties = { padding: "11px 20px", background: "#f4c64e", color: "#000", border: 0, borderRadius: 8, fontWeight: 700, cursor: "pointer", font: "inherit" };
-
 export default async function Lite({
   searchParams,
 }: {
@@ -42,68 +38,75 @@ export default async function Lite({
   const toSym = getAsset(to)?.symbol ?? to;
   const fromSym = getAsset(from)?.symbol ?? from;
 
+  const form = (
+    <form method="get" action="/lite#routes" className="bx">
+      <label className="fl">You send
+        <select name="from" defaultValue={from}>
+          {ASSETS.map((a) => <option key={a.id} value={a.id}>{label(a.id)}</option>)}
+        </select>
+      </label>
+      <label className="fl">Amount
+        <input name="amount" defaultValue={amount} inputMode="decimal" placeholder="0.01" required />
+      </label>
+      <label className="fl">You receive
+        <select name="to" defaultValue={to}>
+          {ASSETS.map((a) => <option key={a.id} value={a.id}>{label(a.id)}</option>)}
+        </select>
+      </label>
+      <button type="submit" className="btn">Compare routes</button>
+    </form>
+  );
+
   return (
     <main className="wrap">
       <Header />
-      <section style={{ maxWidth: 620, margin: "24px auto" }}>
-        <h1 style={{ fontSize: 26 }}>Swap without JavaScript</h1>
-        <p style={{ color: "#8a93b8", marginTop: 6 }}>
-          The same routes and rates as the main swap, using plain forms. Works in Tor Browser on the Safest setting.
-        </p>
+      <section className="hx in hx-g">
+        <div className="hx-text">
+          <h1>Swap without JavaScript</h1>
+          <p className="hx-sub">
+            The same routes and rates as the main swap, using plain forms. Works in Tor Browser on the Safest setting.
+          </p>
+        </div>
 
-        {searchParams.error && (
-          <p style={{ ...box, borderColor: "#ff6b7d", color: "#ff9aa6" }}>{searchParams.error}</p>
-        )}
+        {asked && form}
 
-        <form method="get" action="/lite" style={box}>
-          <label>You send
-            <select name="from" defaultValue={from} style={input}>
-              {ASSETS.map((a) => <option key={a.id} value={a.id}>{label(a.id)}</option>)}
-            </select>
-          </label>
-          <label style={{ display: "block", marginTop: 12 }}>Amount
-            <input name="amount" defaultValue={amount} inputMode="decimal" placeholder="0.01" style={input} required />
-          </label>
-          <label style={{ display: "block", marginTop: 12 }}>You receive
-            <select name="to" defaultValue={to} style={input}>
-              {ASSETS.map((a) => <option key={a.id} value={a.id}>{label(a.id)}</option>)}
-            </select>
-          </label>
-          <button type="submit" style={{ ...btn, marginTop: 16 }}>Compare routes</button>
-        </form>
+        {/* The card on the right: the form first, then the quotes for it. */}
+        <div className="hx-card" id="routes">
+          {searchParams.error && <p className="bad">{searchParams.error}</p>}
+          {!asked && form}
+          {asked && !valid && <p className="bx">Enter an amount above zero and two different coins.</p>}
+          {valid && !routes.length && <p className="bx">No route supports {fromSym} → {toSym} right now.</p>}
+          {valid && routes.length > 0 && !quotes.length && (
+            <p className="bx">No route could give a quote for this amount just now. Try a different amount, or check again in a few minutes.</p>
+          )}
 
-        {asked && !valid && <p style={box}>Enter an amount above zero and two different coins.</p>}
-        {valid && !routes.length && <p style={box}>No route supports {fromSym} → {toSym} right now.</p>}
-        {valid && routes.length > 0 && !quotes.length && (
-          <p style={box}>No route could give a quote for this amount just now. Try a different amount, or check again in a few minutes.</p>
-        )}
-
-        {quotes.length > 0 && (
-          <form method="post" action="/api/swap-lite" style={box}>
-            <input type="hidden" name="from" value={from} />
-            <input type="hidden" name="to" value={to} />
-            <input type="hidden" name="amount" value={amount} />
-            <p style={{ fontWeight: 700, marginBottom: 8 }}>Choose a route for {amount} {fromSym} → {toSym}</p>
-            {quotes.map((q, i) => (
-              <label key={q.provider} style={{ display: "flex", gap: 10, alignItems: "center", padding: "10px 0", borderTop: i ? "1px solid #1f2840" : 0 }}>
-                <input type="radio" name="provider" value={q.provider} defaultChecked={i === 0} required />
-                <span style={{ flex: 1 }}>{q.providerLabel}{i === 0 ? " · best rate" : ""}</span>
-                <span style={{ fontFamily: "monospace" }}>≈ {q.expectedOut.toLocaleString("en-US", { maximumFractionDigits: 8 })} {toSym}</span>
+          {quotes.length > 0 && (
+            <form method="post" action="/api/swap-lite" className="bx">
+              <input type="hidden" name="from" value={from} />
+              <input type="hidden" name="to" value={to} />
+              <input type="hidden" name="amount" value={amount} />
+              <h2>Choose a route for {amount} {fromSym} → {toSym}</h2>
+              {quotes.map((q, i) => (
+                <label key={q.provider} className="lt-q">
+                  <input type="radio" name="provider" value={q.provider} defaultChecked={i === 0} required />
+                  <span>{q.providerLabel}{i === 0 && <small>best rate</small>}</span>
+                  <b>≈ {q.expectedOut.toLocaleString("en-US", { maximumFractionDigits: 8 })} {toSym}</b>
+                </label>
+              ))}
+              <label className="fl">Your {toSym} receiving address
+                <input name="destination" required autoComplete="off" />
               </label>
-            ))}
-            <label style={{ display: "block", marginTop: 14 }}>Your {toSym} receiving address
-              <input name="destination" style={input} required autoComplete="off" />
-            </label>
-            {to === "XMR" && <div style={{ marginTop: 8 }}><XmrWalletHelp /></div>}
-            <label style={{ display: "block", marginTop: 12 }}>Your {fromSym} refund address (recommended; required for Chainflip)
-              <input name="refund" style={input} autoComplete="off" />
-            </label>
-            <button type="submit" style={{ ...btn, marginTop: 16 }}>Create swap</button>
-            <p style={{ color: "#8a93b8", fontSize: 13, marginTop: 10 }}>
-              You&apos;ll be taken to your order page with the deposit address. Amounts are estimates until the swap completes.
-            </p>
-          </form>
-        )}
+              {to === "XMR" && <div className="lt-w"><XmrWalletHelp /></div>}
+              <label className="fl">Your {fromSym} refund address (recommended; required for Chainflip)
+                <input name="refund" autoComplete="off" />
+              </label>
+              <button type="submit" className="btn">Create swap</button>
+              <p className="hint">
+                You&apos;ll be taken to your order page with the deposit address. Amounts are estimates until the swap completes.
+              </p>
+            </form>
+          )}
+        </div>
       </section>
     </main>
   );

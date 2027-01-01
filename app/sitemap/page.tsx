@@ -28,21 +28,25 @@ export default function SitemapPage() {
     <main className="wrap">
       <Header />
 
-      <article className="blog-post">
+      <div className="pg">
         <h1>Sitemap</h1>
         <p>All sections and pages of tokensfund.xyz.</p>
+      </div>
 
+      <section className="bx sm">
         <h2>Main sections</h2>
-        <ul className="sm-list">
+        <ul>
           {SECTIONS.map((s) => (
             <li key={s.href}>
               <Link href={s.href}>{s.label}</Link>
             </li>
           ))}
         </ul>
+      </section>
 
+      <section className="bx sm three">
         <h2>Swap pairs</h2>
-        <ul className="sm-list">
+        <ul>
           {PAIRS.map((p) => (
             <li key={p.slug}>
               <Link href={"/swap/" + p.slug}>
@@ -51,21 +55,23 @@ export default function SitemapPage() {
             </li>
           ))}
         </ul>
+      </section>
 
+      <section className="bx sm">
         <h2>Blog posts</h2>
-        <ul className="sm-list">
+        <ul>
           {POSTS.map((p) => (
             <li key={p.slug}>
               <Link href={"/blog/" + p.slug}>{p.title}</Link>
             </li>
           ))}
         </ul>
+      </section>
 
-        <p className="sm-foot">
-          Looking for the machine-readable version? The XML sitemap for search engines lives at{" "}
-          <a href="/sitemap.xml">/sitemap.xml</a>.
-        </p>
-      </article>
+      <p className="end-note">
+        Looking for the machine-readable version? The XML sitemap for search engines lives at{" "}
+        <a href="/sitemap.xml">/sitemap.xml</a>.
+      </p>
     </main>
   );
 }

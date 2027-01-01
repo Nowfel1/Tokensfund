@@ -1,6 +1,8 @@
 import Header from "@/components/Header";
+import CoinIcon from "@/components/CoinIcon";
 import MoneroTabs from "@/components/MoneroTabs";
 import Link from "next/link";
+import "./atlas.css";
 
 // Monero Atlas — a curated, reviewed map of the Monero ecosystem.
 //
@@ -120,29 +122,44 @@ export default function MoneroAtlas() {
   return (
     <main className="wrap">
       <Header />
-      <section className="atl">
-        <MoneroTabs active="/monero" />
-        <div className="atl-k">MONERO ATLAS</div>
-        <h1 className="atl-h">Everything you need to <span>live on Monero</span></h1>
-        <p className="atl-p">
-          A curated map of the Monero ecosystem: wallets, ways to get XMR, places that accept it, and
-          tools to run it yourself. Every pick is checked, labelled for KYC, and reviewed every quarter.
-        </p>
+      <MoneroTabs active="/monero" />
 
-        <div className="atl-get">
+      <section className="hx in mo">
+        <div className="hx-text">
           <div>
-            <div className="atl-get-t">Need XMR first?</div>
-            <div className="atl-get-s">Swap from BTC, USDT, ETH and more. No account, fee at most 0.5%.</div>
-          </div>
-          <div className="atl-get-b">
-            <Link href="/swap/btc-to-xmr" className="atl-bt">BTC → XMR</Link>
-            <Link href="/swap/usdt-trc20-to-xmr" className="atl-bt o">USDT → XMR</Link>
-            <Link href="/swap/eth-to-xmr" className="atl-bt o">ETH → XMR</Link>
+            <span className="hx-live">Monero Atlas</span>
+            <h1>Everything you need to <span>live on Monero</span></h1>
+            <p className="hx-sub">
+              A curated map of the Monero ecosystem: wallets, ways to get XMR, places that accept it, and
+              tools to run it yourself. Every pick is checked, labelled for KYC, and reviewed every quarter.
+            </p>
           </div>
         </div>
+        <div className="hx-card">
+          <div className="bx">
+            <h2>Need XMR first?</h2>
+            <p>Swap from BTC, USDT, ETH and more. No account, fee at most 0.5%.</p>
+            <ul className="hx-pairs atl-get">
+              {[
+                ["btc-to-xmr", "BTC", "BTC → XMR"],
+                ["usdt-trc20-to-xmr", "USDT", "USDT → XMR"],
+                ["eth-to-xmr", "ETH", "ETH → XMR"],
+              ].map(([slug, id, text]) => (
+                <li key={slug}>
+                  <Link href={"/swap/" + slug}>
+                    <span className="hx-two"><CoinIcon id={id} size={33} /><CoinIcon id="XMR" size={33} /></span>
+                    <b>{text}</b>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
 
+      <section className="atl">
         {/* Filter tabs. Plain radio buttons + CSS (no JavaScript), so they work
-            with JS off and over Tor. Styles live in app/globals.css (.atl-r / .atl-tab). */}
+            with JS off and over Tor. Styles are in atlas.css (.atl-r / .atl-tab). */}
         <input type="radio" name="atl-f" id="f-all" className="atl-r" defaultChecked />
         {SECTIONS.map((s) => (
           <input key={s.id} type="radio" name="atl-f" id={"f-" + s.id} className="atl-r" />
@@ -184,7 +201,7 @@ export default function MoneroAtlas() {
           ))}
         </div>
 
-        <div className="atl-foot">
+        <div className="end-note atl-foot">
           <p>
             <b>Want the full list?</b> <a href="https://monerica.com/" target="_blank" rel="noopener noreferrer">Monerica</a> and{" "}
             <a href="https://kycnot.me/" target="_blank" rel="noopener noreferrer">KYCNOT.me</a> keep complete directories.

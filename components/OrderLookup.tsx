@@ -35,26 +35,30 @@ export default function OrderLookup() {
   }
 
   return (
-    <div className="ol-form">
-      <input
-        type="text"
-        className="ol-input"
-        placeholder="K7M4-PQX9-RTVB"
-        value={value}
-        autoComplete="off"
-        spellCheck={false}
-        onChange={(e) => {
-          setValue(e.target.value);
-          if (error) setError("");
-        }}
-        onKeyDown={(e) => {
-          if (e.key === "Enter") submit();
-        }}
-      />
-      <button type="button" className="ol-btn" onClick={submit}>
-        Check status
-      </button>
-      {error && <p className="ol-error">{error}</p>}
-    </div>
+    <form
+      className="ol-form"
+      action="/order"
+      onSubmit={(e) => {
+        e.preventDefault();
+        submit();
+      }}
+    >
+      <label className="fl">
+        Order code
+        <input
+          name="code"
+          placeholder="K7M4-PQX9-RTVB"
+          value={value}
+          autoComplete="off"
+          spellCheck={false}
+          onChange={(e) => {
+            setValue(e.target.value);
+            if (error) setError("");
+          }}
+        />
+      </label>
+      <button type="submit" className="btn">Check status</button>
+      {error && <p className="bad">{error}</p>}
+    </form>
   );
 }

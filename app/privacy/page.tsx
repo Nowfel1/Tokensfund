@@ -28,7 +28,7 @@ export default function Privacy() {
 
       <article className="blog-post">
         <h1>Privacy Policy</h1>
-        <p style={{ color: "#8a93a8", fontSize: "14px" }}>Last updated: October 22, 2026</p>
+        <p className="blog-date">Last updated: October 22, 2026</p>
 
         <p>
           TokensFund is built to need as little of your data as possible. There&apos;s no account,

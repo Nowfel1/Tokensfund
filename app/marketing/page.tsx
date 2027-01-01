@@ -10,7 +10,6 @@ export const metadata = {
 const THREAD = "https://bitcointalk.org/index.php?topic=5244401.0";
 const PROFILE = "https://bitcointalk.org/index.php?action=profile;u=815246";
 
-// Contact buttons. Plain styled links, so they look right at any size.
 const CONTACT = [
   { href: "https://bitcointalk.org/index.php?action=pm;sa=send;u=815246", label: "PM on BitcoinTalk", primary: true },
   { href: "https://t.me/tokensfund", label: "Telegram @tokensfund", primary: false },
@@ -18,24 +17,9 @@ const CONTACT = [
 
 function ContactButtons() {
   return (
-    <div style={{ display: "flex", gap: 10, justifyContent: "center", flexWrap: "wrap" }}>
+    <div className="btns">
       {CONTACT.map((c) => (
-        <a
-          key={c.href}
-          href={c.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          style={{
-            padding: "12px 20px",
-            borderRadius: 12,
-            fontWeight: 700,
-            fontSize: 15,
-            textDecoration: "none",
-            background: c.primary ? "var(--gold)" : "transparent",
-            color: c.primary ? "#0b0b0b" : "var(--gold)",
-            border: c.primary ? "1px solid var(--gold)" : "1px solid var(--gold-ring)",
-          }}
-        >
+        <a key={c.href} href={c.href} target="_blank" rel="noopener noreferrer" className={c.primary ? "btn" : "btn o"}>
           {c.label}
         </a>
       ))}
@@ -106,14 +90,6 @@ const PARTICIPANT_REVIEWS: Review[] = [
   },
 ];
 
-const card: React.CSSProperties = {
-  background: "var(--surface-2)",
-  border: "1px solid var(--border-soft)",
-  borderRadius: 14,
-};
-const p: React.CSSProperties = { fontSize: 14, lineHeight: 1.65, color: "var(--muted)", margin: 0 };
-const h2: React.CSSProperties = { fontSize: 22, color: "var(--text)", margin: "0 0 6px", textAlign: "center" };
-
 const STATS = [
   { n: "10+ years", l: "running campaigns" },
   { n: "Hero Member", l: "on BitcoinTalk" },
@@ -121,60 +97,19 @@ const STATS = [
   { n: "Signature & bounty", l: "campaign types" },
 ];
 
-function Reviews({ title, sub, items, featured }: { title: string; sub?: string; items: Review[]; featured?: boolean }) {
+function Reviews({ title, sub, items }: { title: string; sub?: string; items: Review[] }) {
   return (
-    <section style={{ maxWidth: 960, margin: "3rem auto 0" }}>
-      <h2 style={h2}>{title}</h2>
-      {sub && <p style={{ ...p, textAlign: "center", marginBottom: 18 }}>{sub}</p>}
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 14, marginTop: sub ? 0 : 14 }}>
+    <section className="hx-sec">
+      <div className="hx-row"><h2>{title}</h2>{sub && <span>{sub}</span>}</div>
+      <div className="g3">
         {items.map((r) => (
-          <figure
-            key={r.who + r.quote}
-            style={{
-              ...card,
-              margin: 0,
-              padding: "20px 20px 18px",
-              display: "flex",
-              flexDirection: "column",
-              borderColor: featured ? "var(--gold-ring)" : "var(--border-soft)",
-            }}
-          >
-            <div aria-hidden="true" style={{ fontSize: 34, lineHeight: 1, color: "var(--gold)", fontFamily: "Georgia, serif", height: 22 }}>
-              &ldquo;
-            </div>
-            <blockquote style={{ ...p, color: "var(--text)", margin: "6px 0 16px", fontSize: 15.5, lineHeight: 1.55, flex: 1 }}>
-              {r.quote}
-            </blockquote>
-            <figcaption style={{ display: "flex", alignItems: "center", gap: 10 }}>
-              <span
-                aria-hidden="true"
-                style={{
-                  width: 34,
-                  height: 34,
-                  borderRadius: "50%",
-                  background: "var(--gold-soft)",
-                  color: "var(--gold)",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  fontWeight: 800,
-                  fontSize: 14,
-                }}
-              >
-                {r.who.charAt(0).toUpperCase()}
-              </span>
-              <span>
-                <span style={{ display: "block", fontWeight: 700, color: "var(--text)", fontSize: 14 }}>
-                  {r.href ? (
-                    <a href={r.href} target="_blank" rel="noopener noreferrer" style={{ color: "var(--text)", textDecoration: "none" }}>
-                      {r.who}
-                    </a>
-                  ) : (
-                    r.who
-                  )}
-                </span>
-                <span style={{ display: "block", fontSize: 12.5, color: "var(--muted)" }}>{r.role}</span>
-              </span>
+          <figure key={r.who + r.quote} className="bx mk-q">
+            <blockquote>{r.quote}</blockquote>
+            <figcaption>
+              <b>
+                {r.href ? <a href={r.href} target="_blank" rel="noopener noreferrer">{r.who}</a> : r.who}
+              </b>
+              {r.role}
             </figcaption>
           </figure>
         ))}
@@ -188,140 +123,73 @@ export default function MarketingPage() {
     <main className="wrap">
       <Header />
 
-      <section style={{ maxWidth: 780, margin: "2.75rem auto 0", textAlign: "center" }}>
-        <span style={{ fontFamily: "var(--mono)", fontSize: 12, letterSpacing: "0.12em", color: "var(--gold)" }}>
-          MARKETING SERVICES
-        </span>
-        <h1 style={{ fontSize: "clamp(1.9rem, 5vw, 2.7rem)", lineHeight: 1.15, margin: "10px 0 14px", color: "var(--text)" }}>
-          BitcoinTalk Signature Campaign Management &amp; Marketing
-        </h1>
-        <p style={{ ...p, fontSize: 16, maxWidth: 620, margin: "0 auto" }}>
-          Signature campaigns and marketing for crypto projects on BitcoinTalk, run by{" "}
-          <a href={PROFILE} target="_blank" rel="noopener noreferrer" style={{ color: "var(--gold)" }}>
-            Murat
-          </a>
-          , a Hero Member on the forum who has been managing campaigns for over a decade.
-        </p>
-
-        <div style={{ marginTop: 24 }}>
-          <ContactButtons />
-        </div>
-      </section>
-
-      {/* Stats */}
-      <section
-        style={{
-          maxWidth: 900,
-          margin: "2.5rem auto 0",
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))",
-          gap: 12,
-        }}
-      >
-        {STATS.map((s) => (
-          <div key={s.l} style={{ ...card, padding: "16px 14px", textAlign: "center" }}>
-            <div style={{ fontSize: 20, fontWeight: 800, color: "var(--gold)" }}>{s.n}</div>
-            <div style={{ fontSize: 13, color: "var(--muted)", marginTop: 2 }}>{s.l}</div>
+      <section className="hx in long">
+        <div className="hx-text">
+          <div>
+            <span className="hx-live">Marketing services</span>
+            <h1>BitcoinTalk Signature Campaign Management &amp; Marketing</h1>
+            <p className="hx-sub">
+              Signature campaigns and marketing for crypto projects on BitcoinTalk, run by{" "}
+              <a href={PROFILE} target="_blank" rel="noopener noreferrer">Murat</a>
+              , a Hero Member on the forum who has been managing campaigns for over a decade.
+            </p>
+            <ContactButtons />
           </div>
-        ))}
+        </div>
+        <dl className="hx-card tl two">
+          {STATS.map((s) => (
+            <div key={s.l} className="bx"><dt>{s.l}</dt><dd>{s.n}</dd></div>
+          ))}
+        </dl>
       </section>
 
-      {/* Services */}
-      <section style={{ maxWidth: 960, margin: "3rem auto 0" }}>
-        <h2 style={h2}>What we do</h2>
-        <p style={{ ...p, textAlign: "center", marginBottom: 18 }}>Everything a project needs to get noticed on BitcoinTalk.</p>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))", gap: 12 }}>
+      <section className="hx-sec">
+        <div className="hx-row"><h2>What we do</h2><span>Everything a project needs to get noticed on BitcoinTalk.</span></div>
+        <div className="g4">
           {SERVICES.map((s) => (
-            <div key={s.t} style={{ ...card, padding: "16px 16px 18px" }}>
-              <div style={{ fontWeight: 700, color: "var(--text)", fontSize: 15.5 }}>{s.t}</div>
-              <p style={{ ...p, fontSize: 13.5, marginTop: 6 }}>{s.d}</p>
-            </div>
+            <div key={s.t} className="bx"><h3>{s.t}</h3><p>{s.d}</p></div>
           ))}
         </div>
       </section>
 
-      {/* Portfolio */}
-      <section style={{ maxWidth: 1000, margin: "3rem auto 0" }}>
-        <h2 style={h2}>Campaigns we&apos;ve managed</h2>
-        <p style={{ ...p, textAlign: "center", marginBottom: 18 }}>
-          Each card opens that campaign&apos;s thread, so you can check the record yourself.
-        </p>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))", gap: 14 }}>
+      <section className="hx-sec">
+        <div className="hx-row">
+          <h2>Campaigns we&apos;ve managed</h2>
+          <span>Each card opens that campaign&apos;s thread, so you can check the record yourself.</span>
+        </div>
+        <div className="g4 mk-c">
           {CAMPAIGNS.map((c) => (
-            <a
-              key={c.href}
-              href={c.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{ ...card, display: "block", overflow: "hidden", textDecoration: "none" }}
-            >
+            <a key={c.href} href={c.href} target="_blank" rel="noopener noreferrer" className="bl">
               {/* Light tile so dark logos stay readable on the dark site */}
-              <div
-                style={{
-                  background: "#f4f5f9",
-                  height: 104,
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  padding: "12px 18px",
-                }}
-              >
-                {c.img ? (
-                  <img
-                    src={c.img}
-                    alt={`${c.name} logo`}
-                    loading="lazy"
-                    style={{ maxWidth: "100%", maxHeight: "100%", objectFit: "contain", display: "block" }}
-                  />
-                ) : (
-                  <span style={{ fontSize: 26, fontWeight: 800, color: "#0b1020", letterSpacing: "-0.01em" }}>{c.name}</span>
-                )}
-              </div>
-              <div style={{ padding: "11px 14px 13px" }}>
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
-                  <span style={{ fontWeight: 700, color: "var(--text)", fontSize: 15 }}>{c.name}</span>
-                  {c.type && (
-                    <span
-                      style={{
-                        fontSize: 11,
-                        borderRadius: 999,
-                        padding: "1px 8px",
-                        border: "1px solid " + (c.type === "Signature" ? "var(--gold-ring)" : "var(--violet-ring)"),
-                        color: c.type === "Signature" ? "var(--gold)" : "var(--violet)",
-                        whiteSpace: "nowrap",
-                      }}
-                    >
-                      {c.type}
-                    </span>
-                  )}
-                </div>
-                <div style={{ fontSize: 12.5, color: "var(--muted)", marginTop: 3 }}>{c.what}</div>
-              </div>
+              <span className="mk-logo">
+                {c.img ? <img src={c.img} alt={`${c.name} logo`} loading="lazy" /> : c.name}
+              </span>
+              <span>
+                <b>{c.name}{c.type && <i className={c.type === "Bounty" ? "v" : undefined}>{c.type}</i>}</b>
+                {c.what}
+              </span>
             </a>
           ))}
         </div>
-        <div style={{ textAlign: "center", marginTop: 18 }}>
-          <a href={THREAD} target="_blank" rel="noopener noreferrer" style={{ color: "var(--gold)", fontSize: 14 }}>
-            View the full services thread on BitcoinTalk →
-          </a>
-        </div>
+        <p className="mk-all">
+          <a href={THREAD} target="_blank" rel="noopener noreferrer">View the full services thread on BitcoinTalk →</a>
+        </p>
       </section>
 
-      {CLIENT_REVIEWS.length > 0 && <Reviews title="What clients say" items={CLIENT_REVIEWS} featured />}
+      {CLIENT_REVIEWS.length > 0 && <Reviews title="What clients say" items={CLIENT_REVIEWS} />}
       <Reviews
         title="What campaign participants say"
         sub="The forum members who ran our signatures and bounties. Every quote links to where it was posted."
         items={PARTICIPANT_REVIEWS}
       />
 
-      {/* Closing call to action */}
-      <section style={{ ...card, maxWidth: 760, margin: "3rem auto 0", padding: "24px 20px", textAlign: "center" }}>
-        <h2 style={{ ...h2, fontSize: 20 }}>Launching a campaign?</h2>
-        <p style={{ ...p, marginBottom: 16 }}>Send a PM on BitcoinTalk or message us on Telegram with your project and budget.</p>
+      <section className="blog-cta">
+        <h2>Launching a campaign?</h2>
+        <p>Send a PM on BitcoinTalk or message us on Telegram with your project and budget.</p>
         <ContactButtons />
       </section>
 
-      <p style={{ ...p, fontSize: 12.5, textAlign: "center", margin: "2.5rem auto 0", maxWidth: 620, color: "var(--muted-2)" }}>
+      <p className="end-note">
         Marketing services are separate from the TokensFund swap service. Swaps remain
         non-custodial and account-free, and marketing clients receive no access to swap data.
       </p>

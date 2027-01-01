@@ -2,8 +2,8 @@ import Link from "next/link";
 import Header from "@/components/Header";
 import MoneroTabs from "@/components/MoneroTabs";
 import XmrChart from "@/components/XmrChart";
+import { GetXmr } from "@/components/XmrExplorer";
 import { getMarkets, getChart, RANGES, RangeId, Chart, Markets } from "@/lib/xmrMarkets";
-import "@/app/monero/explorer/explorer.css";
 import "./markets.css";
 
 export const dynamic = "force-dynamic";
@@ -84,40 +84,42 @@ export default async function MarketsPage({ searchParams }: { searchParams: { r?
   return (
     <main className="wrap">
       <Header />
-      <section className="xe xm">
-        <MoneroTabs active="/monero/markets" />
-        <div className="xe-k">MONERO MARKETS</div>
-        <h1>Which exchanges still list Monero?</h1>
-        <p className="xe-p">Live prices from the exchanges that still list Monero, and the ways to get it without one.</p>
+      <MoneroTabs active="/monero/markets" />
 
-        <div className="xe-card">
-          <div className="xm-top">
-            <div>
-              <div className="xm-price">
-                {price ? usd(price) : "Price unavailable"}{" "}
-                {change !== null && (
-                  <em className={change >= 0 ? "up" : "down"}>{change >= 0 ? "+" : "−"}{Math.abs(change).toFixed(1)}% in {RANGES[id].words}</em>
-                )}
-              </div>
-              <div className="xm-sub">
-                {m.live > 0
-                  ? `Middle price of ${m.live} exchange${m.live === 1 ? "" : "s"} · 24h volume ${big(m.volumeUsd)}`
-                  : "None of the exchanges answered. Reload this page in a minute."}
-              </div>
+      <section className="hx in one mo xm">
+        <div className="xm-top">
+          <div className="hx-text">
+            <span className="hx-live">Monero Markets</span>
+            <h1>Which exchanges still list Monero?</h1>
+            <p className="hx-sub">Live prices from the exchanges that still list Monero, and the ways to get it without one.</p>
+          </div>
+          <div>
+            <div className="xm-price">
+              {price ? usd(price) : "Price unavailable"}{" "}
+              {change !== null && (
+                <em className={change >= 0 ? "up" : "down"}>{change >= 0 ? "+" : "−"}{Math.abs(change).toFixed(1)}% in {RANGES[id].words}</em>
+              )}
+            </div>
+            <div className="xm-sub">
+              {m.live > 0
+                ? `Middle price of ${m.live} exchange${m.live === 1 ? "" : "s"} · 24h volume ${big(m.volumeUsd)}`
+                : "None of the exchanges answered. Reload this page in a minute."}
             </div>
             <nav className="xm-chips" aria-label="Chart period">
               {(Object.keys(RANGES) as RangeId[]).map((k) => (
                 <a key={k} href={k === "7d" ? "/monero/markets" : `/monero/markets?r=${k}`} rel="nofollow"
-                  className={"xm-chip" + (k === id ? " on" : "")} aria-current={k === id ? "true" : undefined}>{RANGES[k].label}</a>
+                  className={k === id ? "on" : undefined} aria-current={k === id ? "true" : undefined}>{RANGES[k].label}</a>
               ))}
             </nav>
           </div>
-          {chart ? <XmrChart {...chartProps(chart, id)} key={id} /> : <p className="xe-mut">The chart can&apos;t be loaded right now.</p>}
         </div>
+        {chart ? <XmrChart {...chartProps(chart, id)} key={id} /> : <p className="xe-mut">The chart can&apos;t be loaded right now.</p>}
+      </section>
 
-        <div className="xe-card">
+      <section className="xe xm">
+        <div className="bx">
           <h2>Exchanges</h2>
-          <table className="xe-tb">
+          <table className="tb">
             <thead><tr><th>Exchange</th><th className="h">Pairs</th><th>Price</th><th>24h volume</th><th className="h">Spread</th><th className="h">Good to know</th></tr></thead>
             <tbody>
               {m.rows.map((r) => (
@@ -140,8 +142,8 @@ export default async function MarketsPage({ searchParams }: { searchParams: { r?
           </p>
         </div>
 
-        <div className="xm-g2">
-          <div className="xe-card">
+        <div className="g2">
+          <div className="bx">
             <h2>Without an exchange account</h2>
             <div className="xe-r"><span><strong>TokensFund swap</strong>Compare live routes, fees included</span><b><Link href="/swap/btc-to-xmr">Get a quote</Link></b></div>
             {OPTIONS.map((o) => (
@@ -158,7 +160,7 @@ export default async function MarketsPage({ searchParams }: { searchParams: { r?
             ))}
             <p className="xe-mut">These usually cost a little more than the exchange price above.</p>
           </div>
-          <div className="xe-card">
+          <div className="bx">
             <h2>Who dropped XMR</h2>
             {DROPPED.map((d) => (
               <div className="xe-r" key={d.when}>
@@ -175,14 +177,8 @@ export default async function MarketsPage({ searchParams }: { searchParams: { r?
           </div>
         </div>
 
-        <div className="xe-get">
-          <div><b>Need XMR?</b> <span>No account. Compare live routes.</span></div>
-          <div className="xe-get-b">
-            <Link href="/swap/btc-to-xmr" className="atl-bt">BTC → XMR</Link>
-            <Link href="/swap/usdt-trc20-to-xmr" className="atl-bt o">USDT → XMR</Link>
-          </div>
-        </div>
-        <p className="xe-src">
+        <GetXmr text="No account. Compare live routes." />
+        <p className="end-note">
           Our server asks the exchanges for these prices, so they don&apos;t see your IP address. USDT is counted as $1
           {chart ? `, and the chart shows XMR/USD on ${chart.source}` : ""}. Prices can be delayed. This isn&apos;t financial advice.
           {OPTIONS.some((o) => o.sponsored) && " Services marked Sponsored paid for their place here."}

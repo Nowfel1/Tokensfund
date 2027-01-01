@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import CoinIcon from "@/components/CoinIcon";
 import { QRCodeSVG } from "@/lib/vendor/qrcode-react";
 import type { EvmContractExecution } from "@/lib/types";
 
@@ -29,13 +30,6 @@ const STEPS = ["Deposit", "Confirming", "Swapping", "Sent"];
 // Stage positions along the line, in %. Inset from the ends so the first and
 // last dots don't touch the coins and every label centres under its dot.
 const STEP_X = [9, 36.33, 63.67, 91];
-
-const COIN_COLOR: Record<string, string> = {
-  BTC: "#f7931a", ETH: "#8a9cf0", SOL: "#19fb9b", XRP: "#7cc8f0", DOGE: "#e0c860",
-  USDT: "#3fd69b", USDC: "#4f9be8", LTC: "#c4c8d0", TON: "#3ab8f5", XMR: "#ff8c42",
-  ZEC: "#f4cd5e", TRX: "#ff6b6b", USDT_TRC20: "#3fd69b", USDT_BSC: "#f8d33a",
-  BNB: "#f8d777", USDC_SOL: "#4f9be8", DAI: "#f5ac37",
-};
 
 // How long a deposit usually takes to confirm, by network.
 const CONFIRM_TIME: Record<string, string> = {
@@ -365,7 +359,7 @@ export default function OrderView(p: Props) {
           spellCheck={false}
           autoComplete="off"
         />
-        <button type="button" className="op-btn" disabled={txBusy || tx.length < 60} onClick={submitTx}>
+        <button type="button" className="btn" disabled={txBusy || tx.length < 60} onClick={submitTx}>
           {txBusy ? "Saving…" : "Track"}
         </button>
       </div>
@@ -378,22 +372,27 @@ export default function OrderView(p: Props) {
     </details>
   );
 
+  const countdown = secsLeft != null && (
+    <div className="op-exp">
+      {secsLeft > 0 ? <>Send within <b className="m">{fmtLeft(secsLeft)}</b></> : <b>Expired</b>}
+      <div className="op-eb"><i style={{ width: leftPct + "%" }} /></div>
+    </div>
+  );
+
   return (
-    <section className="op">
+    <section className="hx in hx-g op">
       <div className="op-hd">
-        <div>
-          <div className="op-lbl">Order</div>
-          <div className="op-code m">
-            <span>
-              {(p.code.match(/.{1,4}/g) ?? [p.code]).map((g, i) => (
-                <span key={i}>
-                  {i > 0 && <b>{"·"}</b>}
-                  {g}
-                </span>
-              ))}
-            </span>
-            <CopyBtn label="Copy link" text={origin + "/order/" + p.code} />
-          </div>
+        <div className="op-code">
+          Order{" "}
+          <span className="m">
+            {(p.code.match(/.{1,4}/g) ?? [p.code]).map((g, i) => (
+              <span key={i}>
+                {i > 0 && <b>{"·"}</b>}
+                {g}
+              </span>
+            ))}
+          </span>
+          <CopyBtn label="Copy link" text={origin + "/order/" + p.code} />
         </div>
         <span className={"op-chip t-" + (expired && !loading ? "bad" : tone)}>
           <span className={"op-pd" + (finished || expired ? "" : " live")} />
@@ -401,12 +400,17 @@ export default function OrderView(p: Props) {
         </span>
       </div>
 
-      {/* route line */}
+      <div className="op-hl">
+        <h1>{headline}</h1>
+        <p className="hx-sub">{sub}</p>
+      </div>
+
+      {/* from, progress, to */}
       <div className="op-rt">
         <div className="op-side">
-          <div className="op-cn" style={{ background: COIN_COLOR[p.fromId] ?? "#9aa5c2" }}>{p.fromSymbol}</div>
-          <div className="a m">{p.amount}</div>
-          <div className="s">you send{fromNet}</div>
+          <CoinIcon id={p.fromId} size={54} />
+          <b>{p.amount} {p.fromSymbol}</b>
+          <span>you send{fromNet}</span>
         </div>
         <div className="op-trk" role="img" aria-label={`Progress: ${chip}`}>
           <div className="op-bar" />
@@ -424,108 +428,108 @@ export default function OrderView(p: Props) {
           })}
         </div>
         <div className="op-side">
-          <div className="op-cn" style={{ background: COIN_COLOR[p.toId] ?? "#9aa5c2" }}>{p.toSymbol}</div>
-          <div className="a m">{out ? "≈ " + out : p.toSymbol}</div>
-          <div className="s">{out ? "estimate" : "you receive"}{p.toNetwork ? ` · on ${p.toNetwork}` : ""}</div>
+          <CoinIcon id={p.toId} size={54} />
+          <b>{out ? "≈ " + out + " " : ""}{p.toSymbol}</b>
+          <span>{out ? "estimate" : "you receive"}{p.toNetwork ? ` · on ${p.toNetwork}` : ""}</span>
         </div>
       </div>
 
-      <h1 className="op-hl">{headline}</h1>
-      <p className="op-sb">{sub}</p>
-
-      {/* ---- awaiting deposit: how to pay ---- */}
-      {!loading && stage === 0 && oldThor && (
-        <div className="op-pn warn">
-          <p className="op-note" style={{ marginTop: 0 }}>
-            <strong>Not paid yet? Please start a new swap.</strong> This order was created before payment
-            details were kept on this page, and a THORChain deposit needs details that aren&apos;t shown here.
-          </p>
-          <p className="op-note"><a className="op-btn ghost" href="/">Start a new swap</a></p>
-          {txBox}
-        </div>
-      )}
-
-      {!loading && stage === 0 && !oldThor && p.execution && (
-        <div className={"op-pn warn" + (expired ? " dim" : "")}>
-          <div className="op-pay" style={{ display: "block" }}>
-            <p className="op-note w" style={{ marginTop: 0 }}>
-              <strong>Do not send a normal transfer.</strong> This {p.execution.chain} route completes by calling a
-              contract — a plain wallet send can&apos;t carry the routing details, and funds sent that way would be stranded.
-            </p>
+      {/* The card on the right (after the progress line on phones). */}
+      <div className={"hx-card" + (stage > 0 || loading ? " mid" : "")}>
+        {/* ---- awaiting deposit: how to pay ---- */}
+        {!loading && stage === 0 && oldThor && (
+          <div className="bx">
             <p className="op-note">
-              Easiest path: run this swap in an interface that builds the call for you, such as{" "}
-              <a className="x" href={p.execution.helperUrl ?? "https://app.thorswap.finance/"} target="_blank" rel="noopener noreferrer">THORSwap</a>{" "}
-              — or <a className="x" href="/">start again</a> and pick another route, which uses a plain deposit address.
+              <strong>Not paid yet? Please start a new swap.</strong> This order was created before payment
+              details were kept on this page, and a THORChain deposit needs details that aren&apos;t shown here.
             </p>
-            <p className="op-lbl" style={{ marginTop: 14 }}>Advanced — call the router with these exact values</p>
-            <div className="op-kv">
-              {(
-                [
-                  ["Contract (router)", p.execution.router],
-                  ["Function", p.execution.functionName],
-                  ["vault", p.execution.vault],
-                  ["asset", p.execution.tokenAddress],
-                  ["amount", p.execution.amountBaseUnits],
-                  ["memo", p.execution.memo],
-                  ["expiry", String(p.execution.expiry)],
-                  ["payable value", p.execution.nativeValue ?? "0"],
-                ] as [string, string][]
-              ).map(([k, v]) => (
-                <div key={k}>
-                  <span className="k">{k}</span>
-                  <code>{v}</code>
-                  <CopyBtn text={v} />
-                </div>
-              ))}
-            </div>
-            <p className="op-note">
-              {p.execution.nativeValue && p.execution.nativeValue !== "0"
-                ? "Native coin: send the amount as the transaction's value."
-                : "Token: approve the router for this amount first, then call the function with value 0."}{" "}
-              Amounts are in base units. Check every field before signing.
-            </p>
+            <p className="op-note"><a className="btn o" href="/">Start a new swap</a></p>
+            {txBox}
           </div>
-          {secsLeft != null && secsLeft > 0 && (
-            <p className="op-note">Valid for <strong className="m">{fmtLeft(secsLeft)}</strong></p>
-          )}
-          {expired && (
-            <p className="op-note"><a className="op-btn ghost" href="/">Start a new swap</a></p>
-          )}
-          {txBox}
-        </div>
-      )}
+        )}
 
-      {!loading && stage === 0 && !oldThor && !p.execution && p.deposit && (
-        <div className={"op-pn" + (expired ? " dim bad" : "")}>
-          <div className="op-pay" style={showQr ? undefined : { gridTemplateColumns: "1fr" }}>
-            <div>
+        {!loading && stage === 0 && !oldThor && p.execution && (
+          <div className={"bx" + (expired ? " dim" : "")}>
+            <div className="op-pay">
+              <p className="op-note w">
+                <strong>Do not send a normal transfer.</strong> This {p.execution.chain} route completes by calling a
+                contract — a plain wallet send can&apos;t carry the routing details, and funds sent that way would be stranded.
+              </p>
+              <p className="op-note">
+                Easiest path: run this swap in an interface that builds the call for you, such as{" "}
+                <a href={p.execution.helperUrl ?? "https://app.thorswap.finance/"} target="_blank" rel="noopener noreferrer">THORSwap</a>{" "}
+                — or <a href="/">start again</a> and pick another route, which uses a plain deposit address.
+              </p>
+              <p className="op-lbl">Advanced — call the router with these exact values</p>
+              <div className="op-kv">
+                {(
+                  [
+                    ["Contract (router)", p.execution.router],
+                    ["Function", p.execution.functionName],
+                    ["vault", p.execution.vault],
+                    ["asset", p.execution.tokenAddress],
+                    ["amount", p.execution.amountBaseUnits],
+                    ["memo", p.execution.memo],
+                    ["expiry", String(p.execution.expiry)],
+                    ["payable value", p.execution.nativeValue ?? "0"],
+                  ] as [string, string][]
+                ).map(([k, v]) => (
+                  <div key={k}>
+                    <span className="k">{k}</span>
+                    <code>{v}</code>
+                    <CopyBtn text={v} />
+                  </div>
+                ))}
+              </div>
+              <p className="op-note">
+                {p.execution.nativeValue && p.execution.nativeValue !== "0"
+                  ? "Native coin: send the amount as the transaction's value."
+                  : "Token: approve the router for this amount first, then call the function with value 0."}{" "}
+                Amounts are in base units. Check every field before signing.
+              </p>
+            </div>
+            {secsLeft != null && secsLeft > 0 && (
+              <p className="op-note">Valid for <strong className="m">{fmtLeft(secsLeft)}</strong></p>
+            )}
+            {expired && (
+              <p className="op-note"><a className="btn o" href="/">Start a new swap</a></p>
+            )}
+            {txBox}
+          </div>
+        )}
+
+        {!loading && stage === 0 && !oldThor && !p.execution && p.deposit && (
+          <div className={"bx" + (expired ? " dim" : "")}>
+            <div className="op-pay">
               <div className="op-lbl">{p.memoless ? "Send exactly" : "Send"}</div>
               <div className="op-amt m">
-                {split ? (
-                  <>
-                    {split[0]}
-                    <b>{split[1]}</b>
-                  </>
-                ) : (
-                  p.amount
-                )}
-                <span className="u">{p.fromSymbol}</span>
+                <span>
+                  {split ? (
+                    <>
+                      {split[0]}
+                      <b>{split[1]}</b>
+                    </>
+                  ) : (
+                    p.amount
+                  )}
+                  <i>{p.fromSymbol}</i>
+                </span>
                 <CopyBtn text={copyAmount} />
               </div>
               {split && <div className="op-hint">{"↑"} these digits identify your swap — don&apos;t round them</div>}
 
-              <div className="op-lbl" style={{ marginTop: 14 }}>
-                To this {p.fromChain || p.fromSymbol} address
-              </div>
-              <div className="op-adr m">
-                <Address value={p.deposit} /> <CopyBtn text={p.deposit} />
+              <div className="op-lbl">To this {p.fromChain || p.fromSymbol} address</div>
+              <div className="op-box m">
+                <span><Address value={p.deposit} /></span>
+                <CopyBtn text={p.deposit} />
               </div>
 
               {needsMemo && (
                 <>
-                  <div className="op-lbl" style={{ marginTop: 14, color: "var(--gd)" }}>With this memo / tag — required</div>
-                  <div className="op-memo m">
-                    {p.memo} <CopyBtn text={p.memo as string} />
+                  <div className="op-lbl w">With this memo / tag — required</div>
+                  <div className="op-box w m">
+                    <span className="all">{p.memo}</span>
+                    <CopyBtn text={p.memo as string} />
                   </div>
                 </>
               )}
@@ -547,152 +551,121 @@ export default function OrderView(p: Props) {
                 ) : null}
                 {p.fromNetwork && <span className="op-tg w">{p.fromNetwork} network only</span>}
               </div>
-            </div>
 
-            {showQr && (
-              <div>
-                <div className="op-qr">
-                  <QRCodeSVG value={qrValue} size={130} level="M" bgColor="#ffffff" fgColor="#0b1020" />
-                </div>
-                <div className="op-qrcap">{scheme ? "Address + amount" : "Address only"}</div>
-                {secsLeft != null && (
-                  <div className="op-exp">
-                    {secsLeft > 0 ? (
-                      <>Send within <b className="m">{fmtLeft(secsLeft)}</b></>
-                    ) : (
-                      <b>Expired</b>
-                    )}
-                    <div className="op-eb"><i style={{ width: leftPct + "%" }} /></div>
+              {showQr ? (
+                <div className="op-qrs">
+                  <div>
+                    <div className="op-qr">
+                      <QRCodeSVG value={qrValue} size={134} level="M" bgColor="#ffffff" fgColor="#0b1020" />
+                    </div>
+                    <div className="op-qrcap">{scheme ? "Address + amount" : "Address only"}</div>
                   </div>
-                )}
-              </div>
+                  {countdown}
+                </div>
+              ) : (
+                !expired && countdown
+              )}
+            </div>
+
+            {needsMemo && p.provider === "thorchain" && (
+              <p className="op-note w">
+                THORChain refunds deposits sent without the exact memo.
+                {p.fromId === "XRP"
+                  ? " On the XRP Ledger it goes in the payment's Memo field — a destination tag is not the same thing."
+                  : ["BTC", "LTC", "DOGE"].includes(p.fromId)
+                  ? " It goes in an OP_RETURN output, which your wallet may call a memo or message field."
+                  : " Use your wallet's memo field."}
+              </p>
             )}
+            {!p.detailsSaved && (
+              <p className="op-note w">
+                This is an older order. If you were shown a memo or tag when you created it and no longer have it,
+                start a new swap instead of paying this one.
+              </p>
+            )}
+            {p.notes && <p className="op-note">{renderNote(p.notes)}</p>}
+            {expired && (
+              <p className="op-note"><a className="btn o" href="/">Start a new swap</a></p>
+            )}
+            {txBox}
           </div>
+        )}
 
-          {!showQr && secsLeft != null && secsLeft > 0 && (
-            <p className="op-note">Send within <strong className="m">{fmtLeft(secsLeft)}</strong></p>
-          )}
-          {needsMemo && p.provider === "thorchain" && (
-            <p className="op-note w">
-              THORChain refunds deposits sent without the exact memo.
-              {p.fromId === "XRP"
-                ? " On the XRP Ledger it goes in the payment's Memo field — a destination tag is not the same thing."
-                : ["BTC", "LTC", "DOGE"].includes(p.fromId)
-                ? " It goes in an OP_RETURN output, which your wallet may call a memo or message field."
-                : " Use your wallet's memo field."}
-            </p>
-          )}
-          {!p.detailsSaved && (
-            <p className="op-note w">
-              This is an older order. If you were shown a memo or tag when you created it and no longer have it,
-              start a new swap instead of paying this one.
-            </p>
-          )}
-          {p.notes && <p className="op-note">{renderNote(p.notes)}</p>}
-          {expired && (
-            <p className="op-note"><a className="op-btn ghost" href="/">Start a new swap</a></p>
-          )}
-          {txBox}
-        </div>
-      )}
-
-      {/* ---- confirming / swapping ---- */}
-      {!loading && (stage === 1 || stage === 2) && (
-        <div className="op-pn">
-          <div className="op-wait">
-            <span className="op-sp" />
-            <span>
-              {stage === 1
-                ? `Waiting for ${p.fromChain || p.fromSymbol} network confirmations — ${CONFIRM_TIME[p.fromChain] ?? "this depends on the network"}.`
-                : `${route} is executing the swap and sending your ${p.toSymbol} — usually a few minutes.`}
-            </span>
-          </div>
-          {txBox}
-        </div>
-      )}
-
-      {loading && (
-        <div className="op-pn">
-          <div className="op-wait"><span className="op-sp" /><span>Fetching the latest status from {route}…</span></div>
-        </div>
-      )}
-
-      {/* ---- finished ---- */}
-      {finished && (
-        <div className={"op-pn " + (ok ? "ok" : state === "refunded" ? "warn" : "bad")}>
-          <div className="op-ok">
-            <div className={"op-tick" + (ok ? "" : state === "refunded" ? " warn" : " bad")}>
-              {ok ? "✓" : state === "refunded" ? "↩" : "!"}
+        {/* ---- confirming / swapping ---- */}
+        {!loading && (stage === 1 || stage === 2) && (
+          <div className="bx">
+            <div className="op-wait">
+              <span className="op-sp" />
+              <span>
+                {stage === 1
+                  ? `Waiting for ${p.fromChain || p.fromSymbol} network confirmations — ${CONFIRM_TIME[p.fromChain] ?? "this depends on the network"}.`
+                  : `${route} is executing the swap and sending your ${p.toSymbol} — usually a few minutes.`}
+              </span>
             </div>
-            <div>
-              <div className="t">
-                {ok ? (
-                  <>
-                    <span className="m">{out ? "≈ " + out + " " : ""}{p.toSymbol}</span> sent to your wallet
-                  </>
-                ) : state === "refunded" ? (
-                  <>Your {p.fromSymbol} was sent back</>
-                ) : (
-                  <>No swap took place</>
-                )}
-              </div>
-              <div className="d">
-                {status?.outboundTxHash ? (
-                  <>
-                    {ok ? "Payout" : "Refund"} transaction{" "}
-                    {payout ? (
-                      <a className="x m" href={payout.href} target="_blank" rel="noopener noreferrer">
-                        {short(payout.shown)} {"↗"}
-                      </a>
-                    ) : (
-                      <>
-                        <span className="m">{short(status.outboundTxHash)}</span>{" "}
-                        <CopyBtn text={status.outboundTxHash} />
-                      </>
-                    )}
-                  </>
-                ) : ok ? (
-                  "The amount is the estimate from when you created the order — your wallet shows the exact figure."
-                ) : state === "refunded" ? (
-                  "Check the wallet you paid from, or your refund address."
-                ) : (
-                  "If you did send funds to this order, contact us with the order code above."
-                )}
-              </div>
-            </div>
+            {txBox}
           </div>
-          {!ok && <p className="op-note"><a className="op-btn ghost" href="/">Start a new swap</a></p>}
-        </div>
-      )}
+        )}
+
+        {loading && (
+          <div className="bx">
+            <div className="op-wait"><span className="op-sp" /><span>Fetching the latest status from {route}…</span></div>
+          </div>
+        )}
+
+        {/* ---- finished ---- */}
+        {finished && (
+          <div className={"bx op-ok" + (ok ? "" : state === "refunded" ? " back" : " stop")}>
+            <div className="op-tick">{ok ? "✓" : state === "refunded" ? "↩" : "!"}</div>
+            <div className="t">
+              {ok ? (
+                <>{out ? "≈ " + out + " " : ""}{p.toSymbol} sent to your wallet</>
+              ) : state === "refunded" ? (
+                <>Your {p.fromSymbol} was sent back</>
+              ) : (
+                <>No swap took place</>
+              )}
+            </div>
+            <div className="d">
+              {status?.outboundTxHash ? (
+                <>
+                  {ok ? "Payout" : "Refund"} transaction{" "}
+                  {payout ? (
+                    <a className="m" href={payout.href} target="_blank" rel="noopener noreferrer">
+                      {short(payout.shown)} {"↗"}
+                    </a>
+                  ) : (
+                    <>
+                      <span className="m">{short(status.outboundTxHash)}</span>{" "}
+                      <CopyBtn text={status.outboundTxHash} />
+                    </>
+                  )}
+                </>
+              ) : ok ? (
+                "The amount is the estimate from when you created the order — your wallet shows the exact figure."
+              ) : state === "refunded" ? (
+                "Check the wallet you paid from, or your refund address."
+              ) : (
+                "If you did send funds to this order, contact us with the order code above."
+              )}
+            </div>
+            {!ok && <p className="op-note"><a className="btn o" href="/">Start a new swap</a></p>}
+          </div>
+        )}
+      </div>
 
       {!p.canTrack && (
-        <p className="op-note" style={{ margin: "0 2px 12px" }}>
+        <p className="op-note">
           Live status isn&apos;t available for this order. Check your destination wallet.
         </p>
       )}
 
       {/* ---- details ---- */}
-      <div className="op-gd4">
-        <div>
-          <div className="op-lbl">Route</div>
-          <div className="v">{route}</div>
-        </div>
-        <div>
-          <div className="op-lbl">Rate</div>
-          <div className="v m nb">{rate ? `1 ${p.fromSymbol} ≈ ${rate} ${p.toSymbol}` : "—"}</div>
-        </div>
-        <div>
-          <div className="op-lbl">Destination</div>
-          <div className="v m">
-            {short(p.destination)}
-            <CopyBtn text={p.destination} />
-          </div>
-        </div>
-        <div>
-          <div className="op-lbl">Created</div>
-          <div className="v">{p.created}</div>
-        </div>
-      </div>
+      <dl className="op-gd">
+        <div><dt>Route</dt><dd>{route}</dd></div>
+        <div><dt>Rate</dt><dd>{rate ? `1 ${p.fromSymbol} ≈ ${rate} ${p.toSymbol}` : "—"}</dd></div>
+        <div><dt>Destination</dt><dd><span className="m">{short(p.destination)}</span><CopyBtn text={p.destination} /></dd></div>
+        <div><dt>Created</dt><dd>{p.created}</dd></div>
+      </dl>
 
       <p className="op-ft">
         {"\u{1F512}"} Private link — save it to pay or check back later. It isn&apos;t listed anywhere; only people you

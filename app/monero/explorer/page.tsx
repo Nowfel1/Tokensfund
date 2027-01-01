@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getOverview, num, xmr, kb, ago, Overview } from "@/lib/moneroNode";
-import { ExplorerPage, SearchBox, Down } from "@/components/XmrExplorer";
+import { ExplorerPage, Down } from "@/components/XmrExplorer";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 30;
@@ -39,26 +39,28 @@ export default async function Explorer({ searchParams }: { searchParams: { e?: s
     // shown below
   }
   return (
-    <ExplorerPage>
-      <div className="xe-k">MONERO EXPLORER</div>
-      <h1>Look up any Monero transaction</h1>
-      <p className="xe-p">
-        Check that a payment exists and how many confirmations it has. Works without JavaScript, and on Tor.
-      </p>
-      <SearchBox />
-      {note && <div className={"xe-note" + (note.bad ? " bad" : "")}>{note.text}</div>}
-
-      {!o ? <Down /> : (
+    <ExplorerPage
+      title="Look up any Monero transaction"
+      sub="Check that a payment exists and how many confirmations it has. Works without JavaScript, and on Tor."
+      extra={
         <>
-          <div className="xe-sts">
-            <div className="xe-st"><span>Block height</span><b>{num(o.height)}</b><span>{ago(o.blocks[0].time)}</span></div>
-            <div className="xe-st"><span>Hashrate</span><b>{(o.hashrate / 1e9).toFixed(2)} GH/s</b><span>network estimate</span></div>
-            <div className="xe-st"><span>Waiting</span><b>{num(o.waiting)}</b><span>unconfirmed transactions</span></div>
-            <div className="xe-st"><span>Typical fee</span><b>{o.feeXmr ? xmr(o.feeXmr, 5) + " XMR" : "—"}</b><span>normal priority</span></div>
-          </div>
-          <div className="xe-card">
+          {note && <div className={note.bad ? "bad" : "xe-note"}>{note.text}</div>}
+          {o && (
+            <div className="xe-sts">
+              <div><span>Block height</span><b>{num(o.height)}</b><span>{ago(o.blocks[0].time)}</span></div>
+              <div><span>Hashrate</span><b>{(o.hashrate / 1e9).toFixed(2)} GH/s</b><span>network estimate</span></div>
+              <div><span>Waiting</span><b>{num(o.waiting)}</b><span>unconfirmed transactions</span></div>
+              <div><span>Typical fee</span><b>{o.feeXmr ? xmr(o.feeXmr, 5) + " XMR" : "—"}</b><span>normal priority</span></div>
+            </div>
+          )}
+        </>
+      }
+    >
+      <div className="xe-two">
+        {!o ? <Down /> : (
+          <div className="bx">
             <h2>Latest blocks</h2>
-            <table className="xe-tb">
+            <table className="tb">
               <thead><tr><th>Height</th><th>Age</th><th>Transactions</th><th className="h">Size</th><th className="h">Reward (XMR)</th></tr></thead>
               <tbody>
                 {o.blocks.map((b) => (
@@ -70,22 +72,22 @@ export default async function Explorer({ searchParams }: { searchParams: { e?: s
               </tbody>
             </table>
           </div>
-        </>
-      )}
+        )}
 
-      <div className="xe-card xe-faq">
-        <h2>Common questions</h2>
-        <h3>Where do I find my transaction ID?</h3>
-        <p>In your wallet, open the payment&apos;s details. It has 64 characters and may be called TXID or transaction hash.</p>
-        <h3>Why can&apos;t I see the amount or the addresses?</h3>
-        <p>Monero hides them for everyone. An explorer can only show that a transaction exists, when it was confirmed, and its fee and size.</p>
-        <h3>How many confirmations do I need?</h3>
-        <p>Received XMR can be spent after 10 confirmations, about 20 minutes. A new block comes roughly every 2 minutes.</p>
-        <h3>How do I prove I paid someone?</h3>
-        <p>
-          Give them the transaction ID, their address and the transaction key from your wallet. They can check it in their own
-          wallet. Don&apos;t paste keys into a website.
-        </p>
+        <div className="bx xe-faq">
+          <h2>Common questions</h2>
+          <h3>Where do I find my transaction ID?</h3>
+          <p>In your wallet, open the payment&apos;s details. It has 64 characters and may be called TXID or transaction hash.</p>
+          <h3>Why can&apos;t I see the amount or the addresses?</h3>
+          <p>Monero hides them for everyone. An explorer can only show that a transaction exists, when it was confirmed, and its fee and size.</p>
+          <h3>How many confirmations do I need?</h3>
+          <p>Received XMR can be spent after 10 confirmations, about 20 minutes. A new block comes roughly every 2 minutes.</p>
+          <h3>How do I prove I paid someone?</h3>
+          <p>
+            Give them the transaction ID, their address and the transaction key from your wallet. They can check it in their own
+            wallet. Don&apos;t paste keys into a website.
+          </p>
+        </div>
       </div>
     </ExplorerPage>
   );

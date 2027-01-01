@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { getTx, getBlock, num, xmr, utc, ago, Tx, Block } from "@/lib/moneroNode";
-import { ExplorerPage, SearchBox, Row, Down } from "@/components/XmrExplorer";
+import { ExplorerPage, Row, Down } from "@/components/XmrExplorer";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
@@ -28,16 +28,11 @@ export default async function TxPage({ params }: { params: { hash: string } }) {
 
   const need = tx?.coinbase ? UNLOCK_MINED : UNLOCK;
   return (
-    <ExplorerPage>
-      <Link href="/monero/explorer" className="xe-k">← MONERO EXPLORER</Link>
-      <h1>Transaction</h1>
-      <p className="xe-hash">{hash}</p>
-      <SearchBox />
-
+    <ExplorerPage back title="Transaction" hash={hash}>
       {down && <Down />}
 
       {!down && !tx && (
-        <div className="xe-card">
+        <div className="bx">
           <h2>Transaction not found</h2>
           <p className="xe-mut">
             Two Monero nodes don&apos;t know this ID. If it was sent in the last few minutes, wait and reload this page.
@@ -48,8 +43,8 @@ export default async function TxPage({ params }: { params: { hash: string } }) {
       )}
 
       {tx && (
-        <>
-          <div className="xe-card">
+        <div className="g2 top">
+          <div className="bx">
             {tx.doubleSpend ? (
               <div className="xe-bad">Warning: conflicting transaction seen. Don&apos;t accept this payment until it confirms.</div>
             ) : tx.pending ? (
@@ -79,7 +74,7 @@ export default async function TxPage({ params }: { params: { hash: string } }) {
             {tx.ringSize !== null && <Row k="Ring size">{tx.ringSize}</Row>}
           </div>
           {!tx.coinbase && (
-            <div className="xe-card xe-hid">
+            <div className="bx xe-hid">
               <h2>What nobody can see here</h2>
               <Row k="Sender">Hidden by Monero</Row>
               <Row k="Receiver">Hidden by Monero</Row>
@@ -90,7 +85,7 @@ export default async function TxPage({ params }: { params: { hash: string } }) {
               </p>
             </div>
           )}
-        </>
+        </div>
       )}
     </ExplorerPage>
   );

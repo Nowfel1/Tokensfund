@@ -1,5 +1,5 @@
 import Header from "@/components/Header";
-import { notFound } from "next/navigation";
+import OrderNotFound from "./not-found";
 import { getOrderByCode } from "@/lib/db";
 import { ASSETS, getAsset } from "@/lib/assets";
 import OrderView from "@/components/OrderView";
@@ -29,7 +29,8 @@ function parseExecution(raw: string | null): EvmContractExecution | null {
 
 export default async function OrderPage({ params }: { params: { code: string } }) {
   const order = await getOrderByCode(params.code);
-  if (!order) notFound();
+  // Shown directly: Next.js's own "not found" page is blank without JavaScript.
+  if (!order) return <OrderNotFound />;
 
   const from = getAsset(order.from_asset);
   const to = getAsset(order.to_asset);

@@ -54,94 +54,43 @@ const protocols = [
   },
 ];
 
-const brandStyle = { textDecoration: "none", color: "inherit" };
-
-const gridStyle = {
-  display: "grid",
-  gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
-  gap: "16px",
-  margin: "1.5rem 0 2rem",
-};
-
-const cardStyle = {
-  display: "block",
-  textDecoration: "none",
-  color: "inherit",
-  border: "1px solid rgba(255,255,255,0.08)",
-  borderRadius: "14px",
-  padding: "22px",
-  background: "rgba(255,255,255,0.02)",
-};
-
-const markStyle = (bg: string) => ({
-  display: "flex",
-  alignItems: "center",
-  justifyContent: "center",
-  width: "46px",
-  height: "46px",
-  borderRadius: "50%",
-  background: bg,
-  color: "#04121f",
-  fontWeight: 800,
-  fontSize: "0.95rem",
-  letterSpacing: "0.5px",
-  marginBottom: "14px",
-});
-
-const ctaStyle = {
-  display: "inline-block",
-  textDecoration: "none",
-  background: "var(--gold)",
-  color: "#000",
-  fontWeight: "700",
-  padding: "12px 28px",
-  borderRadius: "8px",
-  fontSize: "1rem",
-};
-
 export default function Partners() {
   return (
     <main className="wrap">
       <Header />
 
-      <article className="blog-post">
-        <h1>Powered By</h1>
-        <p>
-          TokensFund is an aggregator, not an exchange. It doesn&apos;t hold your funds or run its
-          own order book — every swap is executed by established, non-custodial protocols, and
-          TokensFund&apos;s job is simply to compare them live and route you to the best rate.
-          These are the protocols that power your swaps:
-        </p>
-
-        <div style={gridStyle}>
-          {protocols.map((p) => (
-            <a
-              key={p.name}
-              href={p.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              style={cardStyle}
-            >
-              <span style={markStyle(p.bg)}>{p.mark}</span>
-              <h2 style={{ margin: "0 0 8px" }}>{p.name}</h2>
-              <p style={{ margin: 0, opacity: 0.85 }}>{p.blurb}</p>
-            </a>
-          ))}
+      <section className="hx in one">
+        <div className="hx-text">
+          <h1>Powered By</h1>
+          <p className="hx-sub">
+            TokensFund is an aggregator, not an exchange. It doesn&apos;t hold your funds or run its
+            own order book — every swap is executed by established, non-custodial protocols, and
+            TokensFund&apos;s job is simply to compare them live and route you to the best rate.
+            These are the protocols that power your swaps:
+          </p>
         </div>
+      </section>
 
-        <p>
-          Because these protocols are non-custodial, your funds move directly between your own
-          wallet and the protocol&apos;s one-time deposit address. TokensFund never takes custody
-          at any point — it routes, it doesn&apos;t hold.
-        </p>
-
-        <div className="blog-cta">
-          <p>See the rates for yourself</p>
-          <a href="/" style={ctaStyle}>
-            Compare a Swap
+      <div className="g2 pw">
+        {protocols.map((p) => (
+          <a key={p.name} href={p.url} target="_blank" rel="noopener noreferrer" className="bx">
+            <span className="coin-ic" style={{ width: 46, height: 46, color: "#04121f", background: p.bg }}>{p.mark}</span>
+            <h2>{p.name}</h2>
+            <p>{p.blurb}</p>
           </a>
-        </div>
-      </article>
+        ))}
+      </div>
+
+      <p>
+        Because these protocols are non-custodial, your funds move directly between your own
+        wallet and the protocol&apos;s one-time deposit address. TokensFund never takes custody
+        at any point — it routes, it doesn&apos;t hold.
+      </p>
+
+      <section className="blog-cta">
+        <p>See the rates for yourself</p>
+        <a href="/" className="btn">Compare a Swap</a>
+      </section>
     </main>
   );
 }

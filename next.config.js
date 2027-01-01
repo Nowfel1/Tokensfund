@@ -6,8 +6,13 @@ const nextConfig = {
   poweredByHeader: false,
   // 2. Trailing Slash Configuration (Ensures strict URL consistency to prevent duplicate content issues)
   trailingSlash: false,
+  // Vercel sends a small copy of each blog picture (see app/blog/page.tsx)
+  // instead of the full file.
   images: {
-    unoptimized: true, // Keep this true if hosting on platforms like GitHub Pages
+    formats: ["image/webp"],
+    deviceSizes: [640, 1200],
+    imageSizes: [384],
+    minimumCacheTTL: 60 * 60 * 24 * 30, // 30 days
   },
   // /track was replaced by the order status page. Send old bookmarks and
   // search results there instead of a 404.

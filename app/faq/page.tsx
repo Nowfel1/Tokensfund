@@ -145,19 +145,6 @@ const faqSchema = {
   })),
 };
 
-const brandStyle = { textDecoration: "none", color: "inherit" };
-
-const ctaStyle = {
-  display: "inline-block",
-  textDecoration: "none",
-  background: "var(--gold)",
-  color: "#000",
-  fontWeight: "700",
-  padding: "12px 28px",
-  borderRadius: "8px",
-  fontSize: "1rem",
-};
-
 export default function FAQ() {
   return (
     <main className="wrap">
@@ -168,33 +155,36 @@ export default function FAQ() {
 
       <Header />
 
-      <article className="blog-post">
-        <h1>Frequently Asked Questions</h1>
-        <p>
-          Everything you need to know about swapping with TokensFund — no account required.
-        </p>
+      <section className="hx in one">
+        <div className="hx-text">
+          <h1>Frequently Asked Questions</h1>
+          <p className="hx-sub">
+            Everything you need to know about swapping with TokensFund — no account required.
+          </p>
+        </div>
+      </section>
 
-        {sections.map((section) => (
-          <section key={section}>
-            <h2>{section}</h2>
+      {/* <details> opens and closes without JavaScript. */}
+      {sections.map((section) => (
+        <section key={section} className="fq">
+          <h2>{section}</h2>
+          <div>
             {faqs
               .filter((f) => f.section === section)
               .map((f) => (
-                <div key={f.q} className="faq-item">
-                  <h3>{f.q}</h3>
+                <details key={f.q} className="bx" open={f === faqs[0]}>
+                  <summary><h3>{f.q}</h3></summary>
                   <p>{f.a}</p>
-                </div>
+                </details>
               ))}
-          </section>
-        ))}
+          </div>
+        </section>
+      ))}
 
-        <div className="blog-cta">
-          <p>Ready to swap, no account needed?</p>
-          <a href="/" style={ctaStyle}>
-            Swap Now at TokensFund
-          </a>
-        </div>
-      </article>
+      <section className="blog-cta">
+        <p>Ready to swap, no account needed?</p>
+        <a href="/" className="btn">Swap Now at TokensFund</a>
+      </section>
     </main>
   );
 }
