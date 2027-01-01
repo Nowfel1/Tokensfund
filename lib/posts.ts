@@ -314,9 +314,9 @@ export const POSTS: PostMeta[] = [
   },
   {
     slug: "how-to-swap-crypto-anonymously-2026",
-    title: "How to Swap Crypto Anonymously in 2026",
+    title: "How to Swap Crypto Anonymously: an Honest Guide (2027)",
     date: "June 22, 2026",
-    description: "What anonymity really means on-chain, why non-custodial swaps protect your privacy, and how to swap with no account and no KYC.",
+    description: "How to swap crypto without an account or ID, what a swap still reveals about you, when a service can ask for KYC anyway, and how to reduce both risks.",
     tag: "Privacy",
   },
   {
@@ -342,23 +342,23 @@ export const POSTS: PostMeta[] = [
   },
   {
     slug: "buy-xrp-ltc-hype-tao-without-kyc-2026",
-    title: "How to Buy XRP LTC HYPE TAO Without KYC in 2026",
+    title: "How to Buy XRP and Litecoin Without KYC (2027 Guide)",
     date: "June 17, 2026",
-    description: "Swap XRP, Litecoin, Hyperliquid and Bittensor without KYC. No account required - best rates across NEAR Intents, THORChain, Chainflip and Changee.",
+    description: "How to get XRP or Litecoin without an exchange account: which wallet and address you need, the XRP destination tag and reserve, and the mistakes that lose money.",
     tag: "Guide",
   },
-  {
+    {
     slug: "btc-to-eth-without-kyc-2026",
-    title: "How to Swap BTC to ETH Without KYC in 2026",
+    title: "How to Swap BTC to ETH Without KYC, Wallet to Wallet (2027)",
     date: "June 14, 2026",
-    description: "Compare THORChain, Chainflip, NEAR Intents and Changee in one click. Swap Bitcoin to Ethereum at the best rate - no account, no KYC.",
+    description: "Swap Bitcoin to Ethereum from your own wallet, with no account and no bridge. Live BTC to ETH price, the steps, the real costs, and when a service can still ask for ID.",
     tag: "Guide",
   },
   {
     slug: "cross-chain-swap-without-kyc-2026",
-    title: "Cross Chain Swap Without KYC in 2026",
+    title: "Cross-Chain Swap Without KYC: How It Works (2027)",
     date: "June 13, 2026",
-    description: "Learn how to swap between any chains (BTC, ETH, SOL, etc.) without KYC using THORChain, Chainflip, and NEAR Intents.",
+    description: "How to swap coins between blockchains without an exchange account: protocols, instant exchangers and bridges compared, with costs, timing and risks.",
     tag: "Guide",
   },
   {
