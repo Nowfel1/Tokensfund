@@ -7,7 +7,7 @@ import RateTicker from "@/components/RateTicker";
 import RouteCosts from "@/components/RouteCosts";
 import { computeRouteCostsWithin } from "@/lib/routeCosts";
 import { FEE_PROMO_ACTIVE, FEE_PROMO_LINE, FEE_STEP } from "@/lib/fees";
-import { PROVIDERS_AND, PROVIDER_INFO, LIVE_PROVIDERS_ORDERED } from "@/lib/providerNames";
+import { PROVIDER_INFO, LIVE_PROVIDERS_ORDERED } from "@/lib/providerNames";
 import { ASSETS, LIVE_PROVIDERS } from "@/lib/assets";
 
 export const metadata = {
@@ -59,8 +59,9 @@ export default async function Home() {
             <span className="accent">Best rate.</span>
           </h1>
           <p className="sub">
-            TokensFund compares {PROVIDERS_AND} live, then routes your
-            swap to the best price. No account. No KYC. TokensFund never holds your funds.
+            Swap Bitcoin, Monero, Ethereum and more from your own wallet. Compare live quotes
+            and pick the one you want. No account, no KYC for standard swaps, and we never hold
+            your funds.
           </p>
           {FEE_PROMO_ACTIVE && <div className="fee-promo">{FEE_PROMO_LINE}</div>}
           <div className="hero-ctas">
