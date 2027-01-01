@@ -2,7 +2,12 @@ import type { Metadata, Viewport } from "next";
 import SiteAnalytics from "@/components/SiteAnalytics";
 import Footer from "@/components/Footer";
 import "./globals.css";
-import { PROVIDERS_AND } from "@/lib/providerNames";
+
+// The homepage's text in Google and on shared links. Other pages set their own.
+// No route names here, so it doesn't need an edit when a route changes.
+const TITLE = "Crypto Swap Without an Account, No KYC | TokensFund";
+const DESC =
+  "Compare live quotes for Bitcoin, Ethereum, Monero, Zcash and more. Coins go straight to your own wallet. No account, no KYC for standard swaps.";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -12,11 +17,10 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://tokensfund.xyz"),
   title: {
-    default: "TokensFund — Best Cross-Chain Crypto Swap Rates",
+    default: TITLE,
     template: "%s | TokensFund",
   },
-  description:
-    `Swap Bitcoin, Ethereum, Monero, USDC, USDT, SOL and more at the best rates. TokensFund compares ${PROVIDERS_AND} in one click. No account. No KYC. Non-custodial.`,
+  description: DESC,
   keywords: [
     "crypto swap",
     "cross-chain swap",
@@ -24,7 +28,6 @@ export const metadata: Metadata = {
     "monero swap",
     "XMR BTC swap",
     "best crypto exchange rates",
-    "THORChain swap",
     "non-custodial exchange",
     "no KYC crypto swap",
     "decentralized exchange",
@@ -52,15 +55,14 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "https://tokensfund.xyz",
     siteName: "TokensFund",
-    title: "TokensFund — Best Cross-Chain Crypto Swap Rates",
-    description:
-      `Compare ${PROVIDERS_AND} in one click. Swap BTC, ETH, XMR, USDC and more at the best price. No account. No KYC.`,
+    title: TITLE,
+    description: DESC,
     images: [
       {
         url: "/og-image-v3.png",
         width: 1200,
         height: 630,
-        alt: "TokensFund — Best Cross-Chain Crypto Swap Rates",
+        alt: "TokensFund",
       },
     ],
   },
@@ -68,9 +70,8 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     site: "@Tokensfund",
     creator: "@Tokensfund",
-    title: "TokensFund — Best Cross-Chain Crypto Swap Rates",
-    description:
-      `Compare ${PROVIDERS_AND} in one click. Swap BTC, ETH, XMR, USDC and more at the best price. No account. No KYC.`,
+    title: TITLE,
+    description: DESC,
     images: ["/og-image-v3.png"],
   },
   verification: {
