@@ -3,33 +3,21 @@ import Script from "next/script";
 import Header from "@/components/Header";
 import { POSTS } from "@/lib/posts";
 import SwapTerminal from "@/components/SwapTerminal";
-import RateTicker from "@/components/RateTicker";
+import HomePairs from "@/components/HomePairs";
 import RouteCosts from "@/components/RouteCosts";
 import { computeRouteCostsWithin } from "@/lib/routeCosts";
-import { FEE_PROMO_ACTIVE, FEE_PROMO_LINE, FEE_STEP } from "@/lib/fees";
-import { PROVIDER_INFO, LIVE_PROVIDERS_ORDERED } from "@/lib/providerNames";
-import { ASSETS, LIVE_PROVIDERS } from "@/lib/assets";
+import { FEE_PROMO_LINE } from "@/lib/fees";
+import { ASSETS } from "@/lib/assets";
 
 export const metadata = {
   alternates: { canonical: "/" },
 };
 
-// "Powered by" strip: follows LIVE_PROVIDERS in lib/assets.ts.
-const PROTOCOLS = LIVE_PROVIDERS_ORDERED.map((id) => PROVIDER_INFO[id]);
-
 // Auto-derived from lib/posts.ts — the homepage always links the two newest
 // posts. This matters beyond looks: the homepage is the most-crawled page, so
-// a link here is how new posts get discovered and indexed fastest. Chip titles
-// are truncated to keep the strip compact.
-function chipTitle(title: string, max = 48): string {
-  if (title.length <= max) return title;
-  const cut = title.slice(0, max);
-  return cut.slice(0, cut.lastIndexOf(" ")) + "\u2026";
-}
-
+// a link here is how new posts get discovered and indexed fastest.
 const LATEST_POSTS = POSTS.slice(0, 2).map((p) => ({
-  tag: p.tag,
-  title: chipTitle(p.title),
+  title: p.title,
   href: "/blog/" + p.slug,
 }));
 
@@ -42,88 +30,61 @@ export default async function Home() {
   const rc = await computeRouteCostsWithin(8000);
   const initialCosts = rc && Object.keys(rc.costs).length ? { costs: rc.costs, updatedAt: rc.updatedAt } : null;
   return (
-    <main className="wrap">
-      <Header showRoutes />
+    <main className="wrap hp">
+      <Header />
 
-      <RateTicker />
-
-      <section className="hero-2col">
-        <div className="hero-2col-text">
-          <span className="hero-badge">
-            <span className="dot" />
-            <span className="txt">NON-CUSTODIAL AGGREGATOR</span>
-          </span>
-          <h1>
-            One swap.<br />
-            Every protocol.<br />
-            <span className="accent">Best rate.</span>
-          </h1>
-          <p className="sub">
-            Swap Bitcoin, Monero, Ethereum and more from your own wallet. Compare live quotes
-            and pick the one you want. No account, no KYC for standard swaps, and we never hold
-            your funds.
-          </p>
-          {FEE_PROMO_ACTIVE && <div className="fee-promo">{FEE_PROMO_LINE}</div>}
-          <div className="hero-ctas">
-            <a href="#swap" className="btn-gold">Start swapping</a>
-            <a href="#how" className="btn-ghost">How it works</a>
-          </div>
-          <div className="hero-2col-stats">
-            <div className="h2c-stat"><span className="num">{LIVE_PROVIDERS.length}</span><span className="lbl">routes</span></div>
-            <div className="h2c-div" />
-            <div className="h2c-stat"><span className="num">{ASSETS.length}</span><span className="lbl">assets</span></div>
-            <div className="h2c-div" />
-            <div className="h2c-stat"><span className="num ok">0</span><span className="lbl">accounts</span></div>
-          </div>
-        </div>
-
-        <div className="hero-2col-card" id="swap">
-          <SwapTerminal />
-        </div>
+      <section className="hp-head">
+        <h1>Swap crypto without an account</h1>
+        <p>
+          Bitcoin, Monero, Ethereum and more, from your own wallet to your own wallet. Compare live
+          quotes and pick the one you want. No KYC for standard swaps, and we never hold your funds.
+        </p>
       </section>
 
-      <div className="powered-strip" aria-label="Routing protocols">
-        <span className="powered-strip-label">POWERED BY</span>
-        {PROTOCOLS.map((p) => (
-          <span key={p.mark} className="powered-strip-item">
-            <span className="powered-strip-mark">{p.mark}</span>
-            {p.name}
-          </span>
-        ))}
+      <div className="hp-swap" id="swap">
+        <SwapTerminal />
+        <p className="hp-facts">
+          {FEE_PROMO_LINE}. On Tor Browser&apos;s Safest setting, use the{" "}
+          <a href="/lite">version without JavaScript</a>.
+        </p>
       </div>
 
       <RouteCosts initial={initialCosts} />
 
-      <section className="hiw2" id="how">
-        <p className="hiw2-label">HOW IT WORKS</p>
-        <h2 className="hiw2-title">Three steps. Zero accounts.</h2>
-        <div className="hiw2-grid">
-          <div className="hiw2-card">
-            <span className="hiw2-step">STEP 01</span>
-            <h3>Pick your pair</h3>
-            <p>Choose what you send and what you receive — {ASSETS.length} assets across major chains, privacy coins included.</p>
-          </div>
-          <div className="hiw2-card">
-            <span className="hiw2-step">STEP 02</span>
-            <h3>Compare routes</h3>
-            <p>{FEE_STEP}</p>
-          </div>
-          <div className="hiw2-card">
-            <span className="hiw2-step">STEP 03</span>
-            <h3>Receive in your wallet</h3>
-            <p>Send one deposit; funds arrive at your own address automatically. If a swap can&apos;t fill, it refunds to you.</p>
-          </div>
-        </div>
+      <section className="hp-sec">
+        <h2>Popular swaps</h2>
+        <HomePairs />
+        <p className="hp-note">Market rates by CoinGecko. Your quote already includes every fee, so it will be a little lower.</p>
       </section>
 
-      <div className="blog-chips">
-        {LATEST_POSTS.map((p) => (
-          <Link key={p.href} href={p.href} className="blog-chip">
-            <span className="blog-chip-tag">{p.tag}</span> {p.title}
-          </Link>
-        ))}
-        <Link href="/blog" className="blog-chip more">All posts →</Link>
-      </div>
+      <section className="hp-sec" id="how">
+        <h2>How a swap works</h2>
+        <ol className="hp-steps">
+          <li><h3>Enter the amount and your address</h3><p>Choose from {ASSETS.length} coins. Add a refund address too, in case the swap can&apos;t be completed.</p></li>
+          <li><h3>Compare the quotes</h3><p>Look at the amount you will receive. Our fee is already in that number.</p></li>
+          <li><h3>Send one deposit</h3><p>Use your own wallet. The new coin goes straight to your address, and you can follow it on your order page.</p></li>
+        </ol>
+      </section>
+
+      <section className="hp-sec hp-two">
+        <div>
+          <h2>Free Monero tools</h2>
+          <ul className="hp-links">
+            <li><a href="/monero/markets">Which exchanges still list Monero</a></li>
+            <li><a href="/monero/explorer">Check a Monero payment</a></li>
+            <li><a href="/monero">Wallets and places to spend XMR</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>From the blog</h2>
+          <ul className="hp-links">
+            {LATEST_POSTS.map((p) => (
+              <li key={p.href}><Link href={p.href}>{p.title}</Link></li>
+            ))}
+            <li><Link href="/blog">All posts</Link></li>
+          </ul>
+        </div>
+      </section>
 
       {/* Monerica's official badge, exactly as their listing provides it. */}
       <div className="reviews-strip">
