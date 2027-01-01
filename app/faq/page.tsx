@@ -23,7 +23,7 @@ export const metadata = {
       "How non-custodial swaps work, which routes and coins are supported, fees, safety, and privacy — answered.",
     images: [
       {
-        url: "https://tokensfund.xyz/og-image-v3.png",
+        url: "https://tokensfund.xyz/og-image-v4.jpg",
         width: 1200,
         height: 630,
         alt: "TokensFund — Frequently Asked Questions",
@@ -35,7 +35,7 @@ export const metadata = {
     title: "TokensFund FAQ — No-KYC Crypto Swaps",
     description:
       "How non-custodial swaps work, which routes and coins are supported, fees, safety, and privacy — answered.",
-    images: ["https://tokensfund.xyz/og-image-v3.png"],
+    images: ["https://tokensfund.xyz/og-image-v4.jpg"],
   },
 };
 

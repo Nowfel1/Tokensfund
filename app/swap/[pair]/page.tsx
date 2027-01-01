@@ -36,7 +36,7 @@ export function generateMetadata({ params }: { params: { pair: string } }) {
       // with no picture.
       images: [
         {
-          url: "/og-image-v3.png",
+          url: "/og-image-v4.jpg",
           width: 1200,
           height: 630,
           alt: pair.title,
@@ -47,7 +47,7 @@ export function generateMetadata({ params }: { params: { pair: string } }) {
       card: "summary_large_image",
       title: pair.title,
       description: pair.description,
-      images: ["/og-image-v3.png"],
+      images: ["/og-image-v4.jpg"],
     },
   };
 }

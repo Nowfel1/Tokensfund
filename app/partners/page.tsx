@@ -16,9 +16,9 @@ export const metadata = {
     type: "website",
     url: "/partners",
     ...OG,
-    images: [{ url: "https://tokensfund.xyz/og-image-v3.png", width: 1200, height: 630, alt: "TokensFund — Powered By" }],
+    images: [{ url: "https://tokensfund.xyz/og-image-v4.jpg", width: 1200, height: 630, alt: "TokensFund — Powered By" }],
   },
-  twitter: { card: "summary_large_image", ...OG, images: ["https://tokensfund.xyz/og-image-v3.png"] },
+  twitter: { card: "summary_large_image", ...OG, images: ["https://tokensfund.xyz/og-image-v4.jpg"] },
 };
 
 // Only the routes in LIVE_PROVIDERS (lib/assets.ts) are shown.

@@ -70,7 +70,7 @@ export const metadata: Metadata = {
     description: DESC,
     images: [
       {
-        url: "/og-image-v3.png",
+        url: "/og-image-v4.jpg",
         width: 1200,
         height: 630,
         alt: "TokensFund",
@@ -83,7 +83,7 @@ export const metadata: Metadata = {
     creator: "@Tokensfund",
     title: TITLE,
     description: DESC,
-    images: ["/og-image-v3.png"],
+    images: ["/og-image-v4.jpg"],
   },
   verification: {
     google: "dkCQwdhLf8UawPA0TTEZgCZ3ia8BxBitcvXoTD5cVXo",
