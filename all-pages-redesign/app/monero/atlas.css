@@ -1,0 +1,77 @@
+/* Monero Atlas (/monero), loaded only by app/monero/page.tsx */
+.hx-pairs.atl-get { grid-template-columns: 1fr; gap: 8px; margin-top: 18px; }
+.atl-get a { padding: 11px 14px; background: var(--surface-2); }
+.atl-get a::after { content: "\2192"; margin-left: auto; color: var(--gold); }
+.atl-get b { font-size: 15.5px; }
+
+/* filter tabs: radio buttons, no JavaScript */
+.atl-r { position: absolute; opacity: 0; pointer-events: none; width: 1px; height: 1px; }
+.atl-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 30px 0 0; padding: 6px; background: var(--surface); border: 1px solid var(--border-soft); border-radius: 16px; }
+.atl-tab { flex: 1; min-width: 100px; text-align: center; color: #a9b2d4; font-size: 15px; font-weight: 600; padding: 11px 8px; border-radius: 11px; cursor: pointer; user-select: none; transition: background 0.15s, color 0.15s; }
+.atl-tab:hover { color: #ffb380; }
+.atl-tab b { font-weight: 600; font-size: 12px; background: var(--surface-3); color: var(--muted); border-radius: 999px; padding: 2px 8px; margin-left: 5px; }
+#f-all:checked ~ .atl-tabs label[for="f-all"],
+#f-wallets:checked ~ .atl-tabs label[for="f-wallets"],
+#f-get:checked ~ .atl-tabs label[for="f-get"],
+#f-spend:checked ~ .atl-tabs label[for="f-spend"],
+#f-run:checked ~ .atl-tabs label[for="f-run"],
+#f-learn:checked ~ .atl-tabs label[for="f-learn"] { background: #ff7a1a; color: #1a0a00; }
+#f-all:checked ~ .atl-tabs label[for="f-all"] b,
+#f-wallets:checked ~ .atl-tabs label[for="f-wallets"] b,
+#f-get:checked ~ .atl-tabs label[for="f-get"] b,
+#f-spend:checked ~ .atl-tabs label[for="f-spend"] b,
+#f-run:checked ~ .atl-tabs label[for="f-run"] b,
+#f-learn:checked ~ .atl-tabs label[for="f-learn"] b { background: rgba(0, 0, 0, 0.18); color: #1a0a00; }
+#f-all:focus-visible ~ .atl-tabs label[for="f-all"],
+#f-wallets:focus-visible ~ .atl-tabs label[for="f-wallets"],
+#f-get:focus-visible ~ .atl-tabs label[for="f-get"],
+#f-spend:focus-visible ~ .atl-tabs label[for="f-spend"],
+#f-run:focus-visible ~ .atl-tabs label[for="f-run"],
+#f-learn:focus-visible ~ .atl-tabs label[for="f-learn"] { outline: 2px solid var(--gold); outline-offset: 2px; }
+#f-wallets:checked ~ .atl-secs .atl-sec:not(#wallets),
+#f-get:checked ~ .atl-secs .atl-sec:not(#get),
+#f-spend:checked ~ .atl-secs .atl-sec:not(#spend),
+#f-run:checked ~ .atl-secs .atl-sec:not(#run),
+#f-learn:checked ~ .atl-secs .atl-sec:not(#learn) { display: none; }
+
+.atl-sec { scroll-margin-top: 20px; margin-top: 40px; }
+.atl-sh { display: flex; align-items: baseline; gap: 4px 14px; flex-wrap: wrap; margin-bottom: 14px; }
+.atl-ct { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; margin: 0; }
+.atl-cs { color: var(--muted); font-size: 15px; }
+.atl-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+.atl-card { position: relative; display: flex; flex-direction: column; padding: 18px 20px; background: var(--surface); border: 1px solid var(--border-soft); border-radius: 16px; transition: border-color 0.15s ease; }
+.atl-card:hover { border-color: #3a4770; }
+.atl-card.tf { border-color: rgba(255, 122, 26, 0.5); }
+.atl-in { display: flex; justify-content: space-between; gap: 10px; font-weight: 700; font-size: 16.5px; letter-spacing: -0.01em; color: var(--text); text-decoration: none; }
+/* the whole card opens the link */
+.atl-in::before { content: ""; position: absolute; inset: 0; border-radius: 16px; }
+.atl-card:hover .atl-in { color: var(--gold); }
+.atl-in span { color: var(--muted); font-weight: 500; }
+.atl-id { margin: 6px 0 14px; color: #a9b2d4; font-size: 14.5px; line-height: 1.55; }
+.atl-tg { display: flex; gap: 6px; flex-wrap: wrap; margin-top: auto; }
+.atl-t { font-size: 12px; font-weight: 500; border-radius: 999px; padding: 2px 9px; border: 1px solid var(--border); color: var(--muted); }
+.atl-t.ok { color: var(--green); border-color: var(--green-ring); }
+.atl-t.warn { margin: 0; line-height: inherit; color: var(--gold); border-color: var(--gold-ring); }
+.atl-t.bad { background: none; color: #ff8a96; border-color: rgba(255, 107, 125, 0.45); }
+.atl-foot { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--border-soft); max-width: none; }
+.atl-foot p { max-width: 100ch; margin: 0; }
+.atl-foot p + p { margin-top: 10px; }
+.atl-foot b { color: var(--text); }
+.atl-foot a { color: var(--gold); text-underline-offset: 3px; }
+/* Two cards per row, then three. A short last row is stretched, so no gap is left. */
+@media (min-width: 561px) and (max-width: 920px) {
+  .atl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .atl-card:nth-child(odd):last-child { grid-column: 1 / -1; }
+}
+@media (min-width: 921px) {
+  .atl-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+  .atl-card { grid-column: span 2; }
+  .atl-card:nth-child(3n + 1):nth-last-child(2), .atl-card:nth-child(3n + 2):last-child { grid-column: span 3; }
+  .atl-card:nth-child(3n + 1):last-child { grid-column: 1 / -1; }
+}
+@media (max-width: 560px) {
+  .atl-tabs { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .atl-tab { min-width: 0; font-size: 14px; padding: 10px 2px; }
+  .atl-tab b { display: none; }
+  .atl-sec { margin-top: 32px; }
+}
