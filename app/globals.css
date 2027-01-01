@@ -848,3 +848,17 @@ button.token-btn { font: inherit; color: inherit; text-align: left; }
 nav.mtabs a[href] { font-size: 14px; font-weight: 600; color: var(--muted); text-decoration: none; border: 1px solid var(--border-soft); border-radius: 9px; padding: 7px 15px; }
 nav.mtabs a[href]:hover { color: var(--text); text-decoration: none; }
 nav.mtabs a[href].on { color: #ff7a1a; border-color: rgba(255, 122, 26, 0.5); background: rgba(255, 122, 26, 0.08); }
+
+/* ---- "No Monero wallet yet?" help (components/XmrWalletHelp.tsx) ---- */
+.xwh { padding: 4px 14px; font-size: 13px; color: var(--muted); }
+.xwh-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.xwh-top a { padding: 5px 11px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; color: var(--text); font-weight: 600; text-decoration: none; }
+.xwh-top a:hover { border-color: var(--gold-ring); text-decoration: none; }
+.xwh summary { cursor: pointer; display: inline-block; padding: 8px 0 4px; list-style: none; font-size: 12.5px; color: var(--gold); }
+.xwh summary::-webkit-details-marker { display: none; }
+.xwh summary::after { content: " +"; }
+.xwh details[open] summary::after { content: " \2212"; }
+.xwh ol { margin: 4px 0 6px; padding-left: 18px; line-height: 1.55; }
+.xwh li + li { margin-top: 5px; }
+.xwh li b { color: var(--text); font-weight: 600; }
+.xwh p { margin: 2px 0 6px; font-size: 12px; }

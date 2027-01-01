@@ -1,5 +1,6 @@
 "use client";
 
+import XmrWalletHelp from "@/components/XmrWalletHelp";
 import { useMemo, useState, useEffect, useRef } from "react";
 import { ASSETS, providersForPair } from "@/lib/assets";
 import { AggregatedQuotes, ProviderId, SwapInstruction, SwapStatus } from "@/lib/types";
@@ -460,6 +461,7 @@ export default function SwapTerminal({
                   )}
                 </div>
               </div>
+              {toId === "XMR" && !destination.trim() && <XmrWalletHelp />}
               <div className={"addr-row" + (refundCheck === "ok" ? " addr-ok" : refundCheck === "warn" ? " addr-warn" : "")}>
                 <label className="addr-row-label" htmlFor="refund">
                   Refund ({fromSym}){needsRefund

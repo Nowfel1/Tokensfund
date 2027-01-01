@@ -1,4 +1,5 @@
 import Header from "@/components/Header";
+import XmrWalletHelp from "@/components/XmrWalletHelp";
 import { ASSETS, getAsset, providersForPair } from "@/lib/assets";
 import { aggregateQuotes } from "@/lib/aggregator";
 
@@ -93,6 +94,7 @@ export default async function Lite({
             <label style={{ display: "block", marginTop: 14 }}>Your {toSym} receiving address
               <input name="destination" style={input} required autoComplete="off" />
             </label>
+            {to === "XMR" && <div style={{ marginTop: 8 }}><XmrWalletHelp /></div>}
             <label style={{ display: "block", marginTop: 12 }}>Your {fromSym} refund address (recommended; required for Chainflip)
               <input name="refund" style={input} autoComplete="off" />
             </label>
