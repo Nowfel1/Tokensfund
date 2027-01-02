@@ -48,17 +48,6 @@ export default function Footer() {
           <b>Community</b>
           <a href="https://x.com/Tokensfund" target="_blank" rel="noopener noreferrer">X / Twitter</a>
           <a href="https://t.me/Tokensfund" target="_blank" rel="noopener noreferrer">Telegram</a>
-          {/* WeLiveCrypto looks for this code to confirm who owns the site. Their badge
-              picture is left out on purpose: it would load from their server and
-              show them every visitor's IP address. */}
-          <a
-            data-wlc-verify="54c8f695fc9ee35a0266b16c09e163f2c87f77ef04f392e16a750c7498040ae8"
-            href="https://welivecrypto.com/projects/tokensfund?utm_source=wlc-widget&utm_medium=badge&utm_campaign=score"
-            target="_blank"
-            rel="noopener"
-          >
-            WeLiveCrypto
-          </a>
           <Link href="/marketing">Marketing services</Link>
           <Link href="/affiliate">Affiliate programme</Link>
           <a href="http://tokenstmefedtvgjqxvfxf22f4oxudsp3ord6yep5nzra4pgihi4cwid.onion" title="Opens in Tor Browser">Tor (.onion)</a>
